@@ -1,17 +1,29 @@
 # Adding a service
 
-A service is one `StreamingService` subclass plus a folder of extractors and link handlers. Here is the full checklist, with the exact methods you are forced to implement.
+A service is one `StreamingService` subclass plus a folder of extractors and link handlers. New services are written as [plugins](./plugins): a separate package the app loads at runtime, built from [PipePipePluginTemplate](https://github.com/InfinityLoop1308/PipePipePluginTemplate). Only YouTube, BiliBili, and NicoNico are built into the extractor. The service code is the same either way; here is the full checklist, with the exact methods you are forced to implement.
 
 ## 1. Register it
 
-Add it to `ServiceList` with the next free id, at the end of the list. Ids are persisted in subscriptions, history, and bookmarks, so never reuse or reorder them:
+A plugin does not touch `ServiceList`. Its `PipePipePlugin.createService(serviceId, context)` returns the service, and the app registers it with an id from 1000 up. Pass that `serviceId` to the `StreamingService` constructor unchanged:
 
 ```java
-YouTube   = new YoutubeService(0),
-SoundCloud = new SoundcloudService(1),
-...
-NicoNico  = new NiconicoService(6)
-// MyService = new MyService(7)   <- next free id, appended
+public final class MyServicePlugin implements PipePipePlugin {
+    @Nonnull
+    @Override
+    public StreamingService createService(final int serviceId,
+                                          @Nonnull final PluginContext context) {
+        return new MyService(serviceId, context.getPreferences());
+    }
+}
+```
+
+A built-in service goes into the `BUILT_IN` list of `ServiceList` with the next free id below 1000. Ids are persisted in subscriptions, history, and bookmarks, so never reuse or reorder them:
+
+```java
+YouTube  = new YoutubeService(0),
+BiliBili = new BilibiliService(5),
+NicoNico = new NiconicoService(6)
+// ids 1 to 4 stay reserved for the former built-in services, now plugins
 ```
 
 ## 2. The `StreamingService`
@@ -54,14 +66,14 @@ Each extends the matching base and does its I/O in `onFetchPage(Downloader)`. Th
 
 ## 5. Mirror an existing layout
 
-Use a current service as a template:
+Use a current service as a template, in the extractor or in [PipePipe-builtin-plugins](https://github.com/InfinityLoop1308/PipePipe-builtin-plugins):
 
 ```
-services/<name>/
+<name>/
   <Name>Service.java
   extractors/    <Name>StreamExtractor, ChannelExtractor, PlaylistExtractor, SearchExtractor, ...
   linkHandler/   <Name>StreamLinkHandlerFactory, ChannelLinkHandlerFactory, ...
   search/filter/ (only if you expose filters)
 ```
 
-Build through the composite build (see [Building the extractor](./building)); the client picks up your service immediately, no publish step.
+For a plugin, build and sign the package with the template's Gradle tasks, then install it from a repository; see [Plugins](./plugins#writing-a-plugin). A built-in service builds through the composite build (see [Building the extractor](./building)); the client picks it up immediately, no publish step.

@@ -21,7 +21,7 @@ player, as described in the [SABR guide](/developer-guide/introduction).
 
 The module is self-contained. It builds and tests on its own, without the Android app around it, against a small `Downloader` abstraction the host supplies.
 
-Services covered today: YouTube, BiliBili, NicoNico, SoundCloud, Bandcamp, PeerTube, and media.ccc.de. Each is a separate implementation of one shared set of interfaces. That is the design: the rest of the code is written against the abstractions, never against a specific site. "Get the streams of this video" is the same call whether the backend is YouTube or SoundCloud; the per-service mess stays behind the interface.
+Built-in services today: YouTube, BiliBili, and NicoNico. SoundCloud, Bandcamp, PeerTube, and media.ccc.de now come as [plugins](./plugins) built on the same API, and anyone can add another service that way. Each is a separate implementation of one shared set of interfaces. That is the design: the rest of the code is written against the abstractions, never against a specific site. "Get the streams of this video" is the same call whether the backend is YouTube or SoundCloud; the per-service mess stays behind the interface.
 
 That uniformity is also why the extractor is the fragile layer. The interfaces are stable; the sites behind them are not. A service can change its layout or API overnight and break extraction for that one service while the others keep working. Most of the work here is keeping each service in step with a site that never agreed to be parsed, and YouTube is the loudest example.
 

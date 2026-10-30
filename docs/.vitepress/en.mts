@@ -230,6 +230,10 @@ export const en = defineConfig({
                             link: "/extractor/adding-a-service",
                         },
                         {
+                            text: "Plugins",
+                            link: "/extractor/plugins",
+                        },
+                        {
                             text: "Building the extractor",
                             link: "/extractor/building",
                         },
