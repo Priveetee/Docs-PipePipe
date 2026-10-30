@@ -22,25 +22,101 @@ The app currently includes YouTube, NicoNico, BiliBili, SoundCloud, Bandcamp,
 PeerTube, and media.ccc.de. YouTube supports videos, Shorts, and live streams;
 NicoNico and BiliBili also have service-specific live and comment features.
 Menus and features are not identical across services, and a change on one site
-can affect that service without breaking the others.
+can affect that service without breaking the others. On YouTube channels, the
+channel's **Releases** tab appears as **Albums**.
 
 ## Watching and listening
 
 - Keep audio playing in the background or watch in a floating popup window.
 - Pick a quality for supported live streams when the service offers more than
   one. See [Player settings](./settings-player) for the live quality control.
+- Choose the audio quality PipePipe prefers, from the highest bitrate to the
+  lightest one; see [Preferred audio quality](./settings-player#preferred-audio-quality).
 - Available video formats depend on the service and your device. Enabling AV1,
   VP9, or another advanced format does not guarantee that Android can decode it;
   the [player settings guide](./settings-player) explains what to try if video
   stutters or fails.
-- Show scrolling live comments (danmaku) on services that provide them.
+- In fullscreen, pinch to zoom and lock the touch controls; see
+  [Playback Gestures](./playback-gestures).
+- Make the rewind and fast-forward buttons of the notification and of Bluetooth
+  headsets seek instead of skipping; see
+  [Rewind/fast-forward instead of previous/next](./settings-player#rewind-fast-forward-instead-of-previous-next).
+
+### Live chat and danmaku
+
+On a YouTube live stream with chat, the **Chat** tab under the video shows the
+messages as they arrive.
+
+![The Chat tab of a live stream, messages blurred](/screenshots/pipepipe-chat-tab-5.5.0-api36.png)
+
+*Reference capture: Android 16/API 36. The messages are blurred here because
+they belong to other viewers.*
+
+**Settings > Appearance > Show live chat and danmaku as chat** decides how
+comments are shown. When it is on (the default), YouTube live chat and danmaku
+appear in that chat panel. When it is off, everything scrolls over the video as
+danmaku, the way BiliBili and NicoNico show it. **Danmaku Settings**, just below,
+changes how the scrolling comments look, whichever mode you use. You can also
+hide the Chat tab in **Settings > Appearance > Video Tabs**.
 
 ## Make the app yours
 
-- Use SponsorBlock to skip submitted segments such as sponsor messages.
-- Choose whether YouTube titles should use the original title or a translation.
-- Hide Shorts, paid items, or videos that match your content filters.
+- Use SponsorBlock to skip submitted segments such as sponsor messages. When you
+  mark a segment yourself, you can type its start and end times instead of
+  pausing at the right frame; see [SponsorBlock: enter a time](#sponsorblock-enter-a-time).
+- Use DeArrow to replace clickbait YouTube titles and thumbnails; see
+  [DeArrow](./settings-reference#dearrow).
+- Choose the preferred audio language in **Settings > Content**; **Original**
+  keeps the uploader's own track when a video offers several.
+- Hide Shorts, paid items, upcoming premieres, or videos that match your
+  content filters. Keyword filters accept regular expressions, channels can be
+  blocked by ID, and comments can be filtered too; see
+  [Content Filter](./settings-reference#content-filter).
 - Sort subscriptions into local groups and build local playlists.
+
+### Select several items at once
+
+Lists such as channel videos, playlists, your local playlists, history and
+search results have a **Multi-select** entry in their **⋮** menu. Tap the items
+you want, then use the bar at the top: **Select all**, **Add to playlist**, and
+in the **⋮** menu **Download**, **Enqueue**, **Start playing in the background**
+or **Invert selection**.
+
+![Entering multi-select on a channel, selecting three videos and opening the actions menu](/screenshots/pipepipe-multiselect-5.5.0-api36.gif)
+
+In one of your local playlists, the menu also offers **Remove**, **Move to top**
+and **Move to bottom**. Moving items only works while the playlist is sorted in
+its **Original** order.
+
+![Multi-select actions in a local playlist with Move to top and Move to bottom](/screenshots/pipepipe-local-playlist-multiselect-5.5.0-api36.png)
+
+### Sort a list
+
+The **Sort** button of a local playlist offers the original order (and its
+reverse), the duration, and the name, in ascending or descending order.
+
+![Sort options of a local playlist](/screenshots/pipepipe-sort-5.5.0-api36.png)
+
+How names are compared depends on **Settings > Advanced > Name sorting order**:
+English (case-insensitive, the default), Chinese (pinyin), Japanese or Korean.
+
+### Long-press a video
+
+Long-press a video in a list to open its menu. Besides playback, download and
+playlist actions, it can **Subscribe to channel** or **Add channel to block
+list** without opening the channel.
+
+![Long-press menu of a video with Subscribe to channel and Add channel to block list](/screenshots/pipepipe-item-menu-5.5.0-api36.png)
+
+### SponsorBlock: enter a time
+
+In the **SponsorBlock** tab under a video, the two times between **Start** and
+**End** are the segment you are marking. Tap a time that is still empty to type
+it; once a time is set, a tap jumps to it and a long press lets you type it
+again. Use `[[h:]m:]s`, for example `1:23:45.5`. The field starts with the
+current playback position.
+
+![Enter start time dialog in the SponsorBlock tab](/screenshots/pipepipe-sponsorblock-enter-time-5.5.0-api36.png)
 
 ## Downloads and your library
 
