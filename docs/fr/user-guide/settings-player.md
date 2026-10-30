@@ -1,14 +1,16 @@
 # Paramètres du Lecteur
 
-Cette section couvre tous les paramètres liés au lecteur vidéo et audio.
+Ouvrez **Paramètres > Lecteur** pour choisir la qualité, les formats et le
+comportement du lecteur. Quelques options de lecture se trouvent sur d'autres
+écrans ; elles sont listées à la fin de cette page, avec leur chemin exact.
 
-![Réglages Lecteur de PipePipe sur Android 16](/screenshots/pipepipe-player-5.3.1-beta-api36.png)
+![Réglages Lecteur de PipePipe sur Android 16](/screenshots/pipepipe-player-5.5.0-api36.png)
 
 *Capture de référence : Android 16/API 36. L'ordre et les options peuvent changer ; utilisez la recherche des paramètres si votre écran diffère.*
 
 ## Résolution par défaut
 
-Définit la qualité vidéo préférée pour toutes les vidéos lues dans le lecteur principal.
+Définit la qualité vidéo préférée pour les vidéos lues dans le lecteur principal.
 
 - **Options :** Meilleure résolution, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p.
 - **Défaut :** 720p
@@ -28,6 +30,18 @@ Définit la qualité vidéo préférée pour les vidéos lues dans le lecteur po
 Une résolution plus basse est souvent suffisante pour la petite fenêtre du popup et consomme moins de ressources.
 :::
 
+## Qualité audio préférée
+
+Quand une vidéo propose plusieurs pistes audio de qualités différentes, ce
+réglage décide laquelle PipePipe choisit.
+
+- **Options :** Élevée (débit binaire le plus élevé), Moyenne (~128 kbps), Faible (débit binaire le plus bas, économise les données).
+- **Défaut :** Élevée (débit binaire le plus élevé)
+
+Quand [Limiter la résolution lors de l'utilisation des données mobiles](#limiter-la-resolution-lors-de-l-utilisation-des-donnees-mobiles)
+est actif, PipePipe prend toujours la piste audio la plus légère, quel que soit
+votre choix ici.
+
 ## Qualité pendant un direct
 
 Certains directs proposent plusieurs qualités vidéo. Pendant la lecture, touchez
@@ -39,107 +53,181 @@ choix. Ce réglage ne change pas la résolution par défaut des vidéos classiqu
 
 **Chemin :** menu latéral de PipePipe > Paramètres > Lecteur > Activer les formats avancés
 
-Vous n'avez pas besoin d'activer toutes les cases. Si vos vidéos fonctionnent,
-gardez simplement les valeurs d'origine : VP9 et HEVC cochés, AV1 et EC-3
-décochés.
+Inutile de tout cocher. Si les vidéos se lisent déjà correctement, gardez les
+réglages par défaut : VP9 et HEVC cochés, AV1 et EC-3 décochés.
 
-- **VP9** : un codec vidéo ouvert largement pris en charge sous Android.
-- **AV1** : un codec vidéo récent et efficace. Il peut être exigeant lorsqu'Android
-  doit le décoder de façon logicielle.
-- **HEVC** : un codec vidéo dont la prise en charge varie selon votre appareil.
-- **EC-3** : l'audio Dolby Digital Plus, utile seulement si votre appareil le prend
-  en charge.
+- **VP9** : un codec vidéo ouvert, largement pris en charge sur Android.
+- **AV1** : un codec vidéo plus récent et efficace. Il peut être exigeant quand
+  Android doit le décoder par logiciel.
+- **HEVC** : un codec vidéo dont la prise en charge varie selon l'appareil.
+- **EC-3** : l'audio Dolby Digital Plus, utile seulement si votre appareil le
+  prend en charge.
 
-Chaque case cochée autorise PipePipe à utiliser ce format. Cela ne garantit pas
-que votre appareil réussira toujours à le décoder. À résolution égale, PipePipe
+Chaque case cochée autorise PipePipe à utiliser ce format. Elle ne garantit pas
+que votre appareil saura toujours le décoder. À résolution égale, PipePipe
 choisit actuellement AV1 avant VP9, HEVC et AVC. Si vous cochez AV1, PipePipe
-peut donc le sélectionner sans vous le redemander.
+peut donc le sélectionner sans vous redemander.
 
-VP9/WebM ou AV1 doit être activé pour faire apparaître les streams YouTube en
-2K/4K. AV1 seul n'est pas nécessaire.
+VP9/WebM ou AV1 doit être activé pour que les flux YouTube 2K/4K apparaissent.
+AV1 seul n'est pas nécessaire.
 
 ::: tip
-Si l'image saccade alors que le son continue normalement, essayez d'abord VP9
-et réduisez la résolution. Chaque codec utilise un décodeur Android différent :
-un changement peut aider sur un appareil et dégrader la lecture sur un autre.
-Voir [#2085](https://github.com/InfinityLoop1308/PipePipe/issues/2085) et
+Si la vidéo saccade alors que le son continue normalement, essayez d'abord VP9
+et une résolution plus basse. Les codecs passent par des décodeurs Android
+différents : changer de codec peut aider sur un appareil et dégrader la lecture
+sur un autre. Voir
+[#2085](https://github.com/InfinityLoop1308/PipePipe/issues/2085) et
 [#2045](https://github.com/InfinityLoop1308/PipePipe/issues/2045).
 :::
 
 ::: warning
 Si un rapport d'erreur contient `video/av01` ou
-`c2.android.av1-dav1d.decoder`, décochez **AV01**, rouvrez complètement la vidéo
-et essayez VP9 à la même résolution ou à une résolution inférieure. Si VP9
-échoue aussi, décochez VP9 et HEVC pour ne laisser qu'AVC, puis essayez en 720p.
-Suivez le [guide MediaCodec complet](/fr/issues/android#votre-video-s-arrete-apres-un-moment-avec-une-erreur-av1).
+`c2.android.av1-dav1d.decoder`, décochez **AV01**, rouvrez complètement la
+vidéo, puis essayez VP9 à la même résolution ou plus bas. Si VP9 échoue aussi,
+décochez VP9 et HEVC pour laisser AVC disponible, puis essayez 720p. Suivez le
+[guide de dépannage MediaCodec](/fr/issues/android#votre-video-s-arrete-apres-un-moment-avec-une-erreur-av1)
+complet.
 :::
 
-## Limiter la résolution lors de l'utilisation des données mobiles
+## Épingler la vidéo en haut
 
-Bascule automatiquement vers une résolution inférieure lorsque vous n'êtes pas connecté au Wi-Fi pour économiser des données.
-
-- **Options :** Aucune limite, 1080p60, 1080p, 720p60, 720p, 480p, 360p, 240p, 144p.
-- **Défaut :** 480p
-
-## Nécessiter l'accent audio
-
-S'assure que PipePipe est la seule application à jouer du son. Lorsque cette option est activée, les autres applications (comme les lecteurs de musique) se mettront en pause au démarrage d'une vidéo PipePipe.
+Garde la vidéo en haut de l'écran pendant que vous faites défiler les
+commentaires, la description ou les éléments liés en dessous.
 
 - **Défaut :** Activé
 
-## Reprendre la lecture
+## Minuterie de mise en veille
 
-Reprend automatiquement la lecture après une interruption, comme un appel téléphonique.
+Définit la durée de la minuterie quand vous la lancez depuis la page de la vidéo
+ou le lecteur. La lecture s'arrête une fois le temps écoulé.
 
-- **Défaut :** Activé
+- **Options :** 5, 10, 15, 20, 30 minutes, 1 heure.
+- **Défaut :** 15 minutes
 
-::: warning
-Sur certaines versions, le passage en plein écran peut relancer une vidéo mise en pause. Dans ce cas, conservez la séquence exacte (pause, plein écran, rotation, retour, etc.) pour un signalement : ce n'est pas le même réglage que la reprise après interruption.
-:::
+## Sous-titres
 
-## Toujours commencer la lecture depuis le début
+Ouvre l'écran de style des sous-titres : taille du texte et fond. Le changement
+s'applique après un redémarrage de l'application. Les pistes de sous-titres
+ordinaires sont fournies par le service et la vidéo ; cet écran ne change que
+leur apparence.
 
-Désactive la fonction de reprise de lecture pour les vidéos que vous avez déjà commencées. Chaque vidéo commencera à 00:00.
+La traduction automatique est une fonction YouTube à part, qui demande d'être
+connecté à YouTube. Ses deux réglages sont dans **Paramètres > Avancé** :
+**Afficher les sous-titres traduits automatiquement** et **Traduire
+automatiquement les sous-titres en** (anglais par défaut). Un réglage de
+traduction grisé signifie donc qu'aucune connexion YouTube n'est active, pas que
+les sous-titres manquent.
+
+![Réglages Lecteur avec Sous-titres et Retour/avance rapide au lieu de précédent/suivant sur Android 16](/screenshots/pipepipe-player-end-5.5.0-api36.png)
+
+Pour signaler un problème de sous-titres, précisez votre cas : aucune piste
+normale n'est proposée ; une piste normale ne s'affiche pas ; une traduction
+automatique ne peut pas être choisie ; ou la traduction choisie est fausse.
+Indiquez l'URL de la vidéo, les langues source et cible, la piste choisie,
+l'état de connexion et la version de l'application. N'incluez jamais de cookies
+ni d'identifiants de compte.
+
+## Rotation et plein écran
+
+- **Faire pivoter le plein écran selon l'orientation de la vidéo** tourne
+  l'écran en portrait ou en paysage selon la vidéo quand vous êtes en plein
+  écran. **Défaut :** Activé
+- **Basculer automatiquement en plein écran lors de la rotation** passe en
+  plein écran quand vous tournez le téléphone en paysage, et en sort quand vous
+  revenez en portrait. Cela ne fonctionne que si la rotation automatique
+  d'Android est activée. **Défaut :** Activé
+
+## Retour/avance rapide au lieu de précédent/suivant
+
+Remplace les boutons précédent et suivant de la notification de lecture par le
+retour et l'avance rapides (Android 13 et plus récent), et fait reculer ou
+avancer la vidéo avec les touches précédent et suivant des appareils Bluetooth et
+des casques, au lieu de passer à une autre vidéo.
 
 - **Défaut :** Désactivé
 
-## Mémoriser les propriétés du popup
+La longueur de chaque saut est la **Durée d'avance rapide/retour rapide** de
+[Gestes de lecture](./playback-gestures#duree-d-avance-rapide-retour-rapide).
 
-L'application se souviendra de la taille et de la position du lecteur popup de votre dernière session.
+## Options de lecture sur d'autres écrans
+
+Ces options changent aussi le comportement de la lecture, mais elles ne sont pas
+sur l'écran Lecteur.
+
+### Limiter la résolution lors de l'utilisation des données mobiles
+
+**Chemin :** Paramètres > Avancé > Limiter la résolution lors de l'utilisation des données mobiles
+
+Plafonne la résolution vidéo quand vous n'êtes pas en Wi-Fi.
+
+- **Options :** Aucune limite, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p.
+- **Défaut :** Aucune limite
+
+### Nécessiter l'accent audio
+
+**Chemin :** Paramètres > Avancé > Nécessiter l'accent audio
+
+S'assure que PipePipe est la seule application à jouer du son : les autres
+applications, comme un lecteur de musique, se mettent en pause quand une vidéo
+PipePipe démarre.
 
 - **Défaut :** Activé
 
-## Durée d'avance rapide/retour rapide
+### Reprendre la lecture après une interruption
 
-Définit la durée de saut en avant ou en arrière lorsque vous double-tapez sur les côtés du lecteur.
+**Chemin :** Paramètres > Avancé > Reprendre la lecture
+
+Reprend la lecture après une interruption, comme un appel téléphonique.
+
+- **Défaut :** Désactivé
+
+::: warning
+Sur certaines versions, passer en plein écran peut relancer une vidéo mise en pause. Si cela arrive, notez le mode de lecture choisi et la séquence exacte (pause, plein écran, rotation, retour, etc.) pour un rapport ; ce n'est pas le même réglage que la reprise après une interruption.
+:::
+
+### Reprendre à la dernière position et Toujours commencer depuis le début
+
+**Reprendre la lecture** dans **Paramètres > Historique et cache** (activé par
+défaut) rouvre une vidéo déjà commencée là où vous l'avez arrêtée. **Toujours
+commencer la lecture depuis le début** dans **Paramètres > Avancé** (désactivé
+par défaut) ignore cette position, et chaque vidéo démarre à 00:00. Les deux
+réglages « Reprendre la lecture » portent le même nom en français : celui
+d'Historique et cache concerne la position, celui d'Avancé concerne les
+interruptions.
+
+### Utiliser la recherche approximative rapide
+
+**Chemin :** Paramètres > Avancé > Utiliser la recherche approximative rapide
+
+Avance ou recule plus vite, mais moins précisément. Avec ce réglage, les sauts
+de 5, 15 ou 25 secondes ne tombent pas exactement.
+
+- **Défaut :** Désactivé
+
+### Délai d'attente pour le chargement de la vidéo
+
+**Chemin :** Paramètres > Avancé > Délai d'attente pour le chargement de la vidéo
+
+Le temps pendant lequel PipePipe attend les informations de la vidéo. Une fois
+ce délai dépassé, le chargement s'arrête et vous voyez une erreur claire au lieu
+d'un chargement sans fin.
 
 - **Options :** 5, 10, 15, 20, 25, 30 secondes.
 - **Défaut :** 10 secondes
 
-## Appuyer longuement pour accélérer la lecture
+### Forcer l'arrêt en cas de dépassement
 
-Vous permet d'accélérer temporairement la vidéo en maintenant un appui long sur le lecteur.
+**Chemin :** Paramètres > Avancé > Forcer l'arrêt en cas de dépassement
 
-- **Options :** 0.1x à 5x, Désactiver.
-- **Défaut :** 5x
+Arrête la lecture quand la position dépasse la durée de la vidéo, pour
+contourner les flux qui ne s'arrêtent jamais d'eux-mêmes.
 
-## Minuterie de mise en veille
+- **Défaut :** Désactivé
 
-Arrête automatiquement la lecture après une durée définie.
+### Gestes, chat et danmaku
 
-- **Options :** 5, 10, 15, 20, 30 minutes, 1 heure.
-- **Défaut :** 1 heure
-
-## Paramètres des gestes
-
-Ouvre un sous-menu pour configurer les gestes de balayage du lecteur.
-
-## Paramètres des commentaires défilants
-
-Ouvre un sous-menu pour configurer les commentaires du chat en direct de style "danmaku" (défilants).
-
-## Sous-titres
-
-Ouvre un sous-menu pour l'apparence et les choix liés aux sous-titres. Les pistes de sous-titres ordinaires sont fournies par le service/la vidéo. La traduction automatique est une fonction YouTube distincte et exige une connexion YouTube ; un contrôle de traduction grisé peut donc indiquer qu'aucune connexion compatible n'est active, pas que les sous-titres sont absents.
-
-Dans un rapport, distinguez : aucune piste ordinaire proposée ; une piste ordinaire ne s'affiche pas ; une traduction automatique ne peut pas être sélectionnée ; ou la traduction choisie est incorrecte. Indiquez l'URL, les langues source/cible, la piste choisie, l'état de connexion et la version, sans jamais joindre de cookie ni d'identifiants.
+Les gestes de balayage, le pincement pour zoomer, le bouton de verrouillage, la
+durée des sauts et la vitesse de l'appui long sont dans **Paramètres >
+Paramètres des gestes** : voir [Gestes de lecture](./playback-gestures). Le chat
+en direct et les commentaires défilants (danmaku) sont dans **Paramètres >
+Apparence** : voir [Chat en direct et danmaku](./core-features#chat-en-direct-et-danmaku).

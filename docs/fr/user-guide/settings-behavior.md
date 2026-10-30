@@ -1,44 +1,45 @@
 # Paramètres de Comportement
 
-Cette section contrôle le comportement général de l'application, comme ce qui se passe lorsque vous ouvrez un contenu ou changez d'application.
+Cette page couvre ce qui se passe quand vous ouvrez du contenu, passez d'une
+application à une autre ou arrivez à la fin d'une vidéo. La plupart de ces
+réglages sont dans **Paramètres > Lecteur** ; les autres sont dans **Paramètres >
+Avancé** ou **Paramètres > Paramètres des gestes**, et chaque section donne le
+chemin exact.
 
 ::: info Où trouver ces réglages
-Ces réglages se trouvent généralement dans **Paramètres → Lecteur**. Leur
-regroupement peut changer ; utilisez la recherche des réglages si un libellé
-n'est pas à l'endroit indiqué.
+Leur regroupement peut changer ; utilisez la recherche des réglages si un libellé
+n'est pas là où ce guide l'indique.
 :::
 
 ### Action préférée 'ouvrir'
 
-Définit l'action utilisée **lorsque PipePipe reçoit un lien vidéo depuis une autre application Android** (navigateur, messagerie, feuille de partage, etc.). Elle ne modifie pas le comportement habituel d'un appui sur une vidéo *dans* PipePipe : ces appuis suivent toujours le flux normal fiche/lecteur principal.
+**Chemin :** Paramètres > Lecteur > Action préférée 'ouvrir'
+
+Définit l'action utilisée **quand PipePipe reçoit un lien vidéo depuis une autre application Android** (navigateur, messagerie, menu de partage, etc.). Elle ne change pas le comportement habituel quand vous touchez une vidéo dans PipePipe : les touchers internes ouvrent toujours la fiche ou le lecteur principal.
 
 - **Options :** Afficher les infos, Lecteur vidéo, Lecteur en arrière-plan, Lecteur popup, Télécharger, Ajouter à la liste de lecture, Toujours demander.
 - **Défaut :** Toujours demander
 
-Si l'option semble ignorée, testez avec un lien partagé depuis une autre application et indiquez laquelle. Un appui ordinaire dans PipePipe n'est pas un échec de ce réglage : il est hors de son périmètre.
+Si ce réglage semble ignoré, testez avec un lien YouTube partagé depuis une autre application et indiquez laquelle. Un toucher ordinaire dans PipePipe n'est pas une défaillance de ce réglage : il est hors de sa portée.
 
-![Réglages Lecteur de PipePipe sur Android 16](/screenshots/pipepipe-player-5.3.1-beta-api36.png)
+![Réglages Lecteur de PipePipe sur Android 16](/screenshots/pipepipe-player-5.5.0-api36.png)
 
-*Capture de référence : Android 16/API 36. Vos réglages et l'apparence Android peuvent différer.*
+*Capture de référence : Android 16/API 36. Vos réglages et l'apparence d'Android peuvent varier.*
 
 ::: tip Ma Préférence
 Je règle ceci sur **Lecteur vidéo** pour commencer immédiatement à regarder le contenu sans étapes supplémentaires.
 :::
 
-### Utiliser un lecteur audio externe
-
-Lorsque cette option est activée, les flux audio sont lus avec une application de lecteur de musique tierce sur votre appareil au lieu du lecteur intégré de PipePipe.
-
-- **Défaut :** Désactivé
-
 ### Minimiser en cas de changement d'application
 
-Détermine ce qu'il advient de la vidéo lorsque vous passez à une autre application depuis le lecteur principal.
+**Chemin :** Paramètres > Lecteur > Minimiser en cas de changement d'application
+
+Détermine ce qui arrive à la vidéo quand vous passez à une autre application depuis le lecteur principal.
 
 - **Options :** Aucun, Minimiser vers le lecteur en arrière-plan, Minimiser vers le lecteur popup.
 - **Défaut :** Minimiser vers le lecteur en arrière-plan
 
-Ce réglage concerne seulement la sortie du lecteur principal vers une autre application. Il est distinct de l'action d'ouverture des liens externes. Si le retour dans PipePipe redémarre ou remet une vidéo en tampon, décrivez-le comme un problème de cycle de vie du lecteur et précisez le mode de lecture.
+Ce réglage ne concerne que la sortie du lecteur principal vers une autre application. Il est distinct de l'action d'ouverture des liens externes ci-dessus. Si le retour dans PipePipe relance ou recharge un flux, décrivez-le comme un problème de retour dans l'application ou de cycle de vie du lecteur, et indiquez le mode de lecture.
 
 ::: tip Ma Préférence
 **Minimiser vers le lecteur en arrière-plan** est parfait pour écouter du contenu tout en faisant autre chose sur son téléphone.
@@ -46,26 +47,33 @@ Ce réglage concerne seulement la sortie du lecteur principal vers une autre app
 
 ### Démarrer le lecteur principal en plein écran
 
-Évite le mini-lecteur et ouvre les vidéos directement en mode plein écran. Vous pouvez toujours accéder au mini-lecteur en balayant vers le bas pour quitter le plein écran.
+**Chemin :** Paramètres > Avancé > Démarrer le lecteur principal en plein écran
+
+Ouvre les vidéos directement en plein écran au lieu du mini-lecteur, quand la
+rotation automatique d'Android est verrouillée. Vous pouvez toujours rejoindre
+le mini-lecteur en quittant le plein écran.
 
 - **Défaut :** Désactivé
 
-### Glisser vers le bas pour réduire le lecteur
+### Balayer vers le bas pour réduire
 
-**Chemin :** **Paramètres → Lecteur → Paramètres des gestes → Glisser vers le bas pour réduire**
+**Chemin :** Paramètres > Paramètres des gestes > Balayer vers le bas pour réduire
 
-Choisissez si un glissement vers le bas réduit la vidéo dans le mini-lecteur :
-désactivez le geste, gardez-le hors plein écran, ou utilisez-le aussi en plein
-écran. En plein écran, ce geste prend la place des glissements qui changent le
-mode plein écran ou la vitesse de lecture. Gardez **Hors plein écran uniquement**
-si vous voulez conserver ces deux autres gestes.
+Choisissez si balayer vers le bas réduit le lecteur dans le mini-lecteur :
+geste désactivé, seulement hors plein écran, ou aussi en plein écran. Voir
+[Gestes de lecture](./playback-gestures#balayer-vers-le-bas-pour-reduire).
 
 ### Lecture automatique
 
-Contrôle la lecture automatique de la vidéo suivante dans une playlist ou une file d'attente.
+**Chemin :** Paramètres > Lecteur > Lecture automatique
+
+Détermine si une vidéo démarre toute seule quand vous l'ouvrez.
 
 - **Options :** Toujours, Uniquement en Wi-Fi, Jamais.
-- **Défaut :** Toujours
+- **Défaut :** Uniquement en Wi-Fi
+
+« Uniquement en Wi-Fi » veut dire sur un réseau non facturé au volume : sur les
+données mobiles, la vidéo attend que vous touchiez lecture.
 
 ::: tip Ma Préférence
 **Toujours** est idéal pour écouter des playlists musicales sans interruption.
@@ -73,71 +81,64 @@ Contrôle la lecture automatique de la vidéo suivante dans une playlist ou une 
 
 ### File d'attente automatique pour le prochain flux
 
-Pendant le visionnage d'une vidéo, ajoute automatiquement la prochaine vidéo recommandée à votre file d'attente.
+**Chemin :** Paramètres > Lecteur > File d'attente automatique pour le prochain flux
 
-- **Défaut :** Activé
+Quand la fin de votre file d'attente est atteinte (et qu'elle n'est pas en
+boucle), PipePipe ajoute une vidéo liée pour que la lecture continue.
+
+- **Défaut :** Désactivé
 
 ### Ne pas mettre automatiquement en file d'attente les longues vidéos
 
-Empêche l'application de mettre automatiquement en file d'attente les vidéos qui dépassent une certaine durée. Le seuil par défaut est de 6 minutes.
+**Chemin :** Paramètres > Lecteur > Ne pas mettre automatiquement en file d'attente les longues vidéos
 
-- **Défaut :** Activé
-
-### Auto-mise en file d'attente partition suivante
-
-Pour les vidéos en plusieurs parties, cette option met automatiquement en file d'attente la partie suivante.
+N'autorise la file d'attente automatique qu'à ajouter des vidéos de moins de
+6 minutes.
 
 - **Défaut :** Activé
 
 ### Mode lecteur de musique
 
-Lit automatiquement le contenu en arrière-plan lorsque vous sélectionnez un élément dans une playlist locale.
+**Chemin :** Paramètres > Lecteur > Mode lecteur de musique
+
+Lit le contenu dans le lecteur en arrière-plan automatiquement quand vous
+touchez un élément d'une playlist locale.
 
 - **Défaut :** Désactivé
 
 ### Ordre aléatoire
 
-Mélange automatiquement vos playlists locales lorsque vous les lisez en arrière-plan.
+**Chemin :** Paramètres > Lecteur > Ordre aléatoire
 
-- **Défaut :** Désactivé
-
-### Demander confirmation avant de vider une file d'attente
-
-Affiche une boîte de dialogue de confirmation avant de vider votre file d'attente de lecture actuelle.
+Mélange vos playlists locales quand vous les lisez en arrière-plan. Il n'est
+disponible que si le **Mode lecteur de musique** est activé.
 
 - **Défaut :** Désactivé
 
 ### Confirmation de sortie de l'application
 
-Vous oblige à appuyer deux fois sur le bouton retour pour quitter l'application, évitant ainsi les fermetures accidentelles.
+**Chemin :** Paramètres > Avancé > Confirmation de sortie de l'application
+
+Demande d'appuyer deux fois sur Retour pour quitter l'application, pour qu'un
+appui accidentel ne la ferme pas.
 
 - **Défaut :** Activé
-
-### Défilement intérieur des commentaires
-
-Maintient le lecteur vidéo fixe en haut de l'écran pendant que vous faites défiler les commentaires.
-
-- **Défaut :** Désactivé
 
 ### Charger la liste de lecture complète
 
-Charge tous les éléments d'une playlist en une seule fois lorsque vous l'ouvrez, au lieu de les charger au fur et à mesure du défilement.
+**Chemin :** Paramètres > Avancé > Charger la liste de lecture complète
+
+Charge tous les éléments d'une playlist d'un coup quand vous l'ouvrez, au lieu
+de les charger au fil du défilement.
 
 - **Défaut :** Désactivé
 
-### Tirer pour actualiser
+### Tirer pour actualiser et balayage à droite dans les playlists locales
 
-Active le geste de balayage vers le bas sur le fil principal pour rafraîchir le contenu.
-
-- **Défaut :** Activé
-
-### Action de balayage vers la droite dans les playlists locales
-
-Configure l'action effectuée lorsque vous balayez vers la droite sur un élément dans une playlist locale.
-
-- **Options :** Supprimer, Enfiler, Désactivé.
-- **Défaut :** Supprimer
+Ces deux réglages sont passés dans **Paramètres > Paramètres des gestes** :
+voir [Tirer pour actualiser](./playback-gestures#tirer-pour-actualiser) et
+[Action de balayage vers la droite dans les playlists locales](./playback-gestures#action-de-balayage-vers-la-droite-dans-les-playlists-locales).
 
 ::: tip Ma Préférence
-**Supprimer** est un moyen rapide et efficace de gérer et de nettoyer mes playlists.
+**Supprimer** comme action de balayage vers la droite est un moyen rapide et efficace de gérer et de nettoyer mes playlists.
 :::
