@@ -59,14 +59,13 @@ Utils.EMPTY_STRING;
 
 ## Exécuter du JavaScript
 
-Quand un service a besoin d'exécuter le JS du player (le cas de YouTube, voir [Dans YouTube](./youtube-service)), `JavaScript` enveloppe Rhino :
-
-```java
-JavaScript.compileOrThrow(fn);
-JavaScript.run(fn, "functionName", args...);
-```
-
-et le package `jsextractor` (`Lexer`, `JavaScriptExtractor.matchToClosingBrace`) extrait un corps de fonction équilibré depuis du code minifié. À noter que dans ce fork, le chemin de signature YouTube délègue le plus souvent à une API de décodage distante plutôt que d'exécuter ce JS localement.
+Ce fork n'embarque plus de moteur JavaScript : l'enveloppe Rhino et le package
+`jsextractor` ont été retirés, car inutilisés. Quand le code du player YouTube doit
+s'exécuter (signatures et paramètre `n`, voir [Dans YouTube](./youtube-service)),
+`YoutubeApiDecoder` appelle d'abord le décodeur local que l'application enregistre
+au démarrage ; dans PipePipe, c'est `WebViewJavaScriptDecoder`, qui exécute le code
+du player dans la WebView d'Android. Si ce décodeur local échoue, il est désactivé
+et l'API de décodage distante de PipePipe prend le relais.
 
 ## Mise en cache des manifestes
 

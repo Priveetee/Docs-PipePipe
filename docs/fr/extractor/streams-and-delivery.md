@@ -15,7 +15,7 @@ List<VideoStream>     videoOnlyStreams;  // video with no audio track
 List<SubtitlesStream> subtitles;
 ```
 
-La séparation est tout l'enjeu. Les formats progressifs livrent une seule piste muxée, c'est `videoStreams`. La lecture adaptative associe au contraire un `videoOnlyStream` à un `audioStream` séparé et laisse le lecteur choisir chacun indépendamment selon la bande passante. L'extracteur fait remonter les trois afin que le lecteur puisse choisir sa propre combinaison, plutôt que de laisser l'extracteur décider à sa place.
+La séparation est tout l'enjeu. Les formats progressifs livrent une seule piste muxée, c'est `videoStreams`. La lecture adaptative associe au contraire un flux de `videoOnlyStreams` à un flux de `audioStreams` et laisse le lecteur choisir chacun indépendamment selon la bande passante. L'extracteur fait remonter les trois afin que le lecteur puisse choisir sa propre combinaison, plutôt que de laisser l'extracteur décider à sa place.
 
 ## Ce qu'est un `Stream`
 
