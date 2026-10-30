@@ -12,12 +12,12 @@ device reset, migration, or a risky test build.
 4. Copy the resulting file to storage outside the device if the backup matters.
 
 <div class="screenshot-callout" role="img" aria-label="PipePipe Backup screen with Import database and Export database highlighted">
-  <img src="/screenshots/pipepipe-backup-5.3.1-beta-api36.png" alt="PipePipe Backup settings on Android 16">
-  <svg viewBox="0 0 1080 2340" aria-hidden="true">
-    <rect class="callout-box" x="25" y="300" width="1030" height="225" rx="28" />
-    <circle class="callout-number" cx="990" cy="330" r="42" /><text x="990" y="330">1</text>
-    <rect class="callout-box" x="25" y="545" width="1030" height="180" rx="28" />
-    <circle class="callout-number" cx="990" cy="575" r="42" /><text x="990" y="575">2</text>
+  <img src="/screenshots/pipepipe-backup-5.5.0-api36.png" alt="PipePipe Backup settings on Android 16">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="12" y="300" width="1056" height="230" rx="28" />
+    <circle class="callout-number" cx="760" cy="300" r="42" /><text x="760" y="300">1</text>
+    <rect class="callout-box" x="12" y="545" width="1056" height="185" rx="28" />
+    <circle class="callout-number" cx="760" cy="545" r="42" /><text x="760" y="545">2</text>
   </svg>
 </div>
 
@@ -38,6 +38,7 @@ issue or send it to someone you do not trust.
 
 ## Moving to another app
 
-PipePipe can also export a backup in a NewPipe-compatible format. Use that
-option only when the receiving app documents support for it; keep the normal
-PipePipe export as your recovery copy.
+PipePipe does not export its whole database in another app's format. To take
+your subscriptions elsewhere, use **Settings → Backup → Export subscriptions**,
+which writes them to a JSON file, then check whether the receiving app can
+import that file. Keep the normal PipePipe export as your recovery copy.
