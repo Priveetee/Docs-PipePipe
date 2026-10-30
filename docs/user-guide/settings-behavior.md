@@ -1,13 +1,18 @@
 # Behavior Settings
 
-This section controls the general behavior of the application, such as what happens when you open content or switch between apps.
+This page covers what happens when you open content, switch between apps, or
+reach the end of a video. Most of these controls are in **Settings > Player**;
+the others are in **Settings > Advanced** or **Settings > Gestures**, and each
+section gives the exact path.
 
 ::: info Where to find these settings
-These controls are usually found in **Settings → Player**. The grouping can
-change; use Settings search if a label is not where this guide shows it.
+The grouping can change; use Settings search if a label is not where this guide
+shows it.
 :::
 
 ### Preferred 'open' action
+
+**Path:** Settings > Player > Preferred 'open' action
 
 Defines the action used **when PipePipe receives a video link from another Android app** (a browser, a messenger, a share sheet, etc.). It does not change the usual behaviour of tapping a video inside PipePipe: internal taps still open the normal detail/main-player flow.
 
@@ -16,7 +21,7 @@ Defines the action used **when PipePipe receives a video link from another Andro
 
 If this option appears to be ignored, test with a shared YouTube link from another app and say which sending app you used. Do not report an ordinary in-app tap as a failure of this setting; it is outside this setting's scope.
 
-![PipePipe Player settings on Android 16](/screenshots/pipepipe-player-5.3.1-beta-api36.png)
+![PipePipe Player settings on Android 16](/screenshots/pipepipe-player-5.5.0-api36.png)
 
 *Reference capture: Android 16/API 36. Your settings and Android appearance may differ.*
 
@@ -24,13 +29,9 @@ If this option appears to be ignored, test with a shared YouTube link from anoth
 I set this to **Video player** to immediately start watching content without extra steps.
 :::
 
-### Use external audio player
-
-When enabled, plays audio streams using a third-party music player app on your device instead of PipePipe's built-in player.
-
-- **Default:** Disabled
-
 ### Minimize on app switch
+
+**Path:** Settings > Player > Minimize on app switch
 
 Determines what happens to the video when you switch to another app from the main player.
 
@@ -45,98 +46,97 @@ This only governs leaving the main player for another app. It is separate from t
 
 ### Start main player in fullscreen
 
-Bypasses the mini-player and opens videos directly in fullscreen mode. You can still access the mini-player by swiping down to exit fullscreen.
+**Path:** Settings > Advanced > Start main player in fullscreen
+
+Opens videos directly in fullscreen instead of the mini player, when Android
+auto-rotate is locked. You can still reach the mini player by leaving
+fullscreen.
 
 - **Default:** Disabled
 
 ### Swipe down to minimize
 
-**Path:** **Settings → Player → Gesture settings → Swipe down to minimize**
+**Path:** Settings > Gestures > Swipe down to minimize
 
-Choose whether swiping down collapses the player into the mini-player: turn the
+Choose whether swiping down collapses the player into the mini player: turn the
 gesture off, use it only outside fullscreen, or use it both inside and outside
-fullscreen. The fullscreen option takes over the swipe area used for fullscreen
-and playback-speed gestures, so leave it on **Outside fullscreen only** if you
-still want those gestures while watching fullscreen.
+fullscreen. See [Playback Gestures](./playback-gestures#swipe-down-to-minimize).
 
 ### Autoplay
 
-Controls the automatic playback of the next video in a playlist or queue.
+**Path:** Settings > Player > Autoplay
+
+Controls whether a video starts playing by itself when you open it.
 
 - **Options:** Always, Only on Wi-Fi, Never.
-- **Default:** Always
+- **Default:** Only on Wi-Fi
+
+**Only on Wi-Fi** means on a network that is not metered: on mobile data, the
+video waits until you tap play.
 
 ::: tip My Preference
 **Always** is great for listening to music playlists without interruption.
 :::
 
-### Auto-queue next stream
+### Auto-enqueue next stream
 
-When watching a video, automatically adds the next recommended video to your queue.
+**Path:** Settings > Player > Auto-enqueue next stream
 
-- **Default:** Enabled
-
-### Don't auto-queue long videos
-
-Prevents the app from auto-queuing videos that exceed a certain length. The default threshold is 6 minutes.
-
-- **Default:** Enabled
-
-### Auto-queue next partition
-
-For multi-part videos, this option automatically queues the next part.
-
-- **Default:** Enabled
-
-### Music player mode
-
-Automatically plays content in the background player when you select an item from a local playlist.
+When the end of your queue is reached (and the queue is not on repeat),
+PipePipe adds a related video so playback continues.
 
 - **Default:** Disabled
 
-### Shuffle
+### Don't auto queue long videos
 
-Automatically shuffles your local playlists when you play them in the background.
+**Path:** Settings > Player > Don't auto queue long videos
 
-- **Default:** Disabled
-
-### Ask for confirmation before clearing a queue
-
-Shows a confirmation dialog before clearing your current playback queue.
-
-- **Default:** Disabled
-
-### Confirm on exit
-
-Requires you to press the back button twice to exit the app, preventing accidental closures.
+Only lets **Auto-enqueue next stream** add videos shorter than 6 minutes.
 
 - **Default:** Enabled
 
-### Inner comment scroll
+### Music Player Mode
 
-Keeps the video player fixed at the top of the screen while you scroll through comments.
+**Path:** Settings > Player > Music Player Mode
+
+Plays content in the background player automatically when you tap an item in a
+local playlist.
 
 - **Default:** Disabled
+
+### Random Order
+
+**Path:** Settings > Player > Random Order
+
+Shuffles your local playlists when you play them in the background. It is
+available when **Music Player Mode** is enabled.
+
+- **Default:** Disabled
+
+### Exit app confirmation
+
+**Path:** Settings > Advanced > Exit app confirmation
+
+Requires you to press Back twice to leave the app, so a single accidental press
+does not close it.
+
+- **Default:** Enabled
 
 ### Load full playlist
 
-Loads all items in a playlist at once when you open it, instead of loading them as you scroll.
+**Path:** Settings > Advanced > Load full playlist
+
+Loads every item of a playlist at once when you open it, instead of loading them
+as you scroll.
 
 - **Default:** Disabled
 
-### Pull to refresh
+### Pull to refresh and right swipe in local playlists
 
-Enables the swipe-down gesture on the main feed to refresh the content.
-
-- **Default:** Enabled
-
-### Right swipe action in local playlists
-
-Configures the action performed when you swipe right on an item in a local playlist.
-
-- **Options:** Delete, Enqueue, Disabled.
-- **Default:** Delete
+Both moved to **Settings > Gestures**: see
+[Pull to refresh](./playback-gestures#pull-to-refresh) and
+[Right swipe action in local playlists](./playback-gestures#right-swipe-action-in-local-playlists).
 
 ::: tip My Preference
-**Delete** is a fast and efficient way to manage and clean up my playlists.
+**Delete** as the right swipe action is a fast and efficient way to manage and clean up my playlists.
 :::

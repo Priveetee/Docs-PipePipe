@@ -1,14 +1,17 @@
 # Player Settings
 
-This section covers all settings related to the video and audio player.
+Open **Settings > Player** to choose the quality, the formats and the way the
+player behaves. A few playback options live on other screens; they are listed
+at the end of this page, with their exact path.
 
-![PipePipe Player settings on Android 16](/screenshots/pipepipe-player-5.3.1-beta-api36.png)
+![PipePipe Player settings on Android 16](/screenshots/pipepipe-player-5.5.0-api36.png)
 
-*Reference capture: Android 16/API 36. Settings and their order can change; use Settings search if yours differ.*
+*Reference capture: Android 16/API 36. Settings and their order can change; use
+Settings search if yours differ.*
 
 ## Default resolution
 
-Sets the preferred video quality for all videos played in the main player.
+Sets the preferred video quality for videos played in the main player.
 
 - **Options:** Best resolution, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p.
 - **Default:** 720p
@@ -27,6 +30,18 @@ Sets the preferred video quality for videos played in the popup player.
 ::: info
 A lower resolution is often sufficient for the small popup window and consumes fewer resources.
 :::
+
+## Preferred audio quality
+
+When a video offers several audio tracks of different quality, this decides
+which one PipePipe picks.
+
+- **Options:** High (highest bitrate), Medium (~128 kbps), Low (lowest bitrate, saves data).
+- **Default:** High (highest bitrate)
+
+When [Limit resolution when using mobile data](#limit-resolution-when-using-mobile-data)
+is active, PipePipe always takes the lightest audio track, whatever you chose
+here.
 
 ## Quality during a live stream
 
@@ -72,72 +87,134 @@ leave AVC available, then try 720p. Follow the complete
 [MediaCodec troubleshooting guide](/issues/android#your-video-stops-after-a-while-with-an-av1-error).
 :::
 
-## Limit resolution on mobile data
+## Pin video to top
 
-Automatically switches to a lower resolution when you are not connected to Wi-Fi to save data.
-
-- **Options:** No limit, 1080p60, 1080p, 720p60, 720p, 480p, 360p, 240p, 144p.
-- **Default:** 480p
-
-## Request audio focus
-
-Ensures that PipePipe is the only app playing audio. When enabled, other apps (like music players) will pause when a PipePipe video starts.
+Keeps the video at the top of the screen while you scroll the comments, the
+description or the related items below it.
 
 - **Default:** Enabled
 
-## Resume playback
+## Sleep timer
 
-Automatically resumes playback after an interruption, such as a phone call.
+Sets how long the sleep timer runs when you start it from the video page or the
+player. Playback stops when the time is up.
+
+- **Options:** 5, 10, 15, 20, 30 minutes, 1 hour.
+- **Default:** 15 minutes
+
+## Captions
+
+Opens the caption style screen: text size and background. The change applies
+after you restart the app. Ordinary caption tracks are supplied by the service
+and the video; this screen only changes how they look.
+
+Automatic translation is a separate YouTube feature and requires a YouTube
+login. Its two controls are in **Settings > Advanced**: **Show auto-translated
+subtitles** and **Auto-translate subtitles to** (English by default). A
+greyed-out translation control therefore means that no YouTube login is active,
+not that captions are missing.
+
+![Player settings with Captions and Rewind/fast-forward instead of previous/next on Android 16](/screenshots/pipepipe-player-end-5.5.0-api36.png)
+
+When you report a subtitle problem, say which case you have: no normal track is
+offered; a normal track does not render; an automatic translation cannot be
+selected; or a selected translation is wrong. Include the video URL, source and
+target languages, selected track, login state, and app version. Never include
+cookies or account credentials.
+
+## Rotation and fullscreen
+
+- **Rotate fullscreen to video orientation** turns the screen to portrait or
+  landscape to match the video while you are in fullscreen. **Default:** Enabled
+- **Automatically switch fullscreen on rotation** enters fullscreen when you
+  turn the phone to landscape and leaves it when you turn back to portrait.
+  It only works when Android auto-rotate is on. **Default:** Enabled
+
+## Rewind/fast-forward instead of previous/next
+
+Replaces the previous and next buttons of the playback notification with rewind
+and fast-forward (Android 13 and newer), and makes the previous and next keys of
+Bluetooth devices and headsets seek instead of skipping to another video.
+
+- **Default:** Disabled
+
+The size of each jump is the **Fast-forward/-rewind seek duration** from
+[Playback Gestures](./playback-gestures#fast-forward-rewind-seek-duration).
+
+## Playback options on other screens
+
+These options also change how playback behaves, but they are not on the Player
+screen.
+
+### Limit resolution when using mobile data
+
+**Path:** Settings > Advanced > Limit resolution when using mobile data
+
+Caps the video resolution when you are not on Wi-Fi.
+
+- **Options:** No limit, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p.
+- **Default:** No limit
+
+### Require audio focus
+
+**Path:** Settings > Advanced > Require audio focus
+
+Makes sure that PipePipe is the only app playing audio: other apps, such as a
+music player, pause when a PipePipe video starts.
 
 - **Default:** Enabled
+
+### Resume playing
+
+**Path:** Settings > Advanced > Resume playing
+
+Continues playback after an interruption, such as a phone call.
+
+- **Default:** Disabled
 
 ::: warning
 On some builds, entering fullscreen can resume a video that was paused. If that happens, keep the selected playback mode and the exact sequence (pause, enter fullscreen, rotate, return, etc.) for a report; it is not the same setting as resume after an interruption.
 :::
 
-## Always start from the beginning
+### Resume playback and Always start play from beginning
 
-Disables the "resume playback" feature for videos you've already started watching. Every video will start from 00:00.
+**Resume playback** (**Settings > History and cache**, enabled by default)
+reopens a video you already started at the position where you stopped.
+**Always start play from beginning** (**Settings > Advanced**, disabled by
+default) ignores that saved position, so every video starts from 00:00.
+
+### Use fast inexact seek
+
+**Path:** Settings > Advanced > Use fast inexact seek
+
+Seeks faster but less precisely. With it enabled, jumps of 5, 15 or 25 seconds
+do not land exactly.
 
 - **Default:** Disabled
 
-## Remember popup properties
+### Video loading timeout
 
-The app will remember the size and position of the popup player from your last session.
+**Path:** Settings > Advanced > Video loading timeout
 
-- **Default:** Enabled
-
-## Fast forward/rewind duration
-
-Sets the amount of time to skip forward or backward when you double-tap the sides of the player.
+How long PipePipe waits for the video information to load. When the time runs
+out, loading stops and you see an explicit error instead of an endless spinner.
 
 - **Options:** 5, 10, 15, 20, 25, 30 seconds.
 - **Default:** 10 seconds
 
-## Long press to speed up playback
+### Force end on overtime
 
-Allows you to temporarily speed up the video by long-pressing on the player.
+**Path:** Settings > Advanced > Force end on overtime
 
-- **Options:** 0.1x to 5x, Disable.
-- **Default:** 5x
+Ends playback when the position goes past the video duration, as a workaround
+for streams that never stop on their own.
 
-## Sleep timer
+- **Default:** Disabled
 
-Automatically stops playback after a set amount of time.
+### Gestures, chat and danmaku
 
-- **Options:** 5, 10, 15, 20, 30 minutes, 1 hour.
-- **Default:** 1 hour
-
-## Gesture settings
-
-Opens a sub-menu to configure the player's swipe gestures.
-
-## Scrolling comment settings
-
-Opens a sub-menu to configure the danmaku-style (scrolling) live chat comments.
-
-## Subtitles
-
-Opens a sub-menu to configure subtitle appearance and subtitle-related choices. Ordinary caption tracks are supplied by the service/video. Automatic translation is a separate YouTube feature and requires a YouTube login; a greyed-out translation control can therefore mean that no supported login is active, not that captions are missing.
-
-When a subtitle problem is reported, distinguish these cases: no normal track is offered; a normal track does not render; an automatic translation cannot be selected; or a selected translation is wrong. Include the video URL, source/target languages, selected track, login state, and app version. Never include cookies or account credentials.
+Swipe gestures, pinch to zoom, the lock button, the seek duration and the
+long-press speed are on **Settings > Gestures**: see
+[Playback Gestures](./playback-gestures). Live chat and scrolling comments
+(danmaku) are on **Settings > Appearance**: see
+[Live chat and danmaku](./core-features#live-chat-and-danmaku).
