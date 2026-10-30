@@ -15,7 +15,7 @@ List<VideoStream>     videoOnlyStreams;  // video with no audio track
 List<SubtitlesStream> subtitles;
 ```
 
-La separación es justo el objetivo. Los formatos progresivos envían una sola pista mezclada (muxed), eso es `videoStreams`. La reproducción adaptativa, en cambio, empareja un `videoOnlyStream` con un `audioStream` separado y deja que el reproductor elija cada uno de forma independiente según el ancho de banda. El extractor expone las tres para que el reproductor pueda escoger su propia combinación, en lugar de que el extractor decida por él.
+La separación es justo el objetivo. Los formatos progresivos envían una sola pista mezclada (muxed), eso es `videoStreams`. La reproducción adaptativa, en cambio, empareja un flujo de `videoOnlyStreams` con uno de `audioStreams` y deja que el reproductor elija cada uno de forma independiente según el ancho de banda. El extractor expone las tres para que el reproductor pueda escoger su propia combinación, en lugar de que el extractor decida por él.
 
 ## Qué es un `Stream`
 

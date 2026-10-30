@@ -66,14 +66,33 @@ mediante el reparto paralelo `CancellableCall` del [Flujo de extracción](./extr
 
 YouTube protege las URLs de flujo de dos formas: una **firma** revuelta, y un **parámetro `n`** de throttling que lastra la velocidad de reproducción si no se transforma. La forma habitual de resolver ambos es descargar el `base.js` del player y ejecutar su JavaScript.
 
-Este fork lo hace de otra manera, y es la mayor divergencia respecto a upstream. En lugar de ejecutar `base.js` en Rhino en el dispositivo, `YoutubeApiDecoder` delega la transformación a un servicio alojado por PipePipe:
+Este fork lo hace de otra manera, y es la mayor divergencia respecto a upstream.
+Ya no hay motor de JavaScript en el extractor. `YoutubeApiDecoder` consulta un
+decodificador en dos pasos:
+
+1. **El decodificador local que registra la app.** PipePipe registra
+   `WebViewJavaScriptDecoder` al arrancar con `YoutubeApiDecoder.setLocalDecoder()`;
+   ejecuta el código del player en la WebView de Android. Para encontrar el player
+   actual, lee una página web de YouTube; cuando YouTube responde a esa página con una
+   comprobación antibots, los metadatos del player vienen de la API de decodificación:
+   una dirección saturada pierde la decodificación local pero mantiene la
+   reproducción.
+2. **La API de decodificación de PipePipe**, usada cuando no hay decodificador
+   local o cuando falla. Un decodificador local que falla se descarta y se vacía
+   la caché, así que las peticiones siguientes van directas a la API:
 
 ```java
-YoutubeApiDecoder.decodeSignature(playerId, sig);            // POST api.pipepipe.dev/decoder/decode
-YoutubeApiDecoder.decodeThrottlingParameter(playerId, nParam);
+// petición de respaldo, un valor cada vez
+GET https://api.pipepipe.dev/decoder/decode?player=<playerId>&sig=<value>
+GET https://api.pipepipe.dev/decoder/decode?player=<playerId>&n=<value>
 ```
 
-`YoutubeJavaScriptPlayerManager` es la puerta de entrada (`getSignatureTimestamp`, `deobfuscateSignature`, `getUrlWithThrottlingParameterDeobfuscated`), con los resultados en caché. Rhino sigue siendo una dependencia, pero la ruta caliente es el decodificador remoto. Tenlo presente para escenarios sin conexión o de auto-alojamiento: el descifrado de las URLs de flujo depende de que ese servicio sea accesible.
+`YoutubeJavaScriptPlayerManager` es la puerta de entrada (`getSignatureTimestamp`,
+`deobfuscateSignature`, `getUrlWithThrottlingParameterDeobfuscated`,
+`deobfuscateBatch`), con resultados en caché. Ten en cuenta los dos caminos en
+escenarios sin conexión o de auto-alojamiento: con una WebView que funcione, el
+descifrado se queda en el dispositivo; sin ella, depende de que la API sea
+accesible.
 
 ## `ItagItem`: de itag a formato
 
