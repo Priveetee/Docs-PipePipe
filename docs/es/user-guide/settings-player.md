@@ -1,14 +1,16 @@
 # Ajustes del Reproductor
 
-Esta sección cubre todos los ajustes relacionados con el reproductor de vídeo y audio.
+Abre **Ajustes > Reproductor** para elegir la calidad, los formatos y el
+comportamiento del reproductor. Algunas opciones de reproducción están en otras
+pantallas; aparecen al final de esta página, con su ruta exacta.
 
-![Ajustes de reproductor PipePipe en Android 16](/screenshots/pipepipe-player-5.3.1-beta-api36.png)
+![Ajustes de reproductor PipePipe en Android 16](/screenshots/pipepipe-player-5.5.0-api36.png)
 
 *Captura de referencia: Android 16/API 36. El orden y las opciones pueden cambiar; usa la búsqueda de Ajustes si tu pantalla es distinta.*
 
 ## Resolución por defecto
 
-Establece la calidad de vídeo preferida para todos los vídeos reproducidos en el reproductor principal.
+Establece la calidad de vídeo preferida para los vídeos reproducidos en el reproductor principal.
 
 - **Opciones:** Mejor resolución, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p.
 - **Por defecto:** 720p
@@ -27,6 +29,18 @@ Establece la calidad de vídeo preferida para los vídeos reproducidos en el rep
 ::: info
 Una resolución más baja suele bastar para la pequeña ventana del popup y consume menos recursos.
 :::
+
+## Calidad de audio preferida
+
+Cuando un vídeo ofrece varias pistas de audio de distinta calidad, este ajuste
+decide cuál elige PipePipe.
+
+- **Opciones:** Alta (mayor tasa de bits), Media (~128 kbps), Baja (menor tasa de bits, ahorra datos).
+- **Por defecto:** Alta (mayor tasa de bits)
+
+Cuando [Limitar resolución al usar datos móviles](#limitar-resolucion-al-usar-datos-moviles)
+está activo, PipePipe siempre toma la pista de audio más ligera, elijas lo que
+elijas aquí.
 
 ## Calidad durante un directo
 
@@ -73,72 +87,139 @@ resolución o una inferior. Si VP9 también falla, desmarca VP9 y HEVC para deja
 AVC disponible y prueba 720p. Sigue la [guía completa de MediaCodec](/es/issues/android#el-video-se-detiene-al-cabo-de-un-rato-con-un-error-av1).
 :::
 
-## Limitar la resolución con datos móviles
+## Fijar video en la parte superior
 
-Cambia automáticamente a una resolución más baja cuando no estás conectado a Wi-Fi para ahorrar datos.
-
-- **Opciones:** Sin límite, 1080p60, 1080p, 720p60, 720p, 480p, 360p, 240p, 144p.
-- **Por defecto:** 480p
-
-## Solicitar el foco de audio
-
-Garantiza que PipePipe sea la única app que reproduce audio. Cuando está activado, otras apps (como los reproductores de música) se pausan al iniciarse un vídeo de PipePipe.
+Mantiene el vídeo arriba de la pantalla mientras te desplazas por los
+comentarios, la descripción o los elementos relacionados.
 
 - **Por defecto:** Activado
 
-## Reanudar la reproducción
+## Temporizador de sueño
 
-Reanuda automáticamente la reproducción tras una interrupción, como una llamada telefónica.
+Define cuánto dura el temporizador cuando lo inicias desde la página del vídeo o
+desde el reproductor. La reproducción se detiene al terminar el tiempo.
 
-- **Por defecto:** Activado
+- **Opciones:** 5, 10, 15, 20, 30 minutos, 1 hora.
+- **Por defecto:** 15 minutos
 
-::: warning
-En algunas versiones, entrar en pantalla completa puede reanudar un vídeo que estaba en pausa. Conserva la secuencia exacta (pausa, pantalla completa, rotación, volver, etc.) para un informe: no es el mismo ajuste que reanudar tras una interrupción.
-:::
+## Subtítulos
 
-## Empezar siempre desde el principio
+Abre la pantalla de estilo de los subtítulos: tamaño del texto y fondo. El
+cambio se aplica al reiniciar la aplicación. Las pistas de subtítulos normales
+las proporcionan el servicio y el vídeo; esta pantalla solo cambia su aspecto.
 
-Desactiva la función de "reanudar la reproducción" para los vídeos que ya has empezado a ver. Cada vídeo empezará desde 00:00.
+La traducción automática es una función aparte de YouTube y requiere iniciar
+sesión en YouTube. Sus dos ajustes están en **Ajustes > Avanzado**: **Mostrar
+subtítulos traducidos automáticamente** y **Traducir subtítulos automáticamente
+a** (inglés por defecto). Un control de traducción en gris significa que no hay
+ninguna sesión de YouTube activa, no que falten subtítulos.
+
+![Ajustes del reproductor con Subtítulos y Rebobinar/avanzar rápido en lugar de anterior/siguiente en Android 16](/screenshots/pipepipe-player-end-5.5.0-api36.png)
+
+Al informar de un problema con los subtítulos, indica qué caso tienes: no se
+ofrece ninguna pista normal; una pista normal no se muestra; no se puede elegir
+una traducción automática; o la traducción elegida es incorrecta. Incluye la URL
+del vídeo, los idiomas de origen y destino, la pista elegida, el estado de la
+sesión y la versión de la aplicación. No incluyas nunca cookies ni credenciales.
+
+## Rotación y pantalla completa
+
+- **Rotar pantalla completa a la orientación del video** gira la pantalla a
+  vertical u horizontal según el vídeo cuando estás en pantalla completa.
+  **Por defecto:** Activado
+- **Cambiar automáticamente a pantalla completa al girar** entra en pantalla
+  completa al girar el teléfono en horizontal y sale al volver a vertical. Solo
+  funciona si el giro automático de Android está activado. **Por defecto:**
+  Activado
+
+## Rebobinar/avanzar rápido en lugar de anterior/siguiente
+
+Sustituye los botones anterior y siguiente de la notificación de reproducción
+por rebobinar y avanzar rápido (Android 13 y posteriores), y hace que las teclas
+anterior y siguiente de los dispositivos Bluetooth y los auriculares retrocedan
+o avancen en el vídeo en lugar de pasar a otro.
 
 - **Por defecto:** Desactivado
 
-## Recordar las propiedades del popup
+El tamaño de cada salto es la **Duración de avance/retroceso rápido** de
+[Gestos de reproducción](./playback-gestures#duracion-de-avance-retroceso-rapido).
 
-La app recordará el tamaño y la posición del reproductor popup de tu última sesión.
+## Opciones de reproducción en otras pantallas
+
+Estas opciones también cambian cómo se comporta la reproducción, pero no están
+en la pantalla Reproductor.
+
+### Limitar resolución al usar datos móviles
+
+**Ruta:** Ajustes > Avanzado > Limitar resolución al usar datos móviles
+
+Limita la resolución del vídeo cuando no estás en Wi-Fi.
+
+- **Opciones:** Sin límite, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p.
+- **Por defecto:** Sin límite
+
+### Requiere enfoque de audio
+
+**Ruta:** Ajustes > Avanzado > Requiere enfoque de audio
+
+Garantiza que PipePipe sea la única aplicación que reproduce sonido: las demás,
+como un reproductor de música, se pausan cuando empieza un vídeo de PipePipe.
 
 - **Por defecto:** Activado
 
-## Duración del avance/retroceso rápido
+### Reanudar la reproducción tras una interrupción
 
-Establece la cantidad de tiempo que se salta hacia delante o hacia atrás cuando tocas dos veces los lados del reproductor.
+**Ruta:** Ajustes > Avanzado > Reanudar reproducción
+
+Continúa la reproducción después de una interrupción, como una llamada.
+
+- **Por defecto:** Desactivado
+
+::: warning
+En algunas versiones, entrar en pantalla completa puede reanudar un vídeo en pausa. Si ocurre, anota el modo de reproducción elegido y la secuencia exacta (pausa, pantalla completa, rotación, volver, etc.) para el informe; no es el mismo ajuste que reanudar tras una interrupción.
+:::
+
+### Reanudar en la última posición y Siempre empieza desde el principio
+
+**Reanudar reproducción** en **Ajustes > Historial y caché** (activado por
+defecto) vuelve a abrir un vídeo ya empezado donde lo dejaste. **Siempre empieza
+a reproducir desde el principio** en **Ajustes > Avanzado** (desactivado por
+defecto) ignora esa posición, y cada vídeo empieza en 00:00. Los dos ajustes
+«Reanudar reproducción» tienen el mismo nombre en español: el de Historial y
+caché trata la posición, el de Avanzado trata las interrupciones.
+
+### Usar búsqueda rápida inexacta
+
+**Ruta:** Ajustes > Avanzado > Usar búsqueda rápida inexacta
+
+Avanza o retrocede más rápido, pero con menos precisión. Con este ajuste, los
+saltos de 5, 15 o 25 segundos no caen exactamente.
+
+- **Por defecto:** Desactivado
+
+### Tiempo de espera de carga de video
+
+**Ruta:** Ajustes > Avanzado > Tiempo de espera de carga de video
+
+Cuánto espera PipePipe la información del vídeo. Cuando se agota el tiempo, la
+carga se detiene y ves un error claro en lugar de una carga sin fin.
 
 - **Opciones:** 5, 10, 15, 20, 25, 30 segundos.
 - **Por defecto:** 10 segundos
 
-## Mantener pulsado para acelerar la reproducción
+### Forzar fin al exceder el tiempo
 
-Te permite acelerar temporalmente el vídeo manteniendo pulsado sobre el reproductor.
+**Ruta:** Ajustes > Avanzado > Forzar fin al exceder el tiempo
 
-- **Opciones:** De 0.1x a 5x, Desactivar.
-- **Por defecto:** 5x
+Termina la reproducción cuando la posición supera la duración del vídeo, para
+sortear los streams que nunca terminan solos.
 
-## Temporizador de apagado
+- **Por defecto:** Desactivado
 
-Detiene automáticamente la reproducción tras un tiempo establecido.
+### Gestos, chat y danmaku
 
-- **Opciones:** 5, 10, 15, 20, 30 minutos, 1 hora.
-- **Por defecto:** 1 hora
-
-## Ajustes de gestos
-
-Abre un submenú para configurar los gestos de deslizamiento del reproductor.
-
-## Ajustes de comentarios desplazables
-
-Abre un submenú para configurar los comentarios de chat en directo estilo Danmaku (desplazables).
-
-## Subtítulos
-
-Abre un submenú para la apariencia y las opciones relacionadas con subtítulos. Las pistas normales las proporciona el servicio o el vídeo. La traducción automática es una función distinta de YouTube y requiere iniciar sesión en YouTube; un control de traducción en gris puede indicar que no hay una sesión compatible activa, no que falten subtítulos.
-
-Al informar, distingue: no aparece ninguna pista normal; una pista normal no se muestra; no se puede seleccionar traducción automática; o la traducción elegida es incorrecta. Incluye URL, idiomas de origen/destino, pista seleccionada, estado de inicio de sesión y versión, sin cookies ni credenciales.
+Los gestos de deslizamiento, pellizcar para hacer zoom, el botón de bloqueo, la
+duración de los saltos y la velocidad de la pulsación larga están en **Ajustes >
+Configuración de gestos**: consulta [Gestos de reproducción](./playback-gestures).
+El chat en vivo y los comentarios en movimiento (danmaku) están en **Ajustes >
+Apariencia**: consulta [Chat en vivo y danmaku](./core-features#chat-en-vivo-y-danmaku).
