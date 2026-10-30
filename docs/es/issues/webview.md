@@ -108,20 +108,20 @@ Son resultados de reproducción de extremo a extremo, no pruebas que terminaron
 después de cargar el inicio, una miniatura o la página del vídeo.
 
 <div class="screenshot-callout" role="img" aria-label="Reproducción de YouTube en PipePipe en Android 6 con la WebView 44 original">
-  <img src="/screenshots/pipepipe-playback-5.2.4-beta-android6-webview44.png" alt="Reproducción de YouTube en PipePipe en Android 6 con WebView 44">
-  <svg viewBox="0 0 1080 1920" aria-hidden="true">
-    <rect class="callout-box" x="12" y="62" width="1056" height="608" rx="28" />
-    <path class="callout-arrow" d="M 920 760 L 990 682 M 950 696 L 990 682 L 980 724" />
-    <circle class="callout-number" cx="920" cy="760" r="42" /><text x="920" y="760">1</text>
+  <img src="/screenshots/pipepipe-playback-5.5.0-android6-webview44.png" alt="Reproducción de YouTube en PipePipe en Android 6 con WebView 44">
+  <svg viewBox="0 0 1080 960" aria-hidden="true">
+    <rect class="callout-box" x="12" y="66" width="1056" height="608" rx="28" />
+    <path class="callout-arrow" d="M 920 770 L 990 692 M 950 706 L 990 692 L 980 734" />
+    <circle class="callout-number" cx="920" cy="770" r="42" /><text x="920" y="770">1</text>
   </svg>
 </div>
 
 *Android 6/API 23 · WebView AOSP 44 original · sin servicios de Google. **1** resalta un fotograma real del vídeo en movimiento.*
 
 <div class="screenshot-callout" role="img" aria-label="Reproducción de YouTube en PipePipe en Android 7 con la WebView 52 original">
-  <img src="/screenshots/pipepipe-playback-5.2.4-beta-android7-webview52.png" alt="Reproducción de YouTube en PipePipe en Android 7 con WebView 52">
-  <svg viewBox="0 0 1080 1920" aria-hidden="true">
-    <rect class="callout-box" x="12" y="72" width="1056" height="608" rx="28" />
+  <img src="/screenshots/pipepipe-playback-5.5.0-android7-webview52.png" alt="Reproducción de YouTube en PipePipe en Android 7 con WebView 52">
+  <svg viewBox="0 0 1080 960" aria-hidden="true">
+    <rect class="callout-box" x="12" y="66" width="1056" height="608" rx="28" />
     <path class="callout-arrow" d="M 920 770 L 990 692 M 950 706 L 990 692 L 980 734" />
     <circle class="callout-number" cx="920" cy="770" r="42" /><text x="920" y="770">2</text>
   </svg>
@@ -130,9 +130,9 @@ después de cargar el inicio, una miniatura o la página del vídeo.
 *Android 7/API 24 · WebView AOSP 52 original · sin Chrome ni servicios de Google. **2** resalta la reproducción en movimiento.*
 
 <div class="screenshot-callout" role="img" aria-label="Reproducción de YouTube en PipePipe en Android 8.1 con la WebView 61 original">
-  <img src="/screenshots/pipepipe-playback-5.2.4-beta-android8-webview61.png" alt="Reproducción de YouTube en PipePipe en Android 8.1 con WebView 61">
-  <svg viewBox="0 0 1080 1920" aria-hidden="true">
-    <rect class="callout-box" x="12" y="72" width="1056" height="608" rx="28" />
+  <img src="/screenshots/pipepipe-playback-5.5.0-android8-webview61.png" alt="Reproducción de YouTube en PipePipe en Android 8.1 con WebView 61">
+  <svg viewBox="0 0 1080 960" aria-hidden="true">
+    <rect class="callout-box" x="12" y="66" width="1056" height="608" rx="28" />
     <path class="callout-arrow" d="M 920 770 L 990 692 M 950 706 L 990 692 L 980 734" />
     <circle class="callout-number" cx="920" cy="770" r="42" /><text x="920" y="770">3</text>
   </svg>

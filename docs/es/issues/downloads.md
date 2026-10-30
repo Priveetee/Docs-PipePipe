@@ -11,7 +11,7 @@ Anota servicio y URL, formato/resolución, carpeta o proveedor de documentos, es
 - Un fallo de almacenamiento necesita Android y destino: interno, SD o proveedor de documentos.
 - Pedir miniatura para un audio es una función, no un bug de reproducción.
 
-![Ajustes de descarga PipePipe en Android 16](/screenshots/pipepipe-download-5.2.3-api36.png)
+![Ajustes de descarga PipePipe en Android 16](/screenshots/pipepipe-download-5.5.0-api36.png)
 
 *Captura de referencia: Android 16/API 36. Las carpetas de vídeo/audio son destinos finales; no representan espacio temporal interno.*
 

@@ -8,16 +8,15 @@ Si una issue menciona una versión preliminar, comprueba su fecha y sus notas en
 la página de releases antes de instalarla; puede ser anterior a la última
 versión estable.
 
-La comprobación integrada de actualizaciones es un mecanismo de aviso: indica que hay una versión disponible, no sustituye silenciosamente el APK instalado. En **Ajustes → Actualizaciones**, comprueba la búsqueda de actualizaciones y **Mostrar actualizaciones preliminares** antes de informar que no aparece una beta esperada.
+La comprobación integrada de actualizaciones es un mecanismo de aviso: indica que hay una versión disponible, no sustituye silenciosamente el APK instalado. En **Ajustes → Actualizaciones**, comprueba la búsqueda de actualizaciones y **Mostrar pre-lanzamientos** antes de informar que no aparece una beta esperada.
 
 <div class="screenshot-callout" role="img" aria-label="Ajustes de actualizaciones PipePipe con preliminares y comprobación manual resaltados">
-  <img src="/screenshots/pipepipe-updates-5.3.1-beta-api36.png" alt="Ajustes de actualizaciones PipePipe en Android 16">
-  <svg viewBox="0 0 1080 2340" aria-hidden="true">
-    <rect class="callout-box" x="25" y="555" width="1030" height="235" rx="28" />
-    <path class="callout-arrow" d="M 900 470 L 900 535 M 875 510 L 900 535 L 925 510" />
-    <circle class="callout-number" cx="990" cy="580" r="42" /><text x="990" y="580">1</text>
-    <rect class="callout-box" x="25" y="805" width="1030" height="175" rx="28" />
-    <circle class="callout-number" cx="990" cy="830" r="42" /><text x="990" y="830">2</text>
+  <img src="/screenshots/pipepipe-updates-5.5.0-api36.png" alt="Ajustes de actualizaciones PipePipe en Android 16">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="12" y="545" width="1056" height="190" rx="28" />
+    <circle class="callout-number" cx="760" cy="545" r="42" /><text x="760" y="545">1</text>
+    <rect class="callout-box" x="12" y="790" width="1056" height="175" rx="28" />
+    <circle class="callout-number" cx="760" cy="790" r="42" /><text x="760" y="790">2</text>
   </svg>
 </div>
 

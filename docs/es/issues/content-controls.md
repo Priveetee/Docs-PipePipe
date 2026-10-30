@@ -16,7 +16,7 @@ Incluye URL, idioma, pista seleccionada, sesión y tipo: subtítulos normales o 
 
 Usa uno de estos diagnósticos: «no se lista pista original», «se lista pista original pero no se muestra», «traducción automática no disponible sin sesión» o «traducción automática incorrecta con sesión». El último necesita idiomas origen/destino; ninguno necesita cookies ni credenciales.
 
-![Entrada de subtítulos del reproductor](/screenshots/pipepipe-player-captions-5.2.3-api36.png)
+![Ajustes del reproductor con la entrada Subtítulos](/screenshots/pipepipe-player-end-5.5.0-api36.png)
 
 La entrada Subtítulos configura la presentación de captions del reproductor. No
 hace disponible por sí sola la traducción automática. La issue cerrada

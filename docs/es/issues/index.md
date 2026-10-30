@@ -10,7 +10,7 @@ Esta sección es el mapa para usuarios de los problemas de PipePipe. Parte del s
 2. Repite el problema una vez y anota la hora, la URL o consulta afectada y el endpoint de YouTube seleccionado.
 3. Abre la categoría correspondiente. Mantén síntomas distintos en informes distintos.
 
-![Ajustes PipePipe en Android 16](/screenshots/pipepipe-settings-5.3.1-beta-api36.png)
+![Ajustes PipePipe en Android 16](/screenshots/pipepipe-settings-5.5.0-api36.png)
 
 *Captura de referencia: Android 16/API 36. Las categorías y su orden pueden cambiar; sigue el texto y usa la búsqueda de Ajustes si tu pantalla es distinta.*
 
