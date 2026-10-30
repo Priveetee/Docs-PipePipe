@@ -13,7 +13,7 @@ collects the information that is actually useful for a diagnosis.
    selected YouTube extraction endpoint.
 3. Open the matching category below. Keep separate symptoms in separate reports.
 
-![PipePipe Settings on Android 16](/screenshots/pipepipe-settings-5.3.1-beta-api36.png)
+![PipePipe Settings on Android 16](/screenshots/pipepipe-settings-5.5.0-api36.png)
 
 *Reference capture: Android 16/API 36. Settings categories and their order can change; use the text and search Settings if your screen differs.*
 

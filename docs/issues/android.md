@@ -50,33 +50,33 @@ AV1 version.
    tap it.
 
 <div class="screenshot-callout" role="img" aria-label="PipePipe main screen with the menu button highlighted">
-  <img src="/screenshots/pipepipe-home-5.3.1-beta-api36.png" alt="PipePipe main screen showing the menu button in the top-left corner on Android 16">
+  <img src="/screenshots/pipepipe-home-5.5.0-api36.png" alt="PipePipe main screen showing the menu button in the top-left corner on Android 16">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="8" y="58" width="142" height="158" rx="24" />
-    <path class="callout-arrow" d="M 280 285 L 120 185 M 183 195 L 120 185 L 151 240" />
-    <circle class="callout-number" cx="280" cy="285" r="42" /><text x="280" y="285">1</text>
+    <rect class="callout-box" x="8" y="140" width="146" height="146" rx="24" />
+    <path class="callout-arrow" d="M 280 380 L 120 260 M 183 270 L 120 260 L 151 315" />
+    <circle class="callout-number" cx="280" cy="380" r="42" /><text x="280" y="380">1</text>
   </svg>
 </div>
 
 2. The side menu opens. Tap **Settings** at the bottom of the list.
 
 <div class="screenshot-callout" role="img" aria-label="PipePipe side menu with Settings highlighted">
-  <img src="/screenshots/pipepipe-drawer-settings-5.3.1-beta-api36.png" alt="PipePipe side menu showing Settings on Android 16">
+  <img src="/screenshots/pipepipe-drawer-settings-5.5.0-api36.png" alt="PipePipe side menu showing Settings on Android 16">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="12" y="1205" width="720" height="190" rx="28" />
-    <path class="callout-arrow" d="M 820 1320 L 710 1310 M 762 1275 L 710 1310 L 770 1340" />
-    <circle class="callout-number" cx="820" cy="1320" r="42" /><text x="820" y="1320">2</text>
+    <rect class="callout-box" x="30" y="1365" width="710" height="145" rx="28" />
+    <path class="callout-arrow" d="M 840 1440 L 750 1437 M 790 1405 L 750 1437 L 792 1470" />
+    <circle class="callout-number" cx="840" cy="1440" r="42" /><text x="840" y="1440">2</text>
   </svg>
 </div>
 
 3. On the Settings screen, tap **Player**.
 
 <div class="screenshot-callout" role="img" aria-label="PipePipe Settings screen with Player highlighted">
-  <img src="/screenshots/pipepipe-settings-5.3.1-beta-api36.png" alt="PipePipe Settings screen showing Player on Android 16">
+  <img src="/screenshots/pipepipe-settings-5.5.0-api36.png" alt="PipePipe Settings screen showing Player on Android 16">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="12" y="205" width="1056" height="155" rx="28" />
-    <path class="callout-arrow" d="M 900 450 L 980 350 M 930 380 L 980 350 L 968 410" />
-    <circle class="callout-number" cx="900" cy="450" r="42" /><text x="900" y="450">3</text>
+    <rect class="callout-box" x="12" y="295" width="1056" height="140" rx="28" />
+    <path class="callout-arrow" d="M 900 540 L 980 440 M 930 470 L 980 440 L 968 500" />
+    <circle class="callout-number" cx="900" cy="540" r="42" /><text x="900" y="540">3</text>
   </svg>
 </div>
 
@@ -84,11 +84,11 @@ AV1 version.
    though it does not look like a switch.
 
 <div class="screenshot-callout" role="img" aria-label="PipePipe Player settings with Enable advanced formats highlighted">
-  <img src="/screenshots/pipepipe-player-5.3.1-beta-api36.png" alt="PipePipe Player settings showing Enable advanced formats on Android 16">
+  <img src="/screenshots/pipepipe-player-5.5.0-api36.png" alt="PipePipe Player settings showing Enable advanced formats on Android 16">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="12" y="580" width="1056" height="435" rx="28" />
-    <path class="callout-arrow" d="M 890 1090 L 990 1000 M 932 1020 L 990 1000 L 968 1058" />
-    <circle class="callout-number" cx="890" cy="1090" r="42" /><text x="890" y="1090">4</text>
+    <rect class="callout-box" x="12" y="895" width="1056" height="470" rx="28" />
+    <path class="callout-arrow" d="M 890 1440 L 990 1370 M 932 1385 L 990 1370 L 968 1428" />
+    <circle class="callout-number" cx="890" cy="1440" r="42" /><text x="890" y="1440">4</text>
   </svg>
 </div>
 
@@ -96,11 +96,11 @@ AV1 version.
    that its box becomes empty. Leave **VP9** checked for the first retest.
 
 <div class="screenshot-callout" role="img" aria-label="Advanced formats dialog with AV01 enabled and highlighted">
-  <img src="/screenshots/pipepipe-advanced-formats-av01-on-5.3.1-beta-api36.png" alt="PipePipe advanced formats dialog with a red check beside AV01 on Android 16">
+  <img src="/screenshots/pipepipe-advanced-formats-av01-on-5.5.0-api36.png" alt="PipePipe advanced formats dialog with a red check beside AV01 on Android 16">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="100" y="1015" width="860" height="155" rx="24" />
-    <path class="callout-arrow" d="M 935 1235 L 900 1150 M 889 1198 L 900 1150 L 930 1190" />
-    <circle class="callout-number" cx="935" cy="1235" r="42" /><text x="935" y="1235">5</text>
+    <rect class="callout-box" x="60" y="1085" width="960" height="142" rx="24" />
+    <path class="callout-arrow" d="M 935 1310 L 900 1235 M 889 1283 L 900 1235 L 930 1275" />
+    <circle class="callout-number" cx="935" cy="1310" r="42" /><text x="935" y="1310">5</text>
   </svg>
 </div>
 
@@ -108,14 +108,14 @@ AV1 version.
    **Cancel**, because that discards the change.
 
 <div class="screenshot-callout" role="img" aria-label="Advanced formats dialog with AV01 disabled and OK highlighted">
-  <img src="/screenshots/pipepipe-advanced-formats-av01-off-5.3.1-beta-api36.png" alt="PipePipe advanced formats dialog with an empty box beside AV01 and the OK button on Android 16">
+  <img src="/screenshots/pipepipe-advanced-formats-av01-off-5.5.0-api36.png" alt="PipePipe advanced formats dialog with an empty box beside AV01 and the OK button on Android 16">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="100" y="1015" width="860" height="155" rx="24" />
-    <path class="callout-arrow" d="M 940 970 L 900 1040 M 940 1010 L 900 1040 L 910 992" />
-    <circle class="callout-number" cx="940" cy="970" r="42" /><text x="940" y="970">6</text>
-    <rect class="callout-box" x="790" y="1395" width="205" height="185" rx="24" />
-    <path class="callout-arrow" d="M 730 1640 L 820 1560 M 768 1575 L 820 1560 L 800 1610" />
-    <circle class="callout-number" cx="730" cy="1640" r="42" /><text x="730" y="1640">7</text>
+    <rect class="callout-box" x="60" y="1085" width="960" height="142" rx="24" />
+    <path class="callout-arrow" d="M 940 1000 L 900 1075 M 940 1040 L 900 1075 L 910 1030" />
+    <circle class="callout-number" cx="940" cy="1000" r="42" /><text x="940" y="1000">6</text>
+    <rect class="callout-box" x="790" y="1490" width="195" height="162" rx="24" />
+    <path class="callout-arrow" d="M 730 1730 L 820 1655 M 768 1670 L 820 1655 L 800 1705" />
+    <circle class="callout-number" cx="730" cy="1730" r="42" /><text x="730" y="1730">7</text>
   </svg>
 </div>
 

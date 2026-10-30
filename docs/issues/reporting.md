@@ -20,7 +20,7 @@ of Android's **WebView implementation** setting. For search, include an expected
 result. For playback, say whether the error happens on startup, during playback,
 or after a seek.
 
-![PipePipe network error with Report action](/screenshots/pipepipe-network-error-5.2.3-api36.png)
+![PipePipe network error with Report action](/screenshots/pipepipe-network-error-5.5.0-api36.png)
 
 When PipePipe offers **REPORT**, open it before retrying or clearing data. The
 generated page contains the service, URL/request, endpoint, language/country,
@@ -28,7 +28,7 @@ version, and error details that were essential in recent SABR fixes. Remove or
 redact a private URL, cookie, token, account detail, or other sensitive text
 before sharing it publicly.
 
-![PipePipe generated error report](/screenshots/pipepipe-error-report-5.2.3-api36.png)
+![PipePipe generated error report](/screenshots/pipepipe-error-report-5.5.0-api36.png)
 
 *Reference captures: Android 16/API 36. The concrete error is
 only an example; report the fields shown by your own failure.*

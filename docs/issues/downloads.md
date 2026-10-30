@@ -11,7 +11,7 @@ Record the service and URL, selected format/resolution, download directory or do
 - A storage-provider failure needs the Android version and whether the destination is internal storage, SD card, or a document provider.
 - An audio download without artwork or a thumbnail is a feature request, not a playback bug.
 
-![PipePipe Download settings on Android 16](/screenshots/pipepipe-download-5.2.3-api36.png)
+![PipePipe Download settings on Android 16](/screenshots/pipepipe-download-5.5.0-api36.png)
 
 *Reference capture: Android 16/API 36. The video/audio folder controls define final destinations; they do not show temporary internal working storage.*
 

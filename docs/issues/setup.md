@@ -7,16 +7,15 @@ Check the installed version against [GitHub Releases](https://github.com/Infinit
 If an issue names a prerelease, check its date and notes on the release page
 before installing it; a prerelease can be older than the latest stable build.
 
-The built-in update check is a notification mechanism: it tells Android/PipePipe that an update is available; it does not silently replace the installed APK. In **Settings → Updates**, check whether update checking is enabled and whether **Show prerelease updates** is enabled before reporting that an expected beta did not appear.
+The built-in update check is a notification mechanism: it tells Android/PipePipe that an update is available; it does not silently replace the installed APK. In **Settings → Updates**, check whether update checking is enabled and whether **Show pre-releases** is enabled before reporting that an expected beta did not appear.
 
 <div class="screenshot-callout" role="img" aria-label="PipePipe Updates settings with the Show pre-releases and Check for updates controls highlighted">
-  <img src="/screenshots/pipepipe-updates-5.3.1-beta-api36.png" alt="PipePipe Updates settings on Android 16">
-  <svg viewBox="0 0 1080 2340" aria-hidden="true">
-    <rect class="callout-box" x="25" y="555" width="1030" height="235" rx="28" />
-    <path class="callout-arrow" d="M 900 470 L 900 535 M 875 510 L 900 535 L 925 510" />
-    <circle class="callout-number" cx="990" cy="580" r="42" /><text x="990" y="580">1</text>
-    <rect class="callout-box" x="25" y="805" width="1030" height="175" rx="28" />
-    <circle class="callout-number" cx="990" cy="830" r="42" /><text x="990" y="830">2</text>
+  <img src="/screenshots/pipepipe-updates-5.5.0-api36.png" alt="PipePipe Updates settings on Android 16">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="12" y="545" width="1056" height="190" rx="28" />
+    <circle class="callout-number" cx="760" cy="545" r="42" /><text x="760" y="545">1</text>
+    <rect class="callout-box" x="12" y="790" width="1056" height="175" rx="28" />
+    <circle class="callout-number" cx="760" cy="790" r="42" /><text x="760" y="790">2</text>
   </svg>
 </div>
 

@@ -16,7 +16,7 @@ Include the video URL, language, selected subtitle track, login state, and wheth
 
 Use one of these descriptions: “no original caption track is listed”, “original captions are listed but do not render”, “automatic translation is unavailable while signed out”, or “automatic translation is wrong while signed in”. The last case needs source and target language; none of them needs account credentials or cookies.
 
-![Player Captions entry](/screenshots/pipepipe-player-captions-5.2.3-api36.png)
+![Player settings with the Captions entry](/screenshots/pipepipe-player-end-5.5.0-api36.png)
 
 The Captions entry controls player caption presentation. It does not by itself
 make automatic translation available. Closed report [#2627](https://github.com/InfinityLoop1308/PipePipe/issues/2627)
