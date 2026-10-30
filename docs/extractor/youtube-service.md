@@ -63,14 +63,31 @@ responses and merges them, using the parallel `CancellableCall` fan-out from
 
 YouTube protects stream URLs two ways: a scrambled **signature**, and a throttling **`n` parameter** that cripples playback speed if it is not transformed. The usual way to solve both is to download the player `base.js` and run its JavaScript.
 
-This fork does it differently, and it is the biggest divergence from upstream. Instead of running `base.js` in Rhino on the device, `YoutubeApiDecoder` offloads the transform to a PipePipe-hosted service:
+This fork does it differently, and it is the biggest divergence from upstream.
+There is no JavaScript engine in the extractor any more. `YoutubeApiDecoder`
+asks a decoder in two steps:
+
+1. **The local decoder registered by the app.** PipePipe registers
+   `WebViewJavaScriptDecoder` at startup with `YoutubeApiDecoder.setLocalDecoder()`;
+   it runs the player code in Android's WebView. To find the current player, it
+   reads a YouTube web page; when YouTube answers that page with a bot check, the
+   player metadata comes from the decoding API instead, so a busy address loses
+   local decoding but keeps playback.
+2. **The PipePipe decoding API**, used when no local decoder is registered or
+   when the local one fails. A failing local decoder is dropped and the cache is
+   cleared, so later requests go straight to the API:
 
 ```java
-YoutubeApiDecoder.decodeSignature(playerId, sig);            // POST api.pipepipe.dev/decoder/decode
-YoutubeApiDecoder.decodeThrottlingParameter(playerId, nParam);
+// fallback request, one value at a time
+GET https://api.pipepipe.dev/decoder/decode?player=<playerId>&sig=<value>
+GET https://api.pipepipe.dev/decoder/decode?player=<playerId>&n=<value>
 ```
 
-`YoutubeJavaScriptPlayerManager` is the front door (`getSignatureTimestamp`, `deobfuscateSignature`, `getUrlWithThrottlingParameterDeobfuscated`), with results cached. Rhino is still a dependency, but the hot path is the remote decoder. Keep this in mind for offline or self-hosting scenarios: stream URL deciphering depends on that service being reachable.
+`YoutubeJavaScriptPlayerManager` is the front door (`getSignatureTimestamp`,
+`deobfuscateSignature`, `getUrlWithThrottlingParameterDeobfuscated`,
+`deobfuscateBatch`), with results cached. Keep both paths in mind for offline or
+self-hosting scenarios: with a working WebView, deciphering stays on the device;
+without one, it depends on the API being reachable.
 
 ## `ItagItem`: itag to format
 

@@ -59,14 +59,13 @@ Utils.EMPTY_STRING;
 
 ## Running JavaScript
 
-When a service needs to run player JS (YouTube's case, see [Inside YouTube](./youtube-service)), `JavaScript` wraps Rhino:
-
-```java
-JavaScript.compileOrThrow(fn);
-JavaScript.run(fn, "functionName", args...);
-```
-
-and the `jsextractor` package (`Lexer`, `JavaScriptExtractor.matchToClosingBrace`) pulls a balanced function body out of minified code. Note that in this fork the YouTube signature path mostly defers to a remote decoder API rather than running this JS locally.
+This fork no longer embeds a JavaScript engine: the Rhino wrapper and the
+`jsextractor` package were removed as unused. When YouTube's player code has to
+run (signatures and the `n` parameter, see [Inside YouTube](./youtube-service)),
+`YoutubeApiDecoder` first calls the local decoder that the app registers at
+startup; in PipePipe that is `WebViewJavaScriptDecoder`, which runs the player
+code in Android's WebView. If the local decoder fails, it is disabled and the
+remote PipePipe decoding API is used instead.
 
 ## Caching manifests
 

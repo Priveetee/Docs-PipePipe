@@ -15,7 +15,7 @@ List<VideoStream>     videoOnlyStreams;  // video with no audio track
 List<SubtitlesStream> subtitles;
 ```
 
-The split is the whole point. Progressive formats ship a single muxed track, that is `videoStreams`. Adaptive playback instead pairs a `videoOnlyStream` with a separate `audioStream` and lets the player pick each one independently by bandwidth. The extractor surfaces all three so the player can choose its own combination, rather than the extractor deciding for it.
+The split is the whole point. Progressive formats ship a single muxed track, that is `videoStreams`. Adaptive playback instead pairs a stream from `videoOnlyStreams` with one from `audioStreams` and lets the player pick each one independently by bandwidth. The extractor surfaces all three so the player can choose its own combination, rather than the extractor deciding for it.
 
 ## What a `Stream` is
 
