@@ -49,4 +49,4 @@ kioskList.addKioskEntry(extractorFactory, listLinkHandlerFactory, id);
 kioskList.setDefaultKiosk(id);
 ```
 
-Chaque entrée associe une `KioskExtractorFactory` (qui construit l'extracteur pour une url + un identifiant de kiosque) à une factory de link-handler. C'est ainsi que YouTube expose Tendances, BiliBili ses Recommandés / Top-100, PeerTube ses Tendances / Récents / Local, et media.ccc.de ses conférences, tous derrière un même `getKioskList()` uniforme.
+Chaque entrée associe une `KioskExtractorFactory` (qui construit l'extracteur pour une url + un identifiant de kiosque) à une factory de link-handler. C'est ainsi que YouTube expose Tendances, BiliBili ses Recommandés / Top-100, et les plugins PeerTube et media.ccc.de leurs Tendances / Récents / Local et leurs conférences, tous derrière un même `getKioskList()` uniforme.
