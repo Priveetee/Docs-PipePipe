@@ -16,7 +16,7 @@ Ajoutez URL vidéo, langue, piste choisie, connexion et type : sous-titres norma
 
 Employez l'un de ces diagnostics : « aucune piste originale listée », « piste originale listée mais non affichée », « traduction automatique indisponible hors connexion » ou « traduction automatique incorrecte connecté ». Le dernier nécessite langues source/cible ; aucun ne requiert identifiants ou cookies.
 
-![Entrée Sous-titres du lecteur](/screenshots/pipepipe-player-captions-5.2.3-api36.png)
+![Réglages Lecteur avec l'entrée Sous-titres](/screenshots/pipepipe-player-end-5.5.0-api36.png)
 
 L'entrée Sous-titres règle l'affichage des captions du lecteur. Elle ne rend pas
 à elle seule la traduction automatique disponible. L'issue résolue

@@ -14,7 +14,7 @@ Un bon rapport permet au mainteneur de reproduire le problème au lieu de devine
 
 Pour WebView, ajoutez paquet/version du fournisseur et une capture du réglage Android **Implémentation WebView**. Pour la recherche, ajoutez le résultat attendu. Pour la lecture, précisez démarrage, lecture, changement de qualité, retour app ou seek.
 
-![Erreur réseau PipePipe avec action REPORT](/screenshots/pipepipe-network-error-5.2.3-api36.png)
+![Erreur réseau PipePipe avec action REPORT](/screenshots/pipepipe-network-error-5.5.0-api36.png)
 
 Quand PipePipe propose **REPORT**, ouvrez-le avant de réessayer ou d'effacer des
 données. La page générée contient service, URL/requête, endpoint, langue/pays,
@@ -22,7 +22,7 @@ version et détails qui ont été essentiels dans les correctifs SABR récents.
 Retirez ou masquez URL privée, cookie, jeton, compte ou autre donnée sensible
 avant tout partage public.
 
-![Rapport d'erreur PipePipe généré](/screenshots/pipepipe-error-report-5.2.3-api36.png)
+![Rapport d'erreur PipePipe généré](/screenshots/pipepipe-error-report-5.5.0-api36.png)
 
 *Captures de référence : Android 16/API 36. L'erreur affichée
 est un exemple ; signalez les champs fournis par votre propre échec.*

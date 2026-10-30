@@ -17,11 +17,11 @@ réinstaller l'application ou de mettre WebView à jour.
 Si PipePipe affiche **Network error**, appuyez sur **REPORT** :
 
 <div class="screenshot-callout" role="img" aria-label="Bouton Report surligné sur l'écran Network error de PipePipe">
-  <img src="/screenshots/pipepipe-network-error-5.2.4-api36.png" alt="Écran Network error de PipePipe avec les boutons Report et Retry">
+  <img src="/screenshots/pipepipe-network-error-5.5.0-api36.png" alt="Écran Network error de PipePipe avec les boutons Report et Retry">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="395" y="990" width="320" height="205" rx="28" />
-    <path class="callout-arrow" d="M 810 920 C 780 955, 740 1005, 690 1050" />
-    <circle class="callout-number" cx="830" cy="900" r="42" /><text x="830" y="900">1</text>
+    <rect class="callout-box" x="400" y="1100" width="280" height="165" rx="28" />
+    <path class="callout-arrow" d="M 830 1020 C 790 1060, 740 1110, 690 1150" />
+    <circle class="callout-number" cx="850" cy="1000" r="42" /><text x="850" y="1000">1</text>
   </svg>
 </div>
 
@@ -29,11 +29,11 @@ Sur la page **Error report**, utilisez l'icône de partage pour copier le texte
 généré dans une note locale, puis effectuez la recherche dans ce texte :
 
 <div class="screenshot-callout" role="img" aria-label="Bouton de partage surligné sur l'écran Error report de PipePipe">
-  <img src="/screenshots/pipepipe-error-report-5.2.4-api36.png" alt="Écran Error report de PipePipe avec le bouton de partage">
+  <img src="/screenshots/pipepipe-error-report-5.5.0-api36.png" alt="Écran Error report de PipePipe avec le bouton de partage">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="935" y="55" width="135" height="165" rx="24" />
-    <path class="callout-arrow" d="M 880 285 C 915 250, 950 210, 985 170" />
-    <circle class="callout-number" cx="850" cy="310" r="42" /><text x="850" y="310">2</text>
+    <rect class="callout-box" x="940" y="140" width="135" height="145" rx="24" />
+    <path class="callout-arrow" d="M 815 600 C 870 480, 940 360, 990 290" />
+    <circle class="callout-number" cx="800" cy="640" r="42" /><text x="800" y="640">2</text>
   </svg>
 </div>
 
@@ -155,7 +155,7 @@ DNS sans rapport.
 
 ## `AntiBotException`
 
-`Sign in to confirm you're not a bot` signifie que YouTube restreint une requête anonyme. Ce n'est pas une demande générique de vider le cache ou de mettre à jour WebView. Réessayez une fois, puis testez un autre réseau ou une autre sortie VPN. Notez l'endpoint d'extraction YouTube sélectionné avant de le signaler.
+`Sign in to confirm you're not a bot` signifie que YouTube restreint une requête anonyme. Ce n'est pas une demande de mettre à jour WebView. Réessayez une fois ; si le message est apparu après une session restée longtemps inactive (par exemple une vidéo laissée ouverte toute la nuit en mode avion), redémarrez PipePipe ou videz son cache d'abord : dans [#3020](https://github.com/InfinityLoop1308/PipePipe/issues/3020), le mainteneur a expliqué que ce cas n'est pas un bannissement et que la lecture repart après un redémarrage. Si le message reste sur toutes les vidéos, testez un autre réseau ou une autre sortie VPN ; dans la même issue, un utilisateur ne s'en est débarrassé qu'en changeant d'IP. Notez l'endpoint d'extraction YouTube sélectionné avant de le signaler.
 
 Utilisez la même vidéo publique à chaque essai. Notez pays/sortie réseau et si l'échec est immédiat ou arrive après quelques streams. Un résultat qui change seulement avec le réseau est une information utile ; ne publiez ni IP ni données de compte.
 
@@ -207,9 +207,13 @@ pas un problème de décodeur, de WebView ou de DNS.
 Ouvrez **Paramètres → Avancé → Point de terminaison d'extraction YouTube** et
 sélectionnez **MWEB (SABR)**. Une installation anonyme utilise VisionOS par
 défaut, et une session connectée est déjà limitée à MWEB : c'est pourquoi ce
-symptôme touche surtout les utilisateurs qui ne sont pas connectés.
+symptôme touche surtout les utilisateurs qui ne sont pas connectés. Une
+installation anonyme propose aussi **TV (Samsung)** ; ce choix est arrivé avec un
+contournement dont le mainteneur pense qu'il ne durera qu'un temps, SABR restant
+la voie à long terme
+([#3007](https://github.com/InfinityLoop1308/PipePipe/issues/3007)).
 
-![Sélecteur d'endpoint YouTube avec MWEB (SABR) sélectionné](/screenshots/pipepipe-endpoint-picker-mweb-5.4.0-api36.png)
+![Sélecteur d'endpoint YouTube avec MWEB (SABR) sélectionné](/screenshots/pipepipe-endpoint-picker-mweb-5.5.0-api36.png)
 
 *L'état à atteindre : **MWEB (SABR)** sélectionné. Ce changement redémarre
 l'application, rouvrez donc la vidéo ensuite.*
@@ -271,6 +275,12 @@ Cela sépare un échec d'extraction répétable d'un incident réseau/session is
 
 ## Lecture connectée
 
+Avec MWEB, YouTube peut faire patienter PipePipe quelques secondes avant le
+démarrage d'une vidéo. Le mainteneur a expliqué que la durée de cette attente
+dépend de la probabilité que YouTube prenne votre connexion pour un robot
+([#3007](https://github.com/InfinityLoop1308/PipePipe/issues/3007)) : elle peut
+donc changer d'un réseau à l'autre.
+
 La connexion est surtout utile en cas de blocage IP, de contenu restreint par âge, de contenu réservé aux membres ou de traduction automatique YouTube. Ses limites actuelles incluent les formats vidéo AVC, l'absence de téléchargement audio seul, l'absence de retour en arrière dans un live déjà commencé et une extraction moins prévisible. Si l'échec commence après connexion, testez une fois déconnecté et signalez les deux résultats.
 
 Ne publiez ni cookies, ni jetons, ni e-mail de compte, ni capture du flux de connexion. « connecté/déconnecté » et l'erreur visible suffisent au premier rapport.
@@ -284,11 +294,11 @@ derrière. Dans ce cas, changer d'endpoint est le correctif, pas seulement une
 étape de diagnostic. VisionOS est en cours de retrait : un rapport `visionos`
 qui s'arrête vers 0:59 avec un 403 doit passer sur **MWEB (SABR)**.
 
-<div class="screenshot-callout" role="img" aria-label="Sélecteur d'endpoint YouTube avec les choix VisionOS et MWEB (SABR) surlignés">
-  <img src="/screenshots/pipepipe-endpoint-picker-5.4.0-api36.png" alt="Sélecteur d'endpoint d'extraction YouTube sur Android 16">
-  <svg viewBox="0 0 1080 2340" aria-hidden="true">
-    <rect class="callout-box" x="55" y="1050" width="790" height="280" rx="24" />
-    <circle class="callout-number" cx="800" cy="1190" r="42" /><text x="800" y="1190">1</text>
+<div class="screenshot-callout" role="img" aria-label="Sélecteur d'endpoint YouTube avec les choix VisionOS, TV (Samsung) et MWEB (SABR) surlignés">
+  <img src="/screenshots/pipepipe-endpoint-picker-5.5.0-api36.png" alt="Sélecteur d'endpoint d'extraction YouTube sur Android 16">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="55" y="1005" width="970" height="428" rx="24" />
+    <circle class="callout-number" cx="1025" cy="1005" r="42" /><text x="1025" y="1005">1</text>
   </svg>
 </div>
 

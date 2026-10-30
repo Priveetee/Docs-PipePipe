@@ -8,16 +8,15 @@ Si une issue mentionne une préversion, vérifiez sa date et ses notes sur la pa
 des releases avant de l'installer ; une préversion peut être plus ancienne que
 la dernière version stable.
 
-La recherche de mise à jour intégrée sert à notifier qu'une version existe : elle ne remplace pas silencieusement l'APK installé. Dans **Paramètres → Mises à jour**, vérifiez la recherche de mises à jour et l'option **Afficher les préversions** avant de signaler qu'une bêta attendue n'apparaît pas.
+La recherche de mise à jour intégrée sert à notifier qu'une version existe : elle ne remplace pas silencieusement l'APK installé. Dans **Paramètres → Mises à jour**, vérifiez la recherche de mises à jour et l'option **Afficher les pré-versions** avant de signaler qu'une bêta attendue n'apparaît pas.
 
 <div class="screenshot-callout" role="img" aria-label="Réglages Mises à jour PipePipe avec préversions et contrôle manuel surlignés">
-  <img src="/screenshots/pipepipe-updates-5.3.1-beta-api36.png" alt="Réglages Mises à jour de PipePipe sur Android 16">
-  <svg viewBox="0 0 1080 2340" aria-hidden="true">
-    <rect class="callout-box" x="25" y="555" width="1030" height="235" rx="28" />
-    <path class="callout-arrow" d="M 900 470 L 900 535 M 875 510 L 900 535 L 925 510" />
-    <circle class="callout-number" cx="990" cy="580" r="42" /><text x="990" y="580">1</text>
-    <rect class="callout-box" x="25" y="805" width="1030" height="175" rx="28" />
-    <circle class="callout-number" cx="990" cy="830" r="42" /><text x="990" y="830">2</text>
+  <img src="/screenshots/pipepipe-updates-5.5.0-api36.png" alt="Réglages Mises à jour de PipePipe sur Android 16">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="12" y="545" width="1056" height="190" rx="28" />
+    <circle class="callout-number" cx="760" cy="545" r="42" /><text x="760" y="545">1</text>
+    <rect class="callout-box" x="12" y="790" width="1056" height="175" rx="28" />
+    <circle class="callout-number" cx="760" cy="790" r="42" /><text x="760" y="790">2</text>
   </svg>
 </div>
 

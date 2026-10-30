@@ -12,7 +12,7 @@ les éléments réellement utiles au diagnostic.
 2. Reproduisez le problème une fois et notez l'heure, l'URL ou la requête, ainsi que l'endpoint YouTube sélectionné.
 3. Ouvrez la catégorie correspondante ci-dessous. Gardez les symptômes distincts dans des rapports distincts.
 
-![Réglages PipePipe sur Android 16](/screenshots/pipepipe-settings-5.3.1-beta-api36.png)
+![Réglages PipePipe sur Android 16](/screenshots/pipepipe-settings-5.5.0-api36.png)
 
 *Capture de référence : Android 16/API 36. Les catégories et leur ordre peuvent évoluer ; fiez-vous au texte et utilisez la recherche des paramètres si l'écran diffère.*
 

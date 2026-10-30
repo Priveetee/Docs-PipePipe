@@ -11,7 +11,7 @@ Notez le service et l'URL, format/résolution choisi, dossier ou fournisseur de 
 - Un échec de stockage demande Android et destination : interne, SD ou fournisseur de documents.
 - Une demande de miniature pour un audio est une fonctionnalité, pas un bug de lecture.
 
-![Réglages Téléchargement PipePipe sur Android 16](/screenshots/pipepipe-download-5.2.3-api36.png)
+![Réglages Téléchargement PipePipe sur Android 16](/screenshots/pipepipe-download-5.5.0-api36.png)
 
 *Capture de référence : Android 16/API 36. Les dossiers vidéo/audio sont les destinations finales ; ils ne représentent pas l'espace de travail interne temporaire.*
 
