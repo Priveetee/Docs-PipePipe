@@ -42,4 +42,4 @@ if (message.contains("private"))      throw new PrivateContentException("This vi
 if (reason.contains("Premieres in"))  throw new VideoNotReleaseException(reason);
 ```
 
-`SoundcloudStreamExtractor` convierte una política `"SNIP"` en `SoundCloudGoPlusContentException`; `YoutubeStreamLinkHandlerFactory` lanza `FoundAdException` para los hosts de doubleclick. Esta precisión es en lo que se apoya `StreamInfo.getInfo` cuando distingue entre contenido restringido por edad y bloqueado por país (consulta [Flujo de extracción](./extraction-flow)).
+`SoundcloudStreamExtractor`, en el plugin de SoundCloud, convierte una política `"SNIP"` en `SoundCloudGoPlusContentException`, que sigue en el extractor; `YoutubeStreamLinkHandlerFactory` lanza `FoundAdException` para los hosts de doubleclick. Esta precisión es en lo que se apoya `StreamInfo.getInfo` cuando distingue entre contenido restringido por edad y bloqueado por país (consulta [Flujo de extracción](./extraction-flow)).

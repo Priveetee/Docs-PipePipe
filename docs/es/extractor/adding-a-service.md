@@ -1,17 +1,29 @@
 # Añadir un servicio
 
-Un servicio es una subclase de `StreamingService` más una carpeta de extractores y manejadores de enlaces (link handlers). Aquí está la lista completa, con los métodos exactos que estás obligado a implementar.
+Un servicio es una subclase de `StreamingService` más una carpeta de extractores y manejadores de enlaces (link handlers). Los servicios nuevos se escriben como [plugins](./plugins): un paquete aparte que la app carga en tiempo de ejecución, creado a partir de [PipePipePluginTemplate](https://github.com/InfinityLoop1308/PipePipePluginTemplate). Solo YouTube, BiliBili y NicoNico están integrados en el extractor. El código del servicio es el mismo en ambos casos; aquí está la lista completa, con los métodos exactos que estás obligado a implementar.
 
 ## 1. Regístralo
 
-Añádelo a `ServiceList` con el siguiente id libre, al final de la lista. Los ids se persisten en suscripciones, historial y marcadores, así que nunca los reutilices ni los reordenes:
+Un plugin no toca `ServiceList`. Su `PipePipePlugin.createService(serviceId, context)` devuelve el servicio, y la app lo registra con un id a partir de 1000. Pasa ese `serviceId` sin cambios al constructor de `StreamingService`:
 
 ```java
-YouTube   = new YoutubeService(0),
-SoundCloud = new SoundcloudService(1),
-...
-NicoNico  = new NiconicoService(6)
-// MyService = new MyService(7)   <- next free id, appended
+public final class MyServicePlugin implements PipePipePlugin {
+    @Nonnull
+    @Override
+    public StreamingService createService(final int serviceId,
+                                          @Nonnull final PluginContext context) {
+        return new MyService(serviceId, context.getPreferences());
+    }
+}
+```
+
+Un servicio integrado va en la lista `BUILT_IN` de `ServiceList`, con el siguiente id libre por debajo de 1000. Los ids se persisten en suscripciones, historial y marcadores, así que nunca los reutilices ni los reordenes:
+
+```java
+YouTube  = new YoutubeService(0),
+BiliBili = new BilibiliService(5),
+NicoNico = new NiconicoService(6)
+// ids 1 to 4 stay reserved for the former built-in services, now plugins
 ```
 
 ## 2. El `StreamingService`
@@ -54,14 +66,14 @@ Cada uno extiende la base correspondiente y hace su E/S en `onFetchPage(Download
 
 ## 5. Replica una estructura existente
 
-Usa un servicio actual como plantilla:
+Usa un servicio actual como plantilla, en el extractor o en [PipePipe-builtin-plugins](https://github.com/InfinityLoop1308/PipePipe-builtin-plugins):
 
 ```
-services/<name>/
+<name>/
   <Name>Service.java
   extractors/    <Name>StreamExtractor, ChannelExtractor, PlaylistExtractor, SearchExtractor, ...
   linkHandler/   <Name>StreamLinkHandlerFactory, ChannelLinkHandlerFactory, ...
   search/filter/ (only if you expose filters)
 ```
 
-Compila a través de la compilación compuesta (ver [Compilar el extractor](./building)); el cliente recoge tu servicio de inmediato, sin paso de publicación.
+Para un plugin, compila y firma el paquete con las tareas de Gradle de la plantilla y luego instálalo desde un repositorio; consulta [Plugins](./plugins#escribir-un-plugin). Un servicio integrado se compila a través de la compilación compuesta (ver [Compilar el extractor](./building)); el cliente lo recoge de inmediato, sin paso de publicación.

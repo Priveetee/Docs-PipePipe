@@ -172,6 +172,7 @@ export const es = defineConfig({
                     text: "Contribuir",
                     items: [
                         { text: "Añadir un servicio", link: "/es/extractor/adding-a-service" },
+                        { text: "Plugins", link: "/es/extractor/plugins" },
                         { text: "Compilar el extractor", link: "/es/extractor/building" },
                     ],
                 },

@@ -22,7 +22,7 @@ List<SubscriptionItem> fromInputStream(InputStream in, String contentType);
 Dos servicios lo implementan, desde fuentes distintas:
 
 - **YouTube** (`YoutubeSubscriptionExtractor`): `INPUT_STREAM`. Analiza una exportación de Google Takeout, en JSON, CSV, o un ZIP que contenga cualquiera de los dos.
-- **SoundCloud** (`SoundcloudSubscriptionExtractor`): `CHANNEL_URL`. Lee los seguidos a partir de la URL del perfil de un usuario.
+- **SoundCloud** (`SoundcloudSubscriptionExtractor`, en el plugin de SoundCloud): `CHANNEL_URL`. Lee los seguidos a partir de la URL del perfil de un usuario.
 
 La app elige el flujo según el `ContentSource` declarado: un selector de archivos para `INPUT_STREAM`, un campo de URL para `CHANNEL_URL`.
 
