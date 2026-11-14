@@ -8,7 +8,7 @@
 
 Vous construisez rarement l'extracteur seul. Le `settings.gradle` de PipePipeClient l'inclut comme build composite :
 
-```gradle
+```groovy
 includeBuild('../PipePipeExtractor')
 ```
 
