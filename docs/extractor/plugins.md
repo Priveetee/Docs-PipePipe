@@ -1,10 +1,14 @@
 # Plugins
 
-On the development branch, a service no longer has to live in the extractor. A
-**plugin** is a separate package that adds one `StreamingService` to the app at
-runtime. SoundCloud, PeerTube, media.ccc.de, and Bandcamp left the extractor this way;
-they are published as the official built-in plugins, which ship with PipePipe 5.6.0
-and later. YouTube, BiliBili, and NicoNico stay in the extractor.
+A service no longer has to live in the extractor. A **plugin** is a separate package
+that adds one `StreamingService` to the app at runtime. SoundCloud, PeerTube,
+media.ccc.de, and Bandcamp left the extractor this way; they are published as the
+official built-in plugins. YouTube, BiliBili, and NicoNico stay in the extractor.
+
+::: tip Which builds have plugins
+Plugins arrive with PipePipe 5.6.0. Until 5.6.0 is published as a stable release, only
+its pre-release builds have them.
+:::
 
 ::: warning Plugins run with the app's permissions
 A plugin is code downloaded from a repository and run inside PipePipe. Nobody reviews
@@ -44,8 +48,17 @@ keeps the built-in services, YouTube (0), BiliBili (5), and NicoNico (6), and ac
 services registered at runtime with `register()`. Ids 1 to 4 stay reserved for the
 former built-in services: their plugins declare `legacyServiceId` so subscriptions,
 history, and playlists saved with the old id keep working. Any other plugin gets an
-id from 1000 up (`FIRST_DYNAMIC_PLUGIN_ID`), assigned by the app and remembered per
-plugin.
+id from 1000 up (`FIRST_DYNAMIC_PLUGIN_ID`), computed by the app from a hash of its
+`pluginId`. The id is therefore the same on every device and install, which keeps a
+backup readable elsewhere; it is also one more reason never to change `pluginId`. A
+plugin whose id is already taken by a loaded one is refused.
+
+Because a hash cannot be turned back into a plugin, the app records which plugin owns
+each service id in its database, so backups carry it. When subscriptions or bookmarked
+playlists belong to a service that is not loaded, for instance after an update that
+moved a service out of the extractor or after importing a backup,
+[`MissingPluginHelper`](https://github.com/InfinityLoop1308/PipePipeClient/blob/cd87fc7859f1bbc62efbf90f8e9a82291269118e/app/src/main/java/org/schabi/newpipe/plugin/MissingPluginHelper.kt)
+tells the user which plugins that data needs.
 
 ## `plugin.json`
 
@@ -127,5 +140,5 @@ plugins are not accepted. The built-in plugins look for maintainers; questions g
 
 - [Plugin API package](https://github.com/InfinityLoop1308/PipePipeExtractor/tree/a1aa6841e7868c72c39bf119bf992dc83b5176b1/extractor/src/main/java/org/schabi/newpipe/extractor/plugin)
 - [Package format and verification](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/a1aa6841e7868c72c39bf119bf992dc83b5176b1/extractor/src/main/java/org/schabi/newpipe/extractor/plugin/PluginPackage.java)
-- [App-side plugin manager](https://github.com/InfinityLoop1308/PipePipeClient/blob/f3a4d608e2dceeacb48a31a063fff588f9a45519/app/src/main/java/org/schabi/newpipe/plugin/PluginManager.kt)
+- [App-side plugin manager](https://github.com/InfinityLoop1308/PipePipeClient/blob/cd87fc7859f1bbc62efbf90f8e9a82291269118e/app/src/main/java/org/schabi/newpipe/plugin/PluginManager.kt)
 - [Built-in plugins](https://github.com/InfinityLoop1308/PipePipe-builtin-plugins/tree/97306c5b0f7564c3060d719173888489739d78d2)
