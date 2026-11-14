@@ -1,5 +1,17 @@
+---
+search: false
+editLink: false
+lastUpdated: false
+head:
+  - - meta
+    - http-equiv: refresh
+      content: 0; url=/Docs-PipePipe/issues/
+  - - link
+    - rel: canonical
+      href: https://priveetee.github.io/Docs-PipePipe/issues/
+---
+
 # Common Issues
 
-Troubleshooting is now organized by symptom in the dedicated
-[Troubleshooting section](/issues/). Use it to find the matching WebView,
-YouTube playback, search, Android, or reporting guide.
+This page moved to the [Troubleshooting section](/issues/), where problems are organized by
+symptom. You are being taken there now.

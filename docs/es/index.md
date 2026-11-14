@@ -20,5 +20,5 @@ features:
       details: Descubre trucos, consejos y funciones ocultas para optimizar tu experiencia.
     - title: Solución de Problemas
       details: Encuentra soluciones a los problemas más comunes de la comunidad.
-      link: /es/user-guide/common-issues
+      link: /es/issues/
 ---

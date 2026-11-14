@@ -20,5 +20,5 @@ features:
       details: Découvrez des astuces et des fonctionnalités cachées pour optimiser votre expérience.
     - title: Dépannage
       details: Trouvez des solutions aux problèmes les plus courants rencontrés par la communauté.
-      link: /fr/user-guide/common-issues
+      link: /fr/issues/
 ---

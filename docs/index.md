@@ -20,5 +20,5 @@ features:
       details: Discover tips, tricks, and hidden features to optimize your experience.
     - title: Troubleshooting
       details: Find solutions for the most common issues faced by the community.
-      link: /user-guide/common-issues
+      link: /issues/
 ---
