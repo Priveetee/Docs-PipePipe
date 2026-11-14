@@ -1,11 +1,15 @@
 # Plugins
 
-Sur la branche de développement, un service n'a plus besoin de vivre dans
-l'extracteur. Un **plugin** est un paquet séparé qui ajoute un `StreamingService` à
-l'application à l'exécution. SoundCloud, PeerTube, media.ccc.de et Bandcamp ont quitté
-l'extracteur de cette façon ; ils sont publiés comme plugins intégrés officiels,
-fournis avec PipePipe 5.6.0 et les versions suivantes. YouTube, BiliBili et NicoNico
-restent dans l'extracteur.
+Un service n'a plus besoin de vivre dans l'extracteur. Un **plugin** est un paquet
+séparé qui ajoute un `StreamingService` à l'application à l'exécution. SoundCloud,
+PeerTube, media.ccc.de et Bandcamp ont quitté l'extracteur de cette façon ; ils sont
+publiés comme plugins intégrés officiels. YouTube, BiliBili et NicoNico restent dans
+l'extracteur.
+
+::: tip Quelles versions ont les plugins
+Les plugins arrivent avec PipePipe 5.6.0. Tant que la 5.6.0 n'est pas publiée en
+version stable, seules ses préversions les proposent.
+:::
 
 ::: warning Les plugins tournent avec les permissions de l'application
 Un plugin est du code téléchargé depuis un dépôt et exécuté dans PipePipe. Personne
@@ -46,8 +50,19 @@ les services enregistrés à l'exécution avec `register()`. Les identifiants 1 
 restent réservés aux anciens services intégrés : leurs plugins déclarent
 `legacyServiceId`, si bien que les abonnements, l'historique et les playlists
 enregistrés avec l'ancien identifiant continuent de marcher. Tout autre plugin reçoit
-un identifiant à partir de 1000 (`FIRST_DYNAMIC_PLUGIN_ID`), attribué par
-l'application et mémorisé pour chaque plugin.
+un identifiant à partir de 1000 (`FIRST_DYNAMIC_PLUGIN_ID`), calculé par l'application
+à partir d'un hachage de son `pluginId`. L'identifiant est donc le même sur chaque
+appareil et chaque installation, ce qui garde une sauvegarde lisible ailleurs ; c'est
+aussi une raison de plus de ne jamais changer `pluginId`. Un plugin dont l'identifiant
+est déjà pris par un plugin chargé est refusé.
+
+Comme un hachage ne permet pas de retrouver le plugin, l'application enregistre dans
+sa base de données quel plugin possède chaque identifiant de service, si bien que les
+sauvegardes l'emportent. Lorsque des abonnements ou des playlists en favoris
+appartiennent à un service qui n'est pas chargé, par exemple après une mise à jour qui
+a sorti un service de l'extracteur ou après l'import d'une sauvegarde,
+[`MissingPluginHelper`](https://github.com/InfinityLoop1308/PipePipeClient/blob/cd87fc7859f1bbc62efbf90f8e9a82291269118e/app/src/main/java/org/schabi/newpipe/plugin/MissingPluginHelper.kt)
+indique à l'utilisateur de quels plugins ces données ont besoin.
 
 ## `plugin.json` {#plugin-json}
 
@@ -135,5 +150,5 @@ mainteneurs ; les questions vont dans la
 
 - [Package de l'API des plugins](https://github.com/InfinityLoop1308/PipePipeExtractor/tree/a1aa6841e7868c72c39bf119bf992dc83b5176b1/extractor/src/main/java/org/schabi/newpipe/extractor/plugin)
 - [Format des paquets et vérification](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/a1aa6841e7868c72c39bf119bf992dc83b5176b1/extractor/src/main/java/org/schabi/newpipe/extractor/plugin/PluginPackage.java)
-- [Gestionnaire de plugins côté application](https://github.com/InfinityLoop1308/PipePipeClient/blob/f3a4d608e2dceeacb48a31a063fff588f9a45519/app/src/main/java/org/schabi/newpipe/plugin/PluginManager.kt)
+- [Gestionnaire de plugins côté application](https://github.com/InfinityLoop1308/PipePipeClient/blob/cd87fc7859f1bbc62efbf90f8e9a82291269118e/app/src/main/java/org/schabi/newpipe/plugin/PluginManager.kt)
 - [Plugins intégrés](https://github.com/InfinityLoop1308/PipePipe-builtin-plugins/tree/97306c5b0f7564c3060d719173888489739d78d2)
