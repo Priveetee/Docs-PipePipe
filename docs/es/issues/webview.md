@@ -141,80 +141,17 @@ después de cargar el inicio, una miniatura o la página del vídeo.
 *Android 8.1/API 27 · WebView AOSP 61 original · sin Chrome ni servicios de Google. **3** resalta la reproducción en movimiento.*
 
 ::: details Por qué las capturas antiguas exigían actualizar WebView
+Una versión antigua de PipePipe rechazaba, antes de la reproducción, los proveedores
+con una versión principal inferior a 80. En los mismos sistemas limpios, las
+WebView 44, 52 y 61 mostraban por tanto el mensaje exacto **WebView no disponible**,
+aunque los inicios seguían cargando.
 
-Probamos una versión x86_64 antigua de PipePipe en imágenes AOSP limpias, sin
-Play Store, Google Play Services ni Chrome. Se usó el mismo vídeo público de
-YouTube en todas las pruebas.
+Nuestras pruebas controladas anteriores lograron que esa versión reprodujera el
+vídeo tras integrar WebView 119 en Android 7 y WebView 131 en Android 8 como
+proveedores de confianza de la ROM. Esas sustituciones de proveedor ya no son
+necesarias con la ruta de compatibilidad actualizada.
 
-| Sistema | WebView incluida en la imagen limpia | Resultado | Prueba controlada adicional |
-| --- | --- | --- | --- |
-| Android 6.0 / API 23 | AOSP `com.android.webview` 44.0.2403.119 | PipePipe se instaló y cargó el inicio de YouTube, pero al abrir el vídeo apareció **WebView no disponible**. | Se inspeccionó Bromite SystemWebView 106 y declara la API 23 como mínima, pero no se activó como proveedor de la ROM; por tanto, no se validó la reproducción con un sustituto. |
-| Android 7.0 / API 24 | AOSP `com.android.webview` 52.0.2743.100 | El inicio cargó; el mismo mensaje bloqueó el vídeo. | Con Chromium WebView AOSP 119.0.6045.141 integrado como proveedor de sistema de confianza, el mismo vídeo se reprodujo. Una actualización APK normal fue rechazada porque su firma no coincidía con la del proveedor de la ROM. |
-| Android 8.1 / API 27 | AOSP `com.android.webview` 61.0.3163.98 | El inicio cargó; el mismo mensaje bloqueó el vídeo. | Con Mulch WebView 131.0.6778.81 integrado como proveedor de sistema de confianza, el mismo vídeo se reprodujo. Una instalación normal fue rechazada por la misma incompatibilidad de firma. |
-
-«Integrado como proveedor de sistema de confianza» describe una imagen de laboratorio desechable modificada como una compilación de ROM. **No** es una recomendación para sustituir archivos en un dispositivo real. Las pruebas de Android 7 y 8 produjeron grabaciones con reproducción en movimiento, no solo metadatos o una miniatura.
-
-Los dos intentos de instalación normal devolvieron el error exacto de Android `INSTALL_FAILED_UPDATE_INCOMPATIBLE`.
-
-En Android 6, el inicio cargó antes de que el mismo ensayo fallara al abrir un
-vídeo. Estas dos pantallas separan el acceso general a la red y al extractor de
-la capacidad WebView necesaria para la reproducción.
-
-<div class="screenshot-callout" role="img" aria-label="Inicio de YouTube de PipePipe cargado en Android 6 antes de abrir un vídeo">
-  <img src="/screenshots/pipepipe-home-5.2.3-android6.png" alt="Inicio de YouTube de PipePipe en Android 6">
-  <svg viewBox="0 0 320 640" aria-hidden="true">
-    <rect class="callout-box" x="8" y="112" width="304" height="510" rx="12" />
-    <path class="callout-arrow" d="M 270 70 L 270 106 M 255 90 L 270 106 L 285 90" />
-    <circle class="callout-number" cx="292" cy="128" r="22" /><text x="292" y="128">A</text>
-  </svg>
-</div>
-
-*Android 6/API 23 · WebView AOSP 44 original · sin servicios de Google. **A** muestra que el inicio y las miniaturas cargaron.*
-
-<div class="screenshot-callout" role="img" aria-label="Error WebView no disponible de PipePipe después de abrir un vídeo en Android 6">
-  <img src="/screenshots/pipepipe-webview-unavailable-5.2.3-android6.png" alt="Pantalla WebView no disponible de PipePipe en Android 6">
-  <svg viewBox="0 0 320 640" aria-hidden="true">
-    <rect class="callout-box" x="10" y="286" width="300" height="216" rx="12" />
-    <path class="callout-arrow" d="M 280 238 L 280 278 M 264 262 L 280 278 L 296 262" />
-    <circle class="callout-number" cx="292" cy="304" r="22" /><text x="292" y="304">B</text>
-  </svg>
-</div>
-
-*Captura de referencia: la acción de vídeo llegó a la comprobación WebView de PipePipe y se detuvo. **B** resalta el requisito exacto, mientras que el inicio mostrado en **A** ya había funcionado.*
-
-<div class="screenshot-callout" role="img" aria-label="Pantalla WebView no disponible de PipePipe en Android 8.1 con las indicaciones de compatibilidad resaltadas">
-  <img src="/screenshots/pipepipe-webview-unavailable-5.2.3-android8.png" alt="Pantalla WebView no disponible de PipePipe en Android 8.1">
-  <svg viewBox="0 0 720 1280" aria-hidden="true">
-    <rect class="callout-box" x="28" y="640" width="664" height="365" rx="24" />
-    <path class="callout-arrow" d="M 620 565 L 620 620 M 598 598 L 620 620 L 642 598" />
-    <circle class="callout-number" cx="660" cy="670" r="30" /><text x="660" y="670">1</text>
-  </svg>
-</div>
-
-*Android 8.1/API 27 · WebView AOSP 61 original. **1** es el error de compatibilidad exacto; el inicio había cargado antes de abrir el vídeo.*
-
-<div class="screenshot-callout" role="img" aria-label="Vídeo de YouTube reproduciéndose en PipePipe en Android 7 con WebView 119 integrada en el sistema">
-  <img src="/screenshots/pipepipe-playback-5.2.3-android7-webview119.png" alt="Reproducción de YouTube en PipePipe en Android 7 con WebView 119">
-  <svg viewBox="0 0 720 1280" aria-hidden="true">
-    <rect class="callout-box" x="16" y="48" width="688" height="405" rx="20" />
-    <path class="callout-arrow" d="M 620 500 L 620 470 M 598 492 L 620 470 L 642 492" />
-    <circle class="callout-number" cx="668" cy="420" r="30" /><text x="668" y="420">2</text>
-  </svg>
-</div>
-
-*Android 7/API 24 · WebView AOSP 119 integrada en el sistema · sin servicios de Google. **2** resalta un fotograma real durante la reproducción.*
-
-<div class="screenshot-callout" role="img" aria-label="Vídeo de YouTube reproduciéndose en PipePipe en Android 8.1 con Mulch WebView 131 integrada en el sistema">
-  <img src="/screenshots/pipepipe-playback-5.2.3-android8-mulch131.png" alt="Reproducción de YouTube en PipePipe en Android 8.1 con Mulch WebView 131">
-  <svg viewBox="0 0 720 1280" aria-hidden="true">
-    <rect class="callout-box" x="16" y="48" width="688" height="405" rx="20" />
-    <path class="callout-arrow" d="M 620 500 L 620 470 M 598 492 L 620 470 L 642 492" />
-    <circle class="callout-number" cx="668" cy="420" r="30" /><text x="668" y="420">3</text>
-  </svg>
-</div>
-
-*Android 8.1/API 27 · Mulch WebView 131 integrada en el sistema · sin servicios de Google. **3** resalta un fotograma real durante la reproducción.*
-
+![Antiguo error de versión de WebView de PipePipe en Android 8.1](/screenshots/pipepipe-webview-unavailable-5.2.3-android8.png)
 :::
 
 ### Comprobación visual si el error continúa
