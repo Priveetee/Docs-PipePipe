@@ -79,11 +79,6 @@
 .dark .vp-doc img[src$="/diagrams/info-model.png"] { content: url(/Docs-PipePipe/diagrams/info-model-dark.png); }
 .dark .vp-doc img[src$="/diagrams/list-extractors.png"] { content: url(/Docs-PipePipe/diagrams/list-extractors-dark.png); }
 .dark .vp-doc img[src$="/diagrams/sponsorblock.png"] { content: url(/Docs-PipePipe/diagrams/sponsorblock-dark.png); }
-.dark .vp-doc img[src$="/diagrams/sabr-extractor-round.png"] { content: url(/Docs-PipePipe/diagrams/sabr-extractor-round-dark.png); }
-.dark .vp-doc img[src$="/diagrams/sabr-extractor-decode.png"] { content: url(/Docs-PipePipe/diagrams/sabr-extractor-decode-dark.png); }
-.dark .vp-doc img[src$="/diagrams/sabr-extractor-seek.png"] { content: url(/Docs-PipePipe/diagrams/sabr-extractor-seek-dark.png); }
-.dark .vp-doc img[src$="/diagrams/sabr-ump-layout.png"] { content: url(/Docs-PipePipe/diagrams/sabr-ump-layout-dark.png); }
-.dark .vp-doc img[src$="/diagrams/sabr-buffered-model.png"] { content: url(/Docs-PipePipe/diagrams/sabr-buffered-model-dark.png); }
 .dark .vp-doc img[src$="/diagrams/webview-playback.png"] { content: url(/Docs-PipePipe/diagrams/webview-playback-dark.png); }
 .dark .vp-doc img[src$="/diagrams/issue-triage.png"] { content: url(/Docs-PipePipe/diagrams/issue-triage-dark.png); }
 .dark .vp-doc img[src$="/diagrams/dns-filtering.png"] { content: url(/Docs-PipePipe/diagrams/dns-filtering-dark.png); }
