@@ -43,6 +43,14 @@ export const es = defineConfig({
                             link: "/es/user-guide/playback-gestures",
                         },
                         {
+                            text: "Plugins",
+                            link: "/es/user-guide/plugins",
+                        },
+                        {
+                            text: "Transmitir a otro dispositivo",
+                            link: "/es/user-guide/casting",
+                        },
+                        {
                             text: "Copia de Seguridad y Restauración",
                             link: "/es/user-guide/backup-and-restore",
                         },
@@ -106,7 +114,8 @@ export const es = defineConfig({
                     items: [
                         { text: "Cuentas y servicios", link: "/es/issues/accounts-and-services" },
                         { text: "Interfaz e idioma", link: "/es/issues/interface-and-language" },
-                        { text: "MediaCodec y Android Auto", link: "/es/issues/android" },
+                        { text: "Imagen, sonido y Android Auto", link: "/es/issues/android" },
+                        { text: "PipePipe en una TV", link: "/es/issues/tv" },
                     ],
                 },
             ],
