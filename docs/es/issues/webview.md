@@ -16,8 +16,8 @@ WebView no arranca, los vídeos de YouTube tampoco.
    prueba no se puede obtener; consulta el
    [filtrado DNS](./youtube-playback#fallan-todos-los-videos-de-youtube-comprueba-el-filtrado-dns).
 4. Reinicia el teléfono.
-5. Si tienes la sesión de YouTube iniciada, ciérrala e iníciala de nuevo en **Configuraciones
-   > Cuenta**.
+5. Si tienes la sesión de YouTube iniciada, ciérrala e iníciala de nuevo en **Configuraciones >
+   Cuenta**.
 6. Actualiza WebView, como se explica más abajo.
 
 Si el mensaje vuelve de vez en cuando pero **Reintentar** funciona, no hay nada que

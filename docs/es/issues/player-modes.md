@@ -68,8 +68,8 @@ En una TV, consulta [PipePipe en una TV](./tv).
   comprueba que **Avanzar rápido durante el silencio** está desactivado. Mira
   después [SponsorBlock](/es/user-guide/settings-reference#datos-locales-y-filtrado),
   que omite los segmentos señalados por otros usuarios.
-- **Retroceder unos segundos vuelve al principio.** Desactiva **Configuraciones > Avanzado
-  > Usar búsqueda rápida inexacta** y prueba otro formato u otra resolución. En
+- **Retroceder unos segundos vuelve al principio.** Desactiva **Configuraciones > Avanzado >
+  Usar búsqueda rápida inexacta** y prueba otro formato u otra resolución. En
   algunos dispositivos el problema sigue cerca del principio del vídeo.
 - **Deslizar no hace nada, o hace demasiado.** Consulta los
   [Gestos de reproducción](/es/user-guide/playback-gestures).
