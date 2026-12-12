@@ -1,39 +1,89 @@
 # Téléchargements
 
-## Avant de signaler un échec
+## Télécharger une vidéo ou son audio
 
-Notez le service et l'URL, format/résolution choisi, dossier ou fournisseur de documents, espace disponible, connexion et moment de l'échec : avant, pendant ou lors de la fusion audio/vidéo. Dites aussi s'il s'agit d'un téléchargement audio seul, vidéo seule ou vidéo+audio fusionnés : les chemins ne défaillent pas au même endroit.
+1. Ouvrez la vidéo et touchez **Télécharger**.
+2. Choisissez **Vidéo**, **Audio** ou les sous-titres, puis la qualité.
+3. Vérifiez le nom du fichier et confirmez.
 
-## Distinguer les cas
+La progression se trouve dans le menu latéral (**☰**), sous **Téléchargements**.
 
-- Une vidéo lisible mais non téléchargeable peut être un problème de downloader ou de format.
-- Un fichier incomplet demande taille finale, format et point d'arrêt.
-- Un échec de stockage demande Android et destination : interne, SD ou fournisseur de documents.
-- Une demande de miniature pour un audio est une fonctionnalité, pas un bug de lecture.
+![Réglages Télécharger de PipePipe](/screenshots/pipepipe-download-5.5.0-api36.png)
 
-![Réglages Téléchargement PipePipe sur Android 16](/screenshots/pipepipe-download-5.5.0-api36.png)
+*Les deux dossiers en haut de **Paramètres > Télécharger** décident où vont les
+fichiers terminés.*
 
-*Capture de référence : Android 16/API 36. Les dossiers vidéo/audio sont les destinations finales ; ils ne représentent pas l'espace de travail interne temporaire.*
+## Les téléchargements se font l'un après l'autre
 
-Le dossier configuré est la destination **finale**. Les fichiers de travail temporaires peuvent néanmoins utiliser le stockage interne de PipePipe puis être supprimés à la fin. « Ma carte SD est sélectionnée » ne prouve donc pas que l'espace interne temporaire suffisait. Relevez l'espace libre interne *et* celui de destination, et dites si l'échec survient avant l'apparition du fichier final.
+C'est volontaire. Plusieurs téléchargements en même temps poussaient YouTube à
+bloquer le réseau de beaucoup d'utilisateurs. Le suivant démarre tout seul quand le
+précédent se termine.
 
-::: warning
-N'activez pas une option expérimentale YouTube/SABR seulement pour forcer un téléchargement. Une vidéo ouverte avec cette option peut garder un moment des métadonnées de stream en cache après sa désactivation. Pour diagnostiquer ce cas, désactivez-la, forcez l'arrêt complet de PipePipe, rouvrez la vidéo fraîchement (ou attendez l'expiration du cache), puis testez une fois. Indiquez build et réglage exacts.
-:::
+## Le téléchargement est lent
 
-Les téléchargements HLS/live peuvent avoir des limites distinctes des streams progressifs. Ne concluez pas à un « MP4 corrompu » sans format choisi et erreur exacte de l'étape de téléchargement.
+La vitesse dépend surtout de ce que YouTube accorde à votre connexion. Réessayez plus
+tard, ou sur un autre réseau. Si d'autres apps téléchargent la **même vidéo**, dans
+la **même qualité**, sur le **même réseau**, beaucoup plus vite, signalez-le avec ces
+trois informations.
 
-Ne supprimez pas le seul fichier partiel utile avant d'avoir relevé son erreur.
+## « Échec du post-traitement », ou un arrêt tout à la fin {#echec-du-post-traitement-ou-un-arret-tout-a-la-fin}
 
-## Modèle de rapport
+YouTube et BiliBili envoient l'image et le son séparément. PipePipe les assemble à la
+fin du téléchargement, et cette étape demande de la place.
+
+1. Libérez de l'espace dans le **stockage interne**, au moins deux fois la taille de
+   la vidéo, même si les fichiers vont sur une carte SD : PipePipe les prépare d'abord
+   dans le stockage interne.
+2. Supprimez le téléchargement échoué de la liste et relancez-le.
+3. Essayez une autre qualité, par exemple 720p au lieu de 1080p.
+4. Sur BiliBili, certaines vidéos échouent toujours à cette étape. Regardez-les dans
+   l'app, ou essayez une autre qualité.
+
+## Le téléchargement ne démarre pas, ou l'app se ferme
+
+1. Ouvrez **Paramètres > Télécharger** et choisissez de nouveau les dossiers vidéo et
+   audio. Android peut retirer l'accès après une mise à jour ou un changement de
+   carte SD.
+2. Mettez PipePipe à jour, redémarrez le téléphone, et essayez avec une autre vidéo.
+3. Si une seule vidéo échoue, signalez-la avec le rapport d'erreur.
+
+Pour une carte SD, activez **Utiliser le sélecteur de dossier système (SAF)** sur le
+même écran.
+
+## La vidéo est dans la mauvaise langue
+
+Certaines vidéos YouTube ont plusieurs pistes sonores, créées par une traduction
+automatique.
+
+1. Choisissez votre langue dans **Paramètres > Contenu > Langue audio préférée**.
+   Le choix « original » garde la langue de l'auteur.
+2. Si le fichier est encore dans une autre langue, touchez **Télécharger > Audio** :
+   la liste nomme chaque piste, vous pouvez donc choisir la bonne.
+
+## Il n'y a pas de choix « audio seul » {#il-n-y-a-pas-de-choix-audio-seul}
+
+Quand vous êtes connecté à YouTube, les téléchargements audio seuls ne sont pas
+disponibles. Déconnectez-vous dans **Paramètres > Compte > YouTube**, puis rouvrez la
+vidéo.
+
+## Le téléchargement s'arrête quand vous sortez
+
+**Interrompre sur réseaux mesurés**, dans **Paramètres > Télécharger**, met les
+téléchargements en pause quand vous quittez le Wi-Fi. Désactivez l'option pour
+continuer avec les données mobiles.
+
+## Un direct terminé
+
+Il peut être téléchargé une fois que YouTube a publié l'enregistrement, ce qui peut
+prendre un moment. Mettez PipePipe à jour si le téléchargement est refusé.
+
+## Signaler un problème de téléchargement
 
 ```text
-Service et URL :
-Version PipePipe / Android :
-Format audio/vidéo et résolution :
-Destination finale (interne / SD / fournisseur de documents) :
-Espace libre interne / destination :
-Étape de l'échec (début / transfert / fusion / déplacement final) :
-Message exact et lecture de ce même élément possible ? :
-Connexion et réglages expérimentaux pertinents :
+Service et adresse de la vidéo :
+Vidéo ou audio, qualité et format :
+Destination : stockage interne ou carte SD :
+Espace libre :
+Moment de l'échec (au début, au milieu, tout à la fin) :
+La même vidéo se lit-elle dans l'app ?
 ```

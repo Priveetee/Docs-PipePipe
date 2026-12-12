@@ -1,37 +1,38 @@
 # Recherche et découverte
 
-La recherche est une opération d'extracteur, pas de lecture. Une correction de lecture ou de WebView ne doit pas être supposée corriger une recherche vide.
+## Une recherche ne donne rien, ou une erreur
 
-La recherche comporte des symptômes distincts : erreur de requête ; résultat vide pour une requête publique ordinaire ; résultat attendu manquant ; résultat dans une langue/pays inattendu ; filtre, onglet ou continuation incorrect. Les deux derniers peuvent être des données de service/localisation, pas un échec d'envoi de la requête.
+1. Essayez un mot court et courant. Si cela marche, votre première recherche était trop
+   précise.
+2. Touchez **Réessayer**, ou fermez PipePipe et rouvrez-le.
+3. Lisez le message : YouTube peut
+   [limiter votre réseau](./youtube-playback#youtube-limite-votre-reseau) pour les
+   recherches comme pour les vidéos.
+4. Vérifiez le service affiché en haut du menu latéral. Une recherche ne porte que sur ce
+   service.
+5. Mettez PipePipe à jour.
 
-## Avant de signaler
+## Il manque des résultats attendus
 
-Testez une requête publique simple et notez :
+- Un [filtre](./content-controls) les masque peut-être : regardez **Paramètres > Filtre de
+  contenu > Appliquer les filtres à**.
+- Un filtre de recherche est peut-être resté actif : ouvrez le bouton de filtre de l'écran
+  de recherche.
+- Les résultats dépendent de **Paramètres > Contenu > Pays de contenu par défaut**.
 
-- le service recherché (YouTube, BiliBili, NicoNico ou autre) ;
-- la requête exacte et un résultat attendu ;
-- le pays de contenu par défaut ;
-- l'endpoint YouTube pour une recherche YouTube ;
-- connexion, interface expérimentale et VPN/proxy.
+## Des titres dans une autre langue
 
-Joignez le rapport généré si PipePipe en propose un. Si cela ne marche que parfois, donnez l'heure et précisez vide, hors sujet ou partiellement manquant. Pour un élément manquant, ajoutez son URL publique et dites si ouvrir directement chaîne/page fonctionne. Pour une langue inattendue, ajoutez langues de l'app et d'Android. Pour un filtre/onglet, notez le filtre et s'il a changé avant ou après la requête.
+YouTube choisit la langue d'après les mots que vous tapez ; voyez [Interface et
+langue](./interface-and-language#les-titres-des-videos-sont-dans-une-autre-langue).
 
-## Une requête, une comparaison
+## Signaler un problème de recherche
 
-N'utilisez pas une longue requête privée ni une tendance mouvante. Prenez une expression publique courte, copiez-la telle quelle et nommez un résultat public attendu. Si vous comparez endpoint ou réseau, ne changez qu'une variable en gardant service/requête/pays.
-
-## Garder un rapport séparé
-
-N'ajoutez pas un problème de recherche à une issue de lecture ou WebView. Le mainteneur doit examiner une requête et une réponse différentes.
-
-## Modèle de rapport recherche
+Donnez une recherche que tout le monde peut refaire :
 
 ```text
-Service et requête exacte :
-Résultat public attendu (URL si possible) :
-Résultat observé (vide / manquant / faux / erreur) :
-Version PipePipe / Android :
-Pays de contenu / langue app / langue Android :
-Endpoint YouTube, connexion, UI expérimentale, VPN/proxy :
-Heure du test et rapport généré :
+Service et mots exacts recherchés :
+Résultat attendu (son adresse, si possible) :
+Ce que vous obtenez (rien, un élément manquant, une erreur) :
+Pays de contenu et langue de l'app :
+Version de PipePipe :
 ```
