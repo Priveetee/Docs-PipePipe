@@ -1,0 +1,54 @@
+export default (d) => {
+    d.title(
+        ["How PipePipe gets a PO token", "Comment PipePipe obtient un jeton PO", "Cómo obtiene PipePipe un token PO"],
+        [
+            "YouTube's own code runs on the phone, and a Google server signs the result.",
+            "Le code de YouTube tourne sur le téléphone, et un serveur Google signe le résultat.",
+            "El código de YouTube se ejecuta en el teléfono y un servidor de Google firma el resultado.",
+        ]
+    );
+    const steps = [
+        {
+            icon: "house",
+            fill: "purple",
+            title: ["1. YouTube home page", "1. Page d'accueil de YouTube", "1. Página de inicio de YouTube"],
+            sub: ["Gives the challenge and the visitor id", "Donne le défi et l'identifiant visiteur", "Da el desafío y el identificador de visitante"],
+        },
+        {
+            icon: "app-window",
+            fill: "yellow",
+            title: ["2. BotGuard runs in WebView", "2. BotGuard tourne dans WebView", "2. BotGuard se ejecuta en WebView"],
+            sub: [
+                "Same user agent everywhere: the one of this WebView",
+                "Le même user-agent partout : celui de ce WebView",
+                "El mismo user agent en todas partes: el de este WebView",
+            ],
+        },
+        {
+            icon: "server",
+            fill: "purple",
+            title: "3. GenerateIT",
+            sub: ["jnn-pa.googleapis.com returns an integrity token", "jnn-pa.googleapis.com renvoie un jeton d'intégrité", "jnn-pa.googleapis.com devuelve un token de integridad"],
+        },
+        {
+            icon: "key-round",
+            fill: "yellow",
+            title: ["4. The phone makes the PO token", "4. Le téléphone crée le jeton PO", "4. El teléfono crea el token PO"],
+            sub: ["Bound to the video, or to the session", "Lié à la vidéo, ou à la session", "Ligado al vídeo o a la sesión"],
+        },
+    ];
+    const boxes = steps.map((step, i) => d.one(step, { before: i ? 34 : 0 }));
+    for (let i = 1; i < boxes.length; i++) d.arrow(boxes[i - 1], boxes[i], { color: "flow" });
+    const uses = d.row(
+        [
+            { fill: "green", title: ["Player request", "Requête « player »", "Petición «player»"], sub: "MWEB" },
+            { fill: "green", title: ["Every SABR request", "Chaque requête SABR", "Cada petición SABR"] },
+        ],
+        { before: 46, gap: 50 }
+    );
+    for (const use of uses) d.arrow(boxes[3], use, { color: "flow" });
+    d.legend([
+        { fill: "purple", label: ["YouTube and Google", "YouTube et Google", "YouTube y Google"] },
+        { fill: "yellow", label: ["On the phone", "Sur le téléphone", "En el teléfono"] },
+    ]);
+};
