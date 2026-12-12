@@ -1,40 +1,80 @@
 # Instalación y actualizaciones
 
-PipePipe se distribuye fuera de Google Play. Elige una fuente de actualización fiable y úsala siempre, porque cada fuente puede publicar las releases en momentos distintos.
+PipePipe no está en Google Play. Lo instalas desde una de las fuentes de abajo y
+después mantienes la misma fuente para las actualizaciones.
 
-## Requisitos del sistema
+## Antes de empezar
 
-PipePipe requiere **Android 6.0 (API 23) o posterior**. Las releases pueden ofrecer APK distintos para `arm64-v8a`, `armeabi-v7a`, `x86_64` y `x86`. La mayoría de los teléfonos usan `arm64-v8a`; `armeabi-v7a` es para dispositivos ARM de 32 bits y las versiones x86 se usan sobre todo en emuladores Android. Elige el APK que corresponda al ABI de tu dispositivo; no siempre hay un APK universal.
+Necesitas **Android 7.0 o posterior**. Para comprobarlo, abre los **Ajustes** de
+Android y busca **Acerca del teléfono** y luego **Versión de Android**.
 
-Ese es el mínimo para instalar el APK, no una garantía de que la WebView incluida en una ROM antigua aún pueda reproducir los flujos actuales de YouTube. La reproducción protegida también necesita un proveedor WebView activo y compatible. Consulta [WebView y la reproducción de YouTube](/es/issues/webview), incluidos los resultados de Android 6, 7 y 8 sin servicios de Google.
+Una versión nueva de PipePipe no se instala en Android 6. Las antiguas siguen en
+la página de releases, pero ya no reciben correcciones y YouTube cambia demasiado
+a menudo para que sigan funcionando.
 
-## Elegir una fuente de actualización
+## Qué archivo descargar
 
-Consulta [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases)
-para comparar versiones estables y preliminares y leer las notas de cada release.
-Una versión preliminar no siempre es más reciente que la versión estable
-instalada. Para el uso diario, usa una estable salvo que estés probando un
-cambio concreto.
+Cada release contiene varios archivos que terminan en `.apk`. Es la misma
+aplicación, preparada para procesadores distintos. Solo necesitas uno.
 
-### Ajustes de actualización de PipePipe
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/which-apk.svg-->
+</div>
 
-PipePipe tiene ajustes de actualización en **Ajustes → Actualizaciones**. Puedes buscar actualizaciones manualmente y activar los avisos de preversiones. La app te avisa cuando hay una versión disponible, pero no instala el APK por su cuenta. Usa versiones estables salvo que estés probando una corrección concreta y puedas contar qué ha pasado.
+- **arm64-v8a** sirve para casi todos los teléfonos y tabletas. Empieza por este.
+- **armeabi-v7a** es para teléfonos muy antiguos y para muchas cajas y sticks de
+  TV.
+- **x86_64** y **x86** son para PC y emuladores Android.
+
+Equivocarse de archivo no estropea nada: Android se niega a instalarlo y puedes
+probar otro.
+
+## Dónde conseguirlo
 
 ### GitHub Releases
 
-[GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases) es la fuente directa aguas arriba. Es el mejor lugar para comprobar si un problema informado ya está corregido en una versión más reciente.
+1. Abre [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases)
+   en tu teléfono.
+2. Elige la versión más reciente que **no** lleve la marca **Pre-release**.
+3. En **Assets**, toca el archivo que corresponde a tu dispositivo.
+4. Abre el archivo descargado. Android puede pedirte que permitas a tu navegador
+   instalar aplicaciones: acepta, vuelve atrás y confirma.
+
+Es la fuente que recibe primero las versiones nuevas.
 
 ### Obtainium
 
-[Obtainium](https://github.com/ImranR98/Obtainium/releases) vigila el repositorio GitHub y puede avisar de nuevas versiones sin una cuenta de tienda. Añade `https://github.com/InfinityLoop1308/PipePipe` como fuente y verifica el certificado de firma siguiente antes de activar actualizaciones automáticas.
+[Obtainium](https://github.com/ImranR98/Obtainium/releases) vigila GitHub por ti
+e instala las actualizaciones, sin cuenta de tienda de aplicaciones. Añade
+`https://github.com/InfinityLoop1308/PipePipe` como fuente y compara el
+certificado de firma [de abajo](#verificar-el-apk) la primera vez.
 
 ### F-Droid e IzzyOnDroid
 
-[F-Droid](https://f-droid.org/packages/InfinityLoop1309.NewPipeEnhanced/) e [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/InfinityLoop1309.NewPipeEnhanced) son catálogos alternativos. Su publicación es independiente de GitHub: una versión reciente aguas arriba puede no aparecer allí inmediatamente. Para una corrección urgente conocida, compara la versión instalada con GitHub Releases en vez de asumir que el catálogo está actualizado.
+[F-Droid](https://f-droid.org/packages/InfinityLoop1309.NewPipeEnhanced/) e
+[IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/InfinityLoop1309.NewPipeEnhanced)
+eligen solos el archivo correcto para tu dispositivo. Una versión nueva puede
+llegar allí un poco más tarde que a GitHub.
+
+## Actualizar
+
+Actualiza desde la fuente que usaste para la instalación. Tus suscripciones, tu
+historial y tus ajustes se conservan; no hace falta desinstalar antes.
+
+PipePipe puede avisarte cuando hay una versión nueva. Abre **Configuraciones >
+Actualizaciones**: el primer interruptor muestra una notificación cuando la hay,
+y **Buscar actualizaciones** la busca en ese momento. Solo te avisa, no instala
+nada por su cuenta.
+
+**Mostrar pre-lanzamientos**, en la misma pantalla, anuncia también las versiones
+de prueba. Déjalo desactivado salvo que quieras probar una corrección concreta, y
+haz antes una [copia de seguridad](./backup-and-restore).
 
 ## Verificar el APK
 
-Antes de instalar o actualizar, verifica el certificado de firma de PipePipe. Obtainium acepta la forma hexadecimal como huella de clave permitida; AppVerifier puede mostrar y comparar la forma con dos puntos.
+Esta comprobación opcional confirma que el archivo viene realmente de PipePipe.
+Obtainium acepta la primera forma como clave de firma permitida; AppVerifier
+muestra y compara la segunda.
 
 **SHA-256 (hex):**
 
@@ -48,4 +88,5 @@ dec73429ce2563275f5ed19825e44652b32b363a46f38bdff9ad6dcde4842d88
 DE:C7:34:29:CE:25:63:27:5F:5E:D1:98:25:E4:46:52:B3:2B:36:3A:46:F3:8B:DF:F9:AD:6D:CD:E4:84:2D:88
 ```
 
-Si Android rechaza un APK, comprueba la versión de Android, el ABI y que la descarga esté completa. No instales un APK de un espejo no fiable solo para evitar un retraso de actualización.
+¿Se rechaza la instalación? Consulta [Configuración, actualizaciones
+y copias](/es/issues/setup#problemas-de-instalacion).
