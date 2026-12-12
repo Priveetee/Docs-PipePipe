@@ -1,22 +1,53 @@
-# Lecture et intégration Android
+# Image, son et Android Auto
 
-## MediaCodec et erreurs de surface vidéo
+## L'image saccade, se fige ou reste noire
 
-Votre vidéo démarre, puis l'image se fige ou PipePipe affiche une erreur ?
-Ouvrez le rapport et cherchez le mot `MediaCodec`. S'il apparaît, le problème
-vient probablement du décodeur vidéo de votre appareil, pas de votre connexion
-ni de l'extraction YouTube.
+Le son continue souvent normalement. Votre appareil a du mal à décoder cette vidéo,
+ou à l'afficher. Essayez ces gestes un par un, en rouvrant la vidéo après chaque
+changement :
 
-Inutile de modifier plusieurs réglages. Repérez dans le rapport le texte qui
-correspond à une ligne du tableau, puis commencez par la solution de cette
-ligne.
+1. Mettez PipePipe à jour. Une ancienne version affichait une image saccadée et
+   sans son, et c'est corrigé.
+2. Baissez la
+   [qualité pendant la lecture](/fr/user-guide/settings-player#changer-la-qualite-pendant-la-lecture),
+   par exemple à 720p.
+3. Ouvrez **Paramètres > Lecteur > Activer les formats avancés** et décochez
+   **AV01**. Si cela ne suffit pas, décochez **HEVC**, puis **VP9**.
+4. Ouvrez **Paramètres > Avancé > Paramètres ExoPlayer** et activez **Désactiver le
+   tunneling média**.
+5. Redémarrez le téléphone. Android peut bloquer son propre décodeur vidéo
+   jusque-là.
 
-Sur téléphone, faites glisser le tableau horizontalement pour voir le premier
-essai dans la dernière colonne.
+Si l'un d'eux ne change rien, remettez-le comme avant d'essayer le suivant.
+
+### Seulement à grande vitesse
+
+Au-dessus de 2x, avec une résolution supérieure à 720p, certains appareils ne
+suivent plus. Baissez la résolution, ou décochez **AV01** et **VP9** comme
+expliqué plus haut.
+
+### Il n'y a pas de son
+
+Vérifiez le volume multimédia d'Android, puis le bouton muet du lecteur. Si une
+seule vidéo est muette, ouvrez le menu du lecteur et regardez la piste audio : une
+autre langue a peut-être été choisie.
+
+Sur BiliBili, décochez **HEVC** si la vidéo ne démarre pas ; voyez [Comptes et
+services](./accounts-and-services#bilibili-et-niconico).
+
+Sur une TV ou un boîtier, voyez [PipePipe sur une TV](./tv).
+
+## Vous avez un rapport d'erreur
+
+Ouvrez le rapport et cherchez `MediaCodec`. Si le mot y est, le problème vient du
+décodeur vidéo de votre appareil, pas de votre connexion ni de YouTube. Repérez
+dans votre rapport l'un des textes ci-dessous, et n'essayez que la solution de
+cette ligne. Sur téléphone, faites glisser le tableau pour voir la dernière
+colonne.
 
 | Élément du rapport | Ce qu'il signifie | Premier essai |
 | --- | --- | --- |
-| `video/av01` ou codec commençant par `av01` | Le flux sélectionné utilise AV1. | Désactivez **AV01** dans **Paramètres → Lecteur → Activer les formats avancés**, rouvrez la vidéo et essayez VP9 ou AVC. |
+| `video/av01` ou codec commençant par `av01` | Le flux sélectionné utilise AV1. | Désactivez **AV01** dans **Paramètres > Lecteur > Activer les formats avancés**, rouvrez la vidéo et essayez VP9 ou AVC. |
 | `video/x-vnd.on2.vp9` | Le flux sélectionné utilise VP9. | Essayez AVC ou une résolution inférieure. |
 | `video/avc` | Le flux sélectionné utilise H.264/AVC. | Essayez une résolution inférieure, puis le contournement MediaCodec correspondant si son marqueur apparaît dans la trace. |
 | `format_supported=NO_EXCEEDS_CAPABILITIES` | Le flux dépasse les capacités annoncées par Android pour ce décodeur. | Sélectionnez une résolution inférieure ou un autre codec. |
@@ -75,7 +106,7 @@ simplement leur version AV1.
 3. Vous arrivez sur la liste des réglages. Appuyez sur **Lecteur** ou **Player**.
 
 <div class="screenshot-callout" role="img" aria-label="Écran Paramètres de PipePipe avec Lecteur surligné">
-  <img src="/screenshots/pipepipe-settings-5.5.0-api36.png" alt="Écran Paramètres de PipePipe montrant Player sur Android 16">
+  <img src="/screenshots/pipepipe-settings-5.6.2-api36.png" alt="Écran Paramètres de PipePipe montrant Player sur Android 16">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
     <rect class="callout-box" x="12" y="295" width="1056" height="140" rx="28" />
     <path class="callout-arrow" d="M 900 540 L 980 440 M 930 470 L 980 440 L 968 500" />
@@ -143,30 +174,35 @@ de Media3 ne peut pas passer automatiquement de la vidéo AV1 à la vidéo VP9
 après un plantage en cours de lecture. Décochez AV01 pour que PipePipe choisisse
 un autre flux dès l'ouverture de la vidéo.
 
-### N'utiliser un contournement MediaCodec que si son marqueur correspond
+### Deux réglages pour les cas rares
 
-Dans **Paramètres → Avancé → Paramètres ExoPlayer**, essayez un contournement
-pertinent à la fois :
+Dans **Paramètres > Avancé > Paramètres ExoPlayer**, deux options contournent les
+défauts de certains appareils. Activez-en une seule à la fois, et seulement si
+votre rapport contient le texte correspondant du tableau ci-dessus.
 
-- **Désactiver la file asynchrone MediaCodec** pour les problèmes de compatibilité liés à la file asynchrone ; cela peut réduire les performances.
-- **Toujours utiliser le contournement de surface de sortie vidéo ExoPlayer** lorsqu'un échec survient pendant le changement de surface vidéo Android.
+- **Désactiver la mise en file d'attente asynchrone de MediaCodec** peut rendre la lecture moins fluide.
+- **Toujours utiliser le contournement de réglage de la surface de sortie vidéo
+  d'ExoPlayer** concerne les erreurs quand l'image change de place : plein écran,
+  rotation, popup.
 
-Relancez la lecture après chaque changement et gardez le rapport si cela ne suffit pas. Ces interrupteurs échangent compatibilité contre performance ou utilisent un autre chemin de sortie ; ce ne sont pas des correctifs généraux de qualité/réseau. Notez l'état initial, le seul interrupteur modifié, URL/format testés et résultat. Réinitialisez le contournement inutile afin que les rapports suivants décrivent l'état normal.
-
-Si l'audio continue mais l'image est noire, clignote ou saccade régulièrement, donnez codec/format et résolution choisis. Les codecs avancés ou hautes résolutions peuvent révéler une limite du décodeur absente sur un stream plus simple.
-
-## Problèmes propres à l'appareil
-
-Si le problème ne se produit que sur votre téléphone, votre ROM, une tablette ou
-en mode TV, indiquez le modèle, la version Android/ROM, l'orientation de l'écran
-et ce qui se passe sur un autre appareil. La comparaison nous aide, mais nous
-avons aussi besoin des étapes qui déclenchent le problème sur l'appareil touché.
+Fermez le lecteur et rouvrez la vidéo après chaque changement. Désactivez l'option
+si elle n'a rien apporté.
 
 ## Android Auto
 
-Android Auto peut masquer les applications installées hors de Google Play. Activez les réglages développeur d'Android Auto, autorisez-y les sources inconnues et reconnectez l'appareil. Cela agit sur la visibilité de l'application, pas sur le réseau ou la lecture YouTube.
+Android Auto masque les apps qui ne viennent pas de Google Play.
 
-Si vous avez encore un problème avec Android Auto, dites-nous simplement où cela
-bloque : PipePipe est absent du lanceur, apparaît mais ne s'ouvre pas, ou s'ouvre
-sans lancer la lecture. Ajoutez les versions d'Android Auto et d'Android, le type
-de véhicule ou d'unité si cela semble utile, et la source d'installation.
+1. Sur votre téléphone, ouvrez les paramètres d'Android Auto.
+2. Touchez **Version** plusieurs fois jusqu'à ce que le mode développeur soit
+   proposé, et acceptez.
+3. Dans le menu **⋮**, ouvrez **Paramètres développeur** et activez **Sources
+   inconnues**.
+4. Reconnectez le téléphone à la voiture.
+5. Si PipePipe manque toujours, vérifiez que **Paramètres > Avancé > Désactiver
+   Android Auto**
+   est désactivé dans PipePipe.
+
+## Signaler un problème d'image
+
+Donnez le modèle de l'appareil, la version d'Android, la résolution, et joignez le
+rapport d'erreur. Dites si la même vidéo passe en 480p : cela aide beaucoup.

@@ -1,27 +1,104 @@
 # Arrière-plan, popup, plein écran et file
 
-## D'abord : comment la vidéo a été ouverte
+## Ajouter une vidéo à la file d'attente
 
-**Paramètres → Comportement → Action préférée « ouvrir »** s'applique aux liens vidéo transmis à PipePipe par *une autre application*. Ce n'est pas une surcharge globale des appuis internes. Testez-la avec un lien ouvert/partagé depuis un navigateur ou une messagerie ; un appui dans un feed PipePipe conserve le flux fiche/lecteur principal.
+Faites un appui long sur la vidéo dans une liste, puis choisissez **Mettre en file
+d'attente**. L'entrée apparaît quand quelque chose est déjà en lecture.
 
-Dans un rapport, précisez le chemin : appui dans feed/recherche/chaîne, intention Android « Ouvrir avec », lien de navigateur ou feuille de partage. Cela évite de signaler un comportement conçu comme un réglage cassé.
+![Menu ouvert par un appui long sur une vidéo](/screenshots/pipepipe-item-menu-5.5.0-api36.png)
 
-## Arrière-plan et popup
+L'appui long sur les boutons **Fond** et **Popup** n'ajoute plus à la file : ce
+raccourci a été retiré volontairement.
 
-Pour un son qui s'arrête après minimisation, une vidéo rechargée au retour ou un crash popup, notez le mode de lecture choisi, le changement d'application, Android et l'action exacte. Ce sont des problèmes de cycle de vie du lecteur, pas forcément d'extraction YouTube.
+Pendant une écoute en arrière-plan, touchez la notification, ou le bouton de la
+file dans le petit lecteur, pour ouvrir la file d'attente. La vitesse, la
+répétition et la lecture aléatoire s'y trouvent aussi.
 
-Donnez une courte séquence reproductible : URL précise → mode principal/arrière-plan/popup → bouton Accueil ou application X → attente N secondes → retour. Dites si le son a continué, si le lecteur a été mis en pause, s'il a remis en tampon ou s'il est reparti à 0:00. Un long rechargement au retour peut dépendre de la session amont ; il faut tout de même la séquence pour le distinguer d'un crash.
+## La lecture en arrière-plan s'arrête
 
-## Plein écran, rotation et image dans l'image
+- **Au bout d'un moment, écran éteint.** Android ferme des apps pour économiser la
+  batterie. Dans les paramètres d'Android, ouvrez **Applications > PipePipe >
+  Batterie** et choisissez **Sans restriction**. Le nom change selon la marque du
+  téléphone.
+- **Quand vous quittez l'app.** Vérifiez **Paramètres > Lecteur > Minimiser en cas
+  de changement d'application** : le réglage doit être sur le lecteur en
+  arrière-plan ou popup.
+- **Une notification indique que PipePipe attend YouTube.** YouTube impose un
+  délai ; la lecture reprend toute seule. Voyez
+  [Un compte à rebours apparaît avant la vidéo](./youtube-playback#un-compte-a-rebours-apparait-avant-la-video).
 
-Indiquez l'orientation avant/après, si popup ou arrière-plan était actif et si la lecture a repris, pausé ou redémarré. Précisez si la vidéo était volontairement en pause avant le plein écran : une pause qui se relance pendant cette transition est distincte d'une reprise normale.
+## Plein écran
 
-## File et playlists
+### Une bande grise reste sur le côté
 
-Pour un crash d'ajout, l'absence de lecture suivante ou le redémarrage d'une vidéo, indiquez ordre de file, répétition/aléatoire, autoplay et origine de l'élément : recherche, playlist ou feed. Pour un crash entre deux éléments, dites si le lecteur avait déjà fait la transition : « appuyer sur Ajouter à la file pendant que la vidéo se termine » est beaucoup plus exploitable que « la file crash ».
+Cela arrive sur certains téléphones et tablettes quand la rotation automatique
+d'Android est désactivée. Tournez le téléphone, touchez l'icône de rotation
+qu'Android affiche, puis le bouton plein écran de PipePipe. Activer la rotation
+automatique évite aussi le problème.
 
-Pour une vidéo de playlist qui repart au début après aller-retour, joignez URL/nom de la liste, les deux éléments visités, la position et la nature locale ou en ligne de la liste.
+### Les commandes ralentissent ou ne répondent plus
 
-## Ce qu'il faut joindre
+Quittez le plein écran, puis revenez-y. Si cela arrive souvent, ouvrez
+**Paramètres > Avancé > Paramètres ExoPlayer** et essayez **Désactiver le
+tunneling média**.
 
-N'envoyez pas une capture vidéo contenant des notifications privées. Une capture rognée est utile si elle montre le choix du mode, la transition et le résultat. Sinon fournissez URL, étapes exactes, Android, version, mode, orientation, autoplay/répétition/aléatoire et état de l'interface expérimentale.
+### PipePipe plante en passant en plein écran
+
+Ouvrez **Paramètres > Avancé > Paramètres ExoPlayer**. Activez **Toujours
+utiliser le contournement de réglage de la surface de sortie vidéo d'ExoPlayer**,
+puis réessayez. Si l'app plante encore, activez aussi **Désactiver le tunneling
+média**. Ce problème dépend de l'appareil.
+
+### La vidéo ne pivote pas
+
+- **Faire pivoter le plein écran selon l'orientation de la vidéo** tourne l'écran
+  pour suivre la vidéo.
+- **Basculer automatiquement en plein écran lors de la rotation** ne marche que si
+  la rotation automatique d'Android est activée.
+
+Les deux sont dans **Paramètres > Lecteur**.
+
+Sur une TV, voyez [PipePipe sur une TV](./tv).
+
+## Des gestes qui surprennent
+
+- **Un double appui annule le zoom au lieu d'avancer.** Quand l'image est
+  agrandie, un double appui revient à la taille normale. Dézoomez d'abord, ou
+  désactivez **Paramètres > Paramètres des gestes > Pincer pour zoomer**.
+- **La vidéo saute des passages toute seule.** Touchez la vitesse (**1x**) dans le
+  lecteur et vérifiez que **Avance rapide pendant les silences** est désactivé.
+  Regardez ensuite [SponsorBlock](/fr/user-guide/settings-reference#donnees-locales-et-filtres),
+  qui passe les segments signalés par d'autres utilisateurs.
+- **Reculer de quelques secondes ramène au tout début.** Désactivez **Paramètres >
+  Avancé > Utiliser la recherche approximative rapide**, puis essayez un autre
+  format ou une autre résolution. Sur certains appareils, le problème reste
+  présent près du début de la vidéo.
+- **Un glissement ne fait rien, ou en fait trop.** Voyez les
+  [Gestes de lecture](/fr/user-guide/playback-gestures).
+
+## Fenêtre popup
+
+Quand le popup est ouvert, certaines fenêtres d'autres apps peuvent ne plus réagir
+au toucher, par exemple un message de confirmation ou une liste de choix. Déplacer
+le popup n'y change rien : fermez-le, répondez au message, puis rouvrez-le.
+
+Sur la plupart des téléphones, Android demande la première fois l'autorisation
+d'afficher par-dessus les autres apps. Sans elle, le popup ne peut pas s'ouvrir.
+
+## Un lien s'ouvre dans le mauvais lecteur
+
+**Paramètres > Lecteur > Action préférée 'ouvrir'** concerne les liens qui viennent
+d'une **autre app**, comme un navigateur ou une messagerie. Il ne change rien quand
+vous touchez une vidéo dans PipePipe.
+
+Si le lien ouvre l'app YouTube ou le navigateur au lieu de PipePipe, ouvrez les
+paramètres d'Android, puis **Applications > PipePipe > Ouvrir par défaut**, et
+autorisez les liens YouTube. Vous pouvez aussi utiliser **Partager** et choisir
+PipePipe.
+
+## Signaler un problème de lecteur
+
+Donnez l'adresse de la vidéo, puis les étapes exactes, une par une : le lecteur
+utilisé, ce que vous avez touché, si le téléphone était vertical ou horizontal, et
+ce qui s'est passé. Un court enregistrement de l'écran aide, s'il ne montre aucune
+notification privée.
