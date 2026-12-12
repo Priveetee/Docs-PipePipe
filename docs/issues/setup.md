@@ -1,15 +1,12 @@
 # Setup, updates, and backups
 
-## Update before diagnosing
+## Update first
 
-Check the installed version against [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases). Catalogues can lag behind upstream. Use stable builds for normal use; use prereleases only when testing a named fix and when you can provide feedback.
+Many reported problems are already fixed in a newer version. Compare yours with
+[GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases), update,
+restart PipePipe, then try again.
 
-If an issue names a prerelease, check its date and notes on the release page
-before installing it; a prerelease can be older than the latest stable build.
-
-The built-in update check is a notification mechanism: it tells Android/PipePipe that an update is available; it does not silently replace the installed APK. In **Settings → Updates**, check whether update checking is enabled and whether **Show pre-releases** is enabled before reporting that an expected beta did not appear.
-
-<div class="screenshot-callout" role="img" aria-label="PipePipe Updates settings with the Show pre-releases and Check for updates controls highlighted">
+<div class="screenshot-callout" role="img" aria-label="PipePipe Updates settings with Show pre-releases and Check for updates highlighted">
   <img src="/screenshots/pipepipe-updates-5.5.0-api36.png" alt="PipePipe Updates settings on Android 16">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
     <rect class="callout-box" x="12" y="545" width="1056" height="190" rx="28" />
@@ -19,45 +16,79 @@ The built-in update check is a notification mechanism: it tells Android/PipePipe
   </svg>
 </div>
 
-*Reference capture: Android 16/API 36. **1** is the prerelease toggle; **2** is the manual check. The update checker only notifies you; it does not silently install an APK.*
+***1** also announces test versions. **2** looks for a new version right now.*
 
-::: tip
-When an issue says “fixed in beta” or “fixed in the next release”, install exactly that named build, restart PipePipe, and retest once before opening a duplicate report.
-:::
+If an issue says "fixed in beta" or "fixed in the next version", install exactly
+the version it names. Make a [backup](/user-guide/backup-and-restore) first, and
+come back to the stable version when it includes the fix.
+
+### The new version is not offered
+
+- You installed from F-Droid or IzzyOnDroid: they can publish a little later
+  than GitHub. Wait, or check the date on GitHub Releases.
+- You are waiting for a beta: turn on **Settings > Updates > Show
+  pre-releases**.
+- PipePipe warns you, but does not install the update by itself. Install it from
+  the source you used the first time.
 
 ## Installation problems
 
-PipePipe requires Android 6.0 / API 23 or newer. If installation fails, record the Android version, device ABI, APK source, exact installer message, and whether a previous PipePipe package is installed.
+### "App not installed" or "There was a problem parsing the package"
 
-Do not guess the CPU architecture from the phone model. The project ships `armeabi-v7a`, `arm64-v8a`, `x86`, and `x86_64` variants; an installer message about an incompatible package, signature conflict, or ABI is evidence, not just “the APK does not work”. Record whether the build came from GitHub Releases, Obtainium, F-Droid/IzzyOnDroid, or another source. A store can publish later than upstream.
+1. Check your Android version. PipePipe needs **Android 7.0 or newer**.
+2. Check that you took the right file: `arm64-v8a` for almost every phone,
+   `armeabi-v7a` for very old phones and many TV boxes. The
+   [installation page](/user-guide/installation#which-file-to-download) helps
+   you choose.
+3. Download the file again: an interrupted download gives the same message.
 
-If Android refuses an update but the app is already installed, preserve the exact message. A mismatched signing key normally cannot be repaired by reinstalling over the old app: export local data first and only uninstall when you understand the data loss risk.
+### The update conflicts with the installed app
 
-## Backups, import, and export
+Android only accepts an update signed with the same key as the installed app. An
+APK from another source, or one that somebody modified, is refused.
 
-Create an export before importing, migrating, or testing a prerelease. Import can replace local history, subscriptions, playlists, and settings. Treat an import as a local-data operation, not as a merge you can undo casually.
+1. Download the update from the source you installed from.
+2. If it is still refused, [export your data](/user-guide/backup-and-restore),
+   and check that the file is really there.
+3. Uninstall PipePipe, install the new file, then import your data.
 
-Before migration:
+::: warning Uninstalling deletes everything
+Subscriptions, history and playlists disappear with the app. Never uninstall
+before you have an export.
+:::
 
-1. Export from the source installation and keep an untouched copy outside the device if possible.
-2. Note the source and target PipePipe versions and the selected export/import format.
-3. Import once; do not repeatedly retry after local lists have changed.
-4. Check a small sample: subscriptions, local playlists, history/positions, and settings.
+### PipePipe closes as soon as it opens
 
-For an interrupted import, missing subscriptions, or changed playlists, report the backup format, source/target versions, step at which it stopped, approximate item count, and whether storage access was revoked. Say whether the affected data was local or tied to an online service.
+If you had turned on **Settings > Advanced > Use experimental new UI**, that
+interface is still being worked on. Turn it off if you can still reach the
+settings. Otherwise update PipePipe, then report the problem with the error
+report.
 
-Never attach a private backup to a public issue.
+## Import problems
 
-## A useful setup report
+An import **replaces** your history, subscriptions and playlists. Export the
+current state before you try anything.
 
-Use this compact template when installation, updating, or migration is the problem:
+- **The import of a NewPipe backup fails or crashes.** Make a fresh export in
+  NewPipe and import that one. A file that mixes two databases cannot be
+  repaired.
+- **Subscriptions are missing.** Look at which service they belong to: SoundCloud,
+  Bandcamp, PeerTube and media.ccc.de need a [plugin](/user-guide/plugins).
+- **The scheduled backup fails.** Choose its folder again; see
+  [Backup and restore](/user-guide/backup-and-restore#scheduled-backup-failed).
+
+There is no synchronisation between two devices. Turn on the scheduled backup,
+let an app such as Syncthing copy the folder, and import the file on the other
+device when you need it.
+
+## What to report
+
+Never attach a backup to a public issue: it contains your history.
 
 ```text
-PipePipe version and source:
-Android version / device ABI:
-Previous installation and version:
-Update settings (including prereleases):
-Exact installer or import error:
-What I expected / what happened:
-Backup format and approximate size (do not attach private data):
+PipePipe version and where it comes from:
+Android version and device:
+Version installed before:
+Exact message:
+What you did just before:
 ```
