@@ -58,5 +58,5 @@ endpoints. La condición exacta está en [SABR en el extractor](./sabr).
 
 El extractor expone los metadatos del flujo `SABR` y también proporciona el
 driver `YoutubeSabrSession`, que convierte peticiones en segmentos completados.
-La aplicación mantiene el puente Media3, la política de buffer y el proveedor de
+La aplicación mantiene el puente ExoPlayer, la política de buffer y el proveedor de
 tokens; la explicación completa del protocolo está en la [Guía SABR](/es/developer-guide/introduction).

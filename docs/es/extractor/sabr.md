@@ -36,7 +36,7 @@ La división actual es:
   YouTube lo solicita. El extractor no acuña ese token ni renderiza medios.
 
 En PipePipeClient, `SabrSessionHelper` valida los metadatos del extractor y crea
-la sesión, `SabrMediaBridge` convierte las peticiones de segmentos de Media3 en
+la sesión, `SabrMediaBridge` convierte las peticiones de segmentos de ExoPlayer en
 peticiones preparation/playback, y `SabrRequestCoordinator` serializa reintentos,
 backoff y recuperación de atestación. Las descargas reutilizan la misma sesión
 mediante `SabrDownloader` y después remultiplexan los archivos de audio/vídeo.

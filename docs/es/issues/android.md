@@ -164,7 +164,7 @@ formato mostrarán si realmente cambió el decodificador afectado.
 
 AV1 no está activado por defecto. Si lo activas, PipePipe prefiere actualmente
 AV1 a VP9, HEVC y AVC para la misma resolución. PipePipe también
-activa el fallback de decodificadores de Media3, pero solo prueba otro
+activa el fallback de decodificadores de ExoPlayer, pero solo prueba otro
 decodificador del mismo formato cuando falla la inicialización. No sustituye un
 flujo AV1 activo por VP9 o AVC después de un fallo durante la reproducción.
 
