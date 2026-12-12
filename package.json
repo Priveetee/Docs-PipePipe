@@ -5,26 +5,22 @@
         "docs:dev": "vitepress dev docs",
         "docs:build": "vitepress build docs",
         "docs:preview": "vitepress preview docs",
-        "diagrams:build": "bash diagrams/render.sh"
+        "diagrams:build": "bun diagrams/build.mjs"
     },
     "devDependencies": {
-        "@fontsource/reddit-sans": "^5.3.0",
-        "@mermaid-js/mermaid-cli": "^11.17.1",
-        "@types/bun": "^1.4.4",
-        "debug": "^4.4.3",
-        "mermaid": "^12.2.0",
+        "@types/bun": "^1.4.5",
+        "lucide-static": "^1.91.0",
+        "roughjs": "^4.6.6",
+        "simple-icons": "^16.40.0",
         "vitepress": "^1.6.4",
-        "vitepress-plugin-mermaid": "^2.0.17",
-        "vue": "^3.5.44"
+        "vue": "^3.5.47"
     },
     "overrides": {
-        "vite": "^7.3.6",
-        "@vitejs/plugin-vue": "^6.0.8",
-        "rollup": "^4.62.2",
-        "esbuild": "^0.28.1",
-        "postcss": "^8.5.23",
-        "js-yaml": "^4.3.0",
-        "dompurify": "^3.4.12",
-        "mdast-util-to-hast": "^13.2.1"
+        "vite": "^7.3.8",
+        "@vitejs/plugin-vue": "^6.1.1",
+        "rollup": "^4.70.2",
+        "esbuild": "^0.28.2",
+        "postcss": "^8.5.35",
+        "mdast-util-to-hast": "^13.2.2"
     }
 }
