@@ -1,16 +1,13 @@
 # Configuration, mises à jour et sauvegardes
 
-## Mettre à jour avant de diagnostiquer
+## Mettez à jour d'abord
 
-Comparez la version installée aux [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases). Les catalogues peuvent être en retard. Utilisez les versions stables au quotidien ; testez une préversion seulement pour un correctif identifié et si vous pouvez faire un retour.
+Beaucoup de problèmes signalés sont déjà corrigés dans une version plus récente.
+Comparez la vôtre avec
+[GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases), mettez à
+jour, redémarrez PipePipe, puis réessayez.
 
-Si une issue mentionne une préversion, vérifiez sa date et ses notes sur la page
-des releases avant de l'installer ; une préversion peut être plus ancienne que
-la dernière version stable.
-
-La recherche de mise à jour intégrée sert à notifier qu'une version existe : elle ne remplace pas silencieusement l'APK installé. Dans **Paramètres → Mises à jour**, vérifiez la recherche de mises à jour et l'option **Afficher les pré-versions** avant de signaler qu'une bêta attendue n'apparaît pas.
-
-<div class="screenshot-callout" role="img" aria-label="Réglages Mises à jour PipePipe avec préversions et contrôle manuel surlignés">
+<div class="screenshot-callout" role="img" aria-label="Réglages Mises à jour de PipePipe avec les préversions et la vérification manuelle surlignées">
   <img src="/screenshots/pipepipe-updates-5.5.0-api36.png" alt="Réglages Mises à jour de PipePipe sur Android 16">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
     <rect class="callout-box" x="12" y="545" width="1056" height="190" rx="28" />
@@ -20,43 +17,88 @@ La recherche de mise à jour intégrée sert à notifier qu'une version existe :
   </svg>
 </div>
 
-*Capture de référence : Android 16/API 36. **1** active les préversions ; **2** lance le contrôle manuel. La vérification vous avertit, elle n'installe pas un APK toute seule.*
+***1** annonce aussi les versions de test. **2** cherche une nouvelle version
+tout de suite.*
 
-::: tip
-Quand une issue annonce « corrigé en bêta » ou « dans la prochaine version », installez précisément cette version, redémarrez PipePipe puis refaites un essai avant d'ouvrir un doublon.
+Si une issue dit « fixed in beta » ou « fixed in the next version », installez
+exactement la version qu'elle nomme. Faites d'abord une
+[sauvegarde](/fr/user-guide/backup-and-restore), et revenez à la version stable
+quand elle contient le correctif.
+
+### La nouvelle version n'est pas proposée
+
+- Vous avez installé depuis F-Droid ou IzzyOnDroid : ils peuvent publier un peu
+  plus tard que GitHub. Attendez, ou regardez la date sur GitHub Releases.
+- Vous attendez une bêta : activez **Paramètres > Mises à jour > Afficher les
+  pré-versions**.
+- PipePipe vous avertit, mais n'installe pas la mise à jour tout seul.
+  Installez-la depuis la source utilisée la première fois.
+
+## Problèmes d'installation
+
+### « Application non installée » ou « Un problème est survenu lors de l'analyse du package » {#application-non-installee-ou-un-probleme-est-survenu-lors-de-l-analyse-du-package}
+
+1. Vérifiez votre version d'Android. PipePipe demande **Android 7.0 ou plus
+   récent**.
+2. Vérifiez que vous avez pris le bon fichier : `arm64-v8a` pour presque tous les
+   téléphones, `armeabi-v7a` pour les très vieux téléphones et beaucoup de
+   boîtiers TV. La [page d'installation](/fr/user-guide/installation#quel-fichier-telecharger)
+   vous aide à choisir.
+3. Téléchargez le fichier de nouveau : un téléchargement interrompu donne le même
+   message.
+
+### La mise à jour est en conflit avec l'app installée
+
+Android n'accepte une mise à jour que si elle est signée avec la même clé que
+l'app installée. Un APK venu d'une autre source, ou modifié par quelqu'un, est
+refusé.
+
+1. Téléchargez la mise à jour depuis la source de votre installation.
+2. Si elle est toujours refusée,
+   [exportez vos données](/fr/user-guide/backup-and-restore) et vérifiez que le
+   fichier est bien là.
+3. Désinstallez PipePipe, installez le nouveau fichier, puis importez vos
+   données.
+
+::: warning Désinstaller efface tout
+Abonnements, historique et playlists disparaissent avec l'app. Ne désinstallez
+jamais avant d'avoir un export.
 :::
 
-## Installation
+### PipePipe se ferme dès l'ouverture
 
-PipePipe exige Android 6.0 / API 23 ou plus récent. Pour un échec d'installation, notez Android, ABI, source de l'APK et message exact.
+Si vous aviez activé **Paramètres > Avancé > Utiliser la nouvelle interface
+utilisateur expérimentale**, cette interface est encore en travaux.
+Désactivez-la si vous pouvez encore ouvrir les paramètres. Sinon, mettez PipePipe
+à jour, puis signalez le problème avec le rapport d'erreur.
 
-Ne déduisez pas l'architecture CPU du seul modèle de téléphone. Le projet fournit `armeabi-v7a`, `arm64-v8a`, `x86` et `x86_64` ; un message d'APK incompatible, de signature ou d'ABI est une information utile. Précisez si le build vient des Releases GitHub, d'Obtainium, de F-Droid/IzzyOnDroid ou d'une autre source : un catalogue peut publier après l'amont.
+## Problèmes d'import
 
-Si Android refuse une mise à jour alors que PipePipe est déjà installé, conservez le message exact. Un conflit de clé de signature ne se résout généralement pas par une installation par-dessus : exportez d'abord les données locales et ne désinstallez que si vous acceptez le risque de perte de données.
+Un import **remplace** votre historique, vos abonnements et vos playlists.
+Exportez l'état actuel avant d'essayer quoi que ce soit.
 
-## Export, import et migration
+- **L'import d'une sauvegarde NewPipe échoue ou plante.** Refaites un export dans
+  NewPipe et importez celui-là. Un fichier qui mélange deux bases ne peut pas
+  être réparé.
+- **Il manque des abonnements.** Regardez à quel service ils appartiennent :
+  SoundCloud, Bandcamp, PeerTube et media.ccc.de demandent un
+  [plugin](/fr/user-guide/plugins).
+- **La sauvegarde planifiée échoue.** Choisissez son dossier de nouveau ; voyez
+  [Sauvegarde et restauration](/fr/user-guide/backup-and-restore#echec-de-la-sauvegarde-planifiee).
 
-Créez un export avant un import, une migration ou l'essai d'une préversion. L'import peut remplacer historique, abonnements, playlists et réglages ; ce n'est pas une fusion anodine que l'on annule facilement.
+Il n'y a pas de synchronisation entre deux appareils. Activez la sauvegarde
+planifiée, laissez une app comme Syncthing copier le dossier, et importez le
+fichier sur l'autre appareil quand vous en avez besoin.
 
-1. Exportez depuis l'installation source et gardez si possible une copie intacte hors de l'appareil.
-2. Notez les versions source/cible et le format choisi.
-3. Importez une seule fois ; évitez les essais répétés après modification des listes locales.
-4. Vérifiez un petit échantillon : abonnements, playlists locales, historique/positions et réglages.
+## Ce qu'il faut signaler
 
-## Import interrompu
-
-Indiquez format, versions source/cible, étape, nombre approximatif d'éléments et interruption éventuelle. Signalez aussi si l'accès au stockage a été retiré. Pour un abonnement manquant, fournissez l'URL publique de la chaîne plutôt que l'archive complète et dites si les données concernées sont locales ou liées à un service.
-
-Ne joignez jamais une sauvegarde privée à une issue publique.
-
-## Modèle de rapport
+Ne joignez jamais une sauvegarde à une issue publique : elle contient votre
+historique.
 
 ```text
-Version PipePipe et source :
-Version Android / ABI de l'appareil :
-Installation précédente et version :
-Réglages de mise à jour (préversions incluses) :
-Erreur exacte d'installation ou d'import :
-Attendu / résultat obtenu :
-Format et taille approximative de la sauvegarde (sans la joindre) :
+Version de PipePipe et provenance :
+Version d'Android et appareil :
+Version installée avant :
+Message exact :
+Ce que vous avez fait juste avant :
 ```
