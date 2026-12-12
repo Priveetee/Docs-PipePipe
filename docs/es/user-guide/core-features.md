@@ -19,19 +19,21 @@ YouTube.
 
 ## Servicios
 
-La app incluye YouTube, NicoNico, BiliBili, SoundCloud, Bandcamp, PeerTube y
-media.ccc.de. YouTube ofrece vídeos, Shorts y directos; NicoNico y BiliBili
-también tienen funciones propias para directos y comentarios. Los menús y las
-funciones varían según el servicio: un cambio en una web puede afectar a uno sin
-romper los demás. En los canales de YouTube, la pestaña **Releases** del canal
-aparece con el nombre **Álbumes**.
+YouTube, BiliBili y NicoNico están incluidos. SoundCloud, Bandcamp, PeerTube y
+media.ccc.de son [plugins](./plugins) que añades desde los ajustes. Cada servicio tiene
+sus propios menús, y un cambio en una web no rompe los demás.
+
+En la página de un canal de YouTube, las pestañas muestran los vídeos, los Shorts, los
+directos, las listas y los **Cursos** cuando el canal los publica. La pestaña
+**Releases** de YouTube se llama **Álbumes**. Elige las pestañas en **Configuraciones >
+Apariencia > Pestañas del canal**.
 
 ## Ver y escuchar
 
 - Sigue escuchando en segundo plano o mira el vídeo en una ventana flotante.
-- Elige la calidad en los directos compatibles cuando el servicio ofrece más de
-  una. La guía de [ajustes del reproductor](./settings-player) explica dónde
-  encontrar este control.
+- Cambia la calidad [durante la reproducción](./settings-player#cambiar-la-calidad-durante-la-reproduccion),
+  y consulta [qué resolución obtienes](./settings-player#que-resolucion-obtienes).
+- Envía un vídeo del teléfono a tu TV: consulta [Reproducir en tu TV](./casting).
 - Elige la calidad de audio que prefiere PipePipe, de la tasa de bits más alta
   a la más ligera; consulta [Calidad de audio preferida](./settings-player#calidad-de-audio-preferida).
 - Los formatos de vídeo disponibles dependen del servicio y de tu dispositivo.
@@ -54,12 +56,12 @@ mensajes a medida que llegan.
 *Captura de referencia: Android 16/API 36. Los mensajes están difuminados porque
 pertenecen a otros espectadores.*
 
-**Ajustes > Apariencia > Mostrar chat en vivo y danmaku como chat** decide cómo
+**Configuraciones > Apariencia > Mostrar chat en vivo y danmaku como chat** decide cómo
 se muestran los comentarios. Activado (por defecto), el chat de YouTube y los
 danmaku aparecen en ese panel de chat. Desactivado, todo se desplaza sobre el
 vídeo como danmaku, al estilo de BiliBili y NicoNico. **Configuración de
 danmaku**, justo debajo, cambia el aspecto de los comentarios en movimiento, sea
-cual sea el modo. También puedes ocultar la pestaña Chat en **Ajustes >
+cual sea el modo. También puedes ocultar la pestaña Chat en **Configuraciones >
 Apariencia > Pestañas de video**.
 
 ## Personaliza la app
@@ -70,7 +72,7 @@ Apariencia > Pestañas de video**.
   consulta [SponsorBlock: escribir un tiempo](#sponsorblock-escribir-un-tiempo).
 - Usa DeArrow para sustituir los títulos y miniaturas de YouTube pensados para
   el clic; consulta [DeArrow](./settings-reference#dearrow).
-- Elige el idioma de audio preferido en **Ajustes > Contenido**; **Original**
+- Elige el idioma de audio preferido en **Configuraciones > Contenido**; **Original**
   conserva la pista original cuando un vídeo ofrece varias.
 - Oculta Shorts, contenido de pago, próximos estrenos o vídeos que coincidan con
   tus filtros. Los filtros por palabras clave aceptan expresiones regulares, los
@@ -102,7 +104,7 @@ la duración y el nombre, en orden ascendente o descendente.
 
 ![Opciones de orden de una lista local](/screenshots/pipepipe-sort-5.5.0-api36.png)
 
-La comparación de nombres depende de **Ajustes > Avanzado > Orden de
+La comparación de nombres depende de **Configuraciones > Avanzado > Orden de
 clasificación por nombre**: inglés (sin distinguir mayúsculas, por defecto),
 chino (pinyin), japonés o coreano.
 
@@ -116,8 +118,8 @@ canal a la lista de bloqueos** sin abrir el canal.
 
 ### SponsorBlock: escribir un tiempo
 
-En la pestaña **SponsorBlock** bajo un vídeo, los dos tiempos entre **Start** y
-**End** forman el segmento que estás marcando. Toca un tiempo todavía vacío para
+En la pestaña **SponsorBlock** bajo un vídeo, los dos tiempos entre **Iniciar** y
+**Finalizar** forman el segmento que estás marcando. Toca un tiempo todavía vacío para
 escribirlo; una vez definido, un toque salta a ese punto y una pulsación larga
 permite escribirlo de nuevo. Usa el formato `[[h:]m:]s`, por ejemplo
 `1:23:45.5`. El campo empieza con la posición actual de reproducción.
@@ -130,3 +132,6 @@ Descarga los formatos de audio o vídeo disponibles, elige dónde guardarlos y
 descarga listas o contenido de un canal cuando el servicio lo permita. Las
 opciones de descarga pueden ser distintas de las de reproducción normal; si
 falla una descarga, consulta la [guía de descargas](/es/issues/downloads).
+
+Tus suscripciones, listas e historial se pueden guardar automáticamente, cada día o cada
+semana; consulta [Copia de seguridad y restauración](./backup-and-restore#hacer-copias-automaticas).

@@ -1,14 +1,14 @@
 # Ajustes del Reproductor
 
-Abre **Ajustes > Reproductor** para elegir la calidad, los formatos y el
+Abre **Configuraciones > Reproductor** para elegir la calidad, los formatos y el
 comportamiento del reproductor. Algunas opciones de reproducción están en otras
 pantallas; aparecen al final de esta página, con su ruta exacta.
 
 ![Ajustes de reproductor PipePipe en Android 16](/screenshots/pipepipe-player-5.5.0-api36.png)
 
-*Captura de referencia: Android 16/API 36. El orden y las opciones pueden cambiar; usa la búsqueda de Ajustes si tu pantalla es distinta.*
+*Captura de referencia: Android 16/API 36. El orden y las opciones pueden cambiar; usa la búsqueda de Configuraciones si tu pantalla es distinta.*
 
-## Resolución por defecto
+## Resolución predeterminada
 
 Establece la calidad de vídeo preferida para los vídeos reproducidos en el reproductor principal.
 
@@ -19,7 +19,7 @@ Establece la calidad de vídeo preferida para los vídeos reproducidos en el rep
 Elegir una resolución más baja como 720p puede ayudar a ahorrar datos móviles y reducir el almacenamiento en búfer en conexiones lentas.
 :::
 
-## Resolución por defecto del popup
+## Resolución popup predeterminada
 
 Establece la calidad de vídeo preferida para los vídeos reproducidos en el reproductor popup.
 
@@ -29,6 +29,37 @@ Establece la calidad de vídeo preferida para los vídeos reproducidos en el rep
 ::: info
 Una resolución más baja suele bastar para la pequeña ventana del popup y consume menos recursos.
 :::
+
+## Qué resolución obtienes
+
+PipePipe parte del ajuste del reproductor que usas y después mira lo que el vídeo
+ofrece de verdad.
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/resolution-choice.svg-->
+</div>
+
+Si a menudo obtienes menos de lo que pediste, comprueba estos puntos:
+
+- Puede que el vídeo no exista en esa calidad.
+- Puede que **Limitar resolución al usar datos móviles** esté activo. Se aplica a
+  toda conexión que Android considera de uso medido, lo que incluye algunas redes
+  Wi-Fi y los puntos de acceso del teléfono.
+- 1440p y 2160p en YouTube necesitan **VP9** o **AV01** en
+  [Habilitar formatos avanzados](#habilitar-formatos-avanzados).
+- Con la sesión de YouTube iniciada, solo hay formatos AVC, que normalmente llegan
+  hasta 1080p.
+
+### Cambiar la calidad durante la reproducción
+
+1. Toca el vídeo para mostrar los controles.
+2. Toca la resolución que aparece arriba, por ejemplo **480p**.
+3. Elige otra.
+
+![Lista de resoluciones abierta durante la reproducción](/screenshots/pipepipe-quality-menu-5.6.2-api36.png)
+
+El reproductor conserva esta elección para los vídeos siguientes, hasta que lo
+cierres. Tu resolución predeterminada no cambia.
 
 ## Calidad de audio preferida
 
@@ -50,9 +81,9 @@ PipePipe se adapte. El control solo aparece cuando el directo ofrece varias
 opciones. Este ajuste no cambia la resolución por defecto de los vídeos
 normales.
 
-## Activar formatos avanzados
+## Habilitar formatos avanzados
 
-**Ruta:** menú lateral de PipePipe > Ajustes > Reproductor > Activar formatos avanzados
+**Ruta:** menú lateral de PipePipe > Configuraciones > Reproductor > Habilitar formatos avanzados
 
 Controla los formatos modernos de vídeo y audio que PipePipe puede usar.
 
@@ -109,7 +140,7 @@ cambio se aplica al reiniciar la aplicación. Las pistas de subtítulos normales
 las proporcionan el servicio y el vídeo; esta pantalla solo cambia su aspecto.
 
 La traducción automática es una función aparte de YouTube y requiere iniciar
-sesión en YouTube. Sus dos ajustes están en **Ajustes > Avanzado**: **Mostrar
+sesión en YouTube. Sus dos ajustes están en **Configuraciones > Avanzado**: **Mostrar
 subtítulos traducidos automáticamente** y **Traducir subtítulos automáticamente
 a** (inglés por defecto). Un control de traducción en gris significa que no hay
 ninguna sesión de YouTube activa, no que falten subtítulos.
@@ -151,16 +182,42 @@ en la pantalla Reproductor.
 
 ### Limitar resolución al usar datos móviles
 
-**Ruta:** Ajustes > Avanzado > Limitar resolución al usar datos móviles
+**Ruta:** Configuraciones > Avanzado > Limitar resolución al usar datos móviles
 
-Limita la resolución del vídeo cuando no estás en Wi-Fi.
+Limita la resolución del vídeo cuando tu conexión es de uso medido y elige la
+pista de audio más ligera. Android decide qué conexiones lo son: los datos
+móviles, los puntos de acceso del teléfono y las redes Wi-Fi que marcaste así.
 
 - **Opciones:** Sin límite, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p.
 - **Por defecto:** Sin límite
 
+### Búfer tras iniciar o buscar
+
+**Ruta:** Configuraciones > Avanzado > Configuraciones de ExoPlayer > Búfer tras iniciar o
+buscar
+
+Decide cuánto vídeo carga PipePipe por adelantado al principio y después de saltar
+a otro momento. Tras 30 segundos seguidos de reproducción, la carga vuelve a ser
+normal.
+
+- **Opciones:** Búfer completo, 10 segundos, 20 segundos, 30 segundos.
+- **Por defecto:** Búfer completo
+
+<div class="screenshot-callout" role="img" aria-label="Configuraciones de ExoPlayer con el búfer tras iniciar resaltado">
+  <img src="/screenshots/pipepipe-exoplayer-5.6.2-api36.png" alt="Configuraciones de ExoPlayer en Android 16">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="12" y="612" width="1056" height="330" rx="28" />
+    <circle class="callout-number" cx="900" cy="612" r="42" /><text x="900" y="612">1</text>
+  </svg>
+</div>
+
+Elige una duración corta si sueles dejar los vídeos pronto o saltas de un momento
+a otro y quieres gastar menos datos. Mantén **Búfer completo** si tu conexión es
+inestable. Cierra el reproductor y abre el vídeo de nuevo para aplicar el cambio.
+
 ### Requiere enfoque de audio
 
-**Ruta:** Ajustes > Avanzado > Requiere enfoque de audio
+**Ruta:** Configuraciones > Avanzado > Requiere enfoque de audio
 
 Garantiza que PipePipe sea la única aplicación que reproduce sonido: las demás,
 como un reproductor de música, se pausan cuando empieza un vídeo de PipePipe.
@@ -169,7 +226,7 @@ como un reproductor de música, se pausan cuando empieza un vídeo de PipePipe.
 
 ### Reanudar la reproducción tras una interrupción
 
-**Ruta:** Ajustes > Avanzado > Reanudar reproducción
+**Ruta:** Configuraciones > Avanzado > Reanudar reproducción
 
 Continúa la reproducción después de una interrupción, como una llamada.
 
@@ -181,16 +238,16 @@ En algunas versiones, entrar en pantalla completa puede reanudar un vídeo en pa
 
 ### Reanudar en la última posición y Siempre empieza desde el principio
 
-**Reanudar reproducción** en **Ajustes > Historial y caché** (activado por
+**Reanudar reproducción** en **Configuraciones > Historial y caché** (activado por
 defecto) vuelve a abrir un vídeo ya empezado donde lo dejaste. **Siempre empieza
-a reproducir desde el principio** en **Ajustes > Avanzado** (desactivado por
+a reproducir desde el principio** en **Configuraciones > Avanzado** (desactivado por
 defecto) ignora esa posición, y cada vídeo empieza en 00:00. Los dos ajustes
 «Reanudar reproducción» tienen el mismo nombre en español: el de Historial y
 caché trata la posición, el de Avanzado trata las interrupciones.
 
 ### Usar búsqueda rápida inexacta
 
-**Ruta:** Ajustes > Avanzado > Usar búsqueda rápida inexacta
+**Ruta:** Configuraciones > Avanzado > Usar búsqueda rápida inexacta
 
 Avanza o retrocede más rápido, pero con menos precisión. Con este ajuste, los
 saltos de 5, 15 o 25 segundos no caen exactamente.
@@ -199,7 +256,7 @@ saltos de 5, 15 o 25 segundos no caen exactamente.
 
 ### Tiempo de espera de carga de video
 
-**Ruta:** Ajustes > Avanzado > Tiempo de espera de carga de video
+**Ruta:** Configuraciones > Avanzado > Tiempo de espera de carga de video
 
 Cuánto espera PipePipe la información del vídeo. Cuando se agota el tiempo, la
 carga se detiene y ves un error claro en lugar de una carga sin fin.
@@ -209,7 +266,7 @@ carga se detiene y ves un error claro en lugar de una carga sin fin.
 
 ### Forzar fin al exceder el tiempo
 
-**Ruta:** Ajustes > Avanzado > Forzar fin al exceder el tiempo
+**Ruta:** Configuraciones > Avanzado > Forzar fin al exceder el tiempo
 
 Termina la reproducción cuando la posición supera la duración del vídeo, para
 sortear los streams que nunca terminan solos.
@@ -219,7 +276,7 @@ sortear los streams que nunca terminan solos.
 ### Gestos, chat y danmaku
 
 Los gestos de deslizamiento, pellizcar para hacer zoom, el botón de bloqueo, la
-duración de los saltos y la velocidad de la pulsación larga están en **Ajustes >
+duración de los saltos y la velocidad de la pulsación larga están en **Configuraciones >
 Configuración de gestos**: consulta [Gestos de reproducción](./playback-gestures).
-El chat en vivo y los comentarios en movimiento (danmaku) están en **Ajustes >
+El chat en vivo y los comentarios en movimiento (danmaku) están en **Configuraciones >
 Apariencia**: consulta [Chat en vivo y danmaku](./core-features#chat-en-vivo-y-danmaku).

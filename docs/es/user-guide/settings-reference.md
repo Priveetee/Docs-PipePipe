@@ -27,27 +27,32 @@ reproductor.
 
 ## Apariencia, contenido y feed
 
-Apariencia cambia el tema, la cuadrícula y la disposición de las pestañas.
-Contenido cambia el idioma de la aplicación, el país del contenido, el idioma de
-audio preferido y las instancias de PeerTube. Feed controla la experiencia de las
-suscripciones. Son ajustes de presentación; no reparan un fallo de extracción ni
-de reproducción.
+**Apariencia** cambia el tema, la cuadrícula y las pestañas. Estos ajustes cambian lo
+que ves; no reparan un vídeo que falla.
 
 ![Ajustes de apariencia](/screenshots/pipepipe-appearance-5.5.0-api36.png)
 
-Más abajo en la pantalla Apariencia:
+Más abajo en la pantalla:
 
-- **Botones de reproducción en páginas de listas** elige las páginas que
-  muestran los botones Segundo plano, Reproducir todo y Popup encima de una
-  lista: What's New, los vídeos de un canal, las listas remotas, las listas
-  locales y el historial. Todas están activadas por defecto; reinicia la
-  aplicación después de un cambio.
-- **Mostrar chat en vivo y danmaku como chat** y **Configuración de danmaku**
-  se explican en [Chat en vivo y danmaku](./core-features#chat-en-vivo-y-danmaku).
+- **Pestañas del canal** elige las pestañas que se muestran en la página de un canal:
+  Shorts, directos, listas, álbumes, podcasts, cursos y otras. Una pestaña solo aparece
+  si el canal tiene algo en ella.
+- **Botones de reproducción en páginas de listas** elige las páginas que muestran los
+  botones Segundo plano, Reproducir todo y Popup encima de una lista. Todas están
+  activadas por defecto; reinicia la aplicación después de un cambio.
+- **Mostrar chat en vivo y danmaku como chat** y **Configuración de danmaku** se
+  explican en [Chat en vivo y danmaku](./core-features#chat-en-vivo-y-danmaku).
 
 ![Parte inferior de los ajustes de apariencia con botones de reproducción en páginas de listas, chat en vivo y danmaku](/screenshots/pipepipe-appearance-end-5.5.0-api36.png)
 
-![Ajustes de contenido](/screenshots/pipepipe-content-5.5.0-api36.png)
+**Contenido** cambia el idioma de la aplicación, el país del contenido y el idioma de
+audio preferido. La lista de instancias de PeerTube también está ahí, una vez instalado
+el [plugin de PeerTube](./plugins#usar-otro-sitio-peertube).
+
+![Ajustes de contenido](/screenshots/pipepipe-content-5.6.2-api36.png)
+
+**Feed** controla cómo se actualiza "Novedades"; consulta
+[Listas, historial y suscripciones](/es/issues/library-and-feeds#novedades-no-se-actualiza).
 
 ![Ajustes del feed](/screenshots/pipepipe-feed-5.5.0-api36.png)
 
@@ -60,7 +65,7 @@ Cambia una categoría cada vez cuando busques la causa de un resultado inesperad
 
 ### Filtro de Contenido
 
-**Ajustes > Filtro de Contenido** tiene dos partes. **Filtrado de vídeos** oculta
+**Configuraciones > Filtro de Contenido** tiene dos partes. **Filtrado de vídeos** oculta
 vídeos, listas y canales; **Filtrado de comentarios** oculta comentarios.
 
 ![Ajustes del Filtro de Contenido, filtrado de vídeos](/screenshots/pipepipe-content-filter-5.5.0-api36.png)
@@ -105,7 +110,7 @@ mismo vídeo. Para workarounds de decodificador/superficie, consulta
 
 ### DeArrow
 
-**Ajustes > Avanzado > DeArrow** sustituye los títulos y miniaturas de YouTube
+**Configuraciones > Avanzado > DeArrow** sustituye los títulos y miniaturas de YouTube
 pensados para el clic por los que propone la comunidad de DeArrow. Está
 desactivado por defecto; una vez activado **Habilitar DeArrow**, puedes elegir
 reemplazar títulos, reemplazar miniaturas, usar un fotograma del vídeo cuando
@@ -124,44 +129,21 @@ caché de DeArrow** vuelve a descargar todos los títulos y miniaturas.
 *Captura de referencia: Android 16/API 36. **1** activa DeArrow; las opciones de
 debajo siguen en gris hasta que lo hagas.*
 
-### Endpoint de extracción de YouTube
+### Otras opciones útiles
 
-Es el ajuste de Avanzado que decide qué cliente de YouTube consulta PipePipe para
-un vídeo. Abre **Ajustes → Avanzado → Endpoint de extracción de YouTube**:
+| Ajuste en **Configuraciones > Avanzado** | Para qué sirve |
+| --- | --- |
+| **Endpoint de extracción de YouTube** | La forma en que PipePipe pide un vídeo a YouTube: [cuál elegir](/es/issues/youtube-playback#elegir-el-endpoint-de-extraccion) |
+| **Configuraciones de ExoPlayer** | Saltos, imagen negra, tiempo guardado en memoria: [Imagen y sonido](/es/issues/android), [Búfer](./settings-player#bufer-tras-iniciar-o-buscar) |
+| **Obtener de feed dedicado cuando esté disponible** | Unas "Novedades" más rápidas: [Modo rápido](/es/issues/library-and-feeds#modo-rapido-o-modo-normal) |
+| **Usar la nueva interfaz de usuario experimental** | Una interfaz todavía en desarrollo: [Interfaz experimental](/es/issues/interface-and-language#la-interfaz-experimental) |
+| **Recibir transmisiones de otros dispositivos PipePipe** | Permite que otro PipePipe envíe un vídeo aquí: [Enviar a otro dispositivo](./casting) |
+| **Mantener sesión web al cerrar sesión** | Conserva la sesión de la página web cuando cierras sesión: [Cuentas](/es/issues/accounts-and-services) |
 
-<div class="screenshot-callout" role="img" aria-label="Selector del endpoint de extracción de YouTube con las opciones VisionOS, TV (Samsung) y MWEB (SABR) resaltadas">
-  <img src="/screenshots/pipepipe-endpoint-picker-5.5.0-api36.png" alt="Selector del endpoint de extracción de YouTube en Android 16">
-  <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="55" y="1005" width="970" height="428" rx="24" />
-    <circle class="callout-number" cx="1025" cy="1005" r="42" /><text x="1025" y="1005">1</text>
-  </svg>
-</div>
+## Otras pantallas
 
-*Captura de referencia: Android 16/API 36 en una instalación anónima. **1** es
-el selector con sus tres opciones. Una instalación con sesión iniciada solo
-muestra MWEB.*
-
-| Valor | Qué es | Cuándo falla |
-| --- | --- | --- |
-| **MWEB (SABR)** | La ruta actual basada en sesiones, y la única que reproduce formatos SABR. Una sesión iniciada está limitada a ella. | Necesita `googleapis.com` y `google.com` accesibles para el token proof-of-origin, así que un filtrado DNS la rompe. YouTube puede hacerte esperar antes de que empiece la reproducción. |
-| **VisionOS** | El endpoint por defecto en modo anónimo, mantenido para instalaciones sin sesión. | YouTube está retirando ese cliente: la reproducción puede pararse hacia 0:59 con `Response code: 403`. |
-| **TV (Samsung)** | Una alternativa anónima basada en un cliente de YouTube para televisores. Los directos siguen usando MWEB. | Llegó el mismo día en que el mantenedor escribió que un nuevo apaño sin espera «solo durará un tiempo» y que SABR es el camino a largo plazo ([#3007](https://github.com/InfinityLoop1308/PipePipe/issues/3007)); tómalo como algo temporal. |
-
-Si un informe muestra `Endpoint: visionos` y la reproducción se detiene hacia
-0:59, cambia a **MWEB (SABR)**. El síntoma y las comprobaciones asociadas están
-en [Reproducción, red e inicio de sesión](/es/issues/youtube-playback#la-reproduccion-se-detiene-hacia-el-minuto-1-con-un-403).
-
-![Fila Endpoint de extracción de YouTube ajustada a MWEB (SABR) en los ajustes Avanzado en Android 16](/screenshots/pipepipe-advanced-endpoint-5.5.0-api36.png)
-
-*Captura de referencia: la misma fila en la lista Avanzado, aquí ajustada a
-MWEB (SABR). Tu valor puede ser distinto; ese es el que hay que anotar en un
-informe.*
-
-## Pantallas relacionadas con tareas
-
-- [Descargas](/es/issues/downloads): destino y reintentos.
-- [Cuentas y servicios](/es/issues/accounts-and-services): servicios y cookies WebView.
-- [Configuración, actualizaciones y copias](/es/issues/setup): preliminares y comprobación manual.
-- [Copia de seguridad y restauración](./backup-and-restore): exportar antes de importar.
-- [Reproducción, red e inicio de sesión](/es/issues/youtube-playback#el-endpoint-es-evidencia-no-un-boton-magico):
-  la elección de endpoint y el caso del 403 a 0:59.
+- **Plugins**: [añadir SoundCloud, Bandcamp, PeerTube o media.ccc.de](./plugins).
+- **Descargar**: [carpetas y reintentos](/es/issues/downloads).
+- **Cuenta**: [iniciar y cerrar sesión](/es/issues/accounts-and-services).
+- **Actualizaciones**: [mantener PipePipe al día](./installation).
+- **Respaldar**: [guardar y restaurar tus datos](./backup-and-restore).

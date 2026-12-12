@@ -1,7 +1,7 @@
 # Gestos de reproducción
 
 La mayoría de los gestos se hacen directamente sobre el reproductor de vídeo.
-Puedes activar o desactivar cada uno en **Ajustes > Configuración de gestos**.
+Puedes activar o desactivar cada uno en **Configuraciones > Configuración de gestos**.
 
 <div class="screenshot-callout" role="img" aria-label="Ajustes de gestos con Pinch to zoom y Lock screen button resaltados">
   <img src="/screenshots/pipepipe-gestures-5.5.0-api36.png" alt="Ajustes de gestos de PipePipe en Android 16">
@@ -51,8 +51,8 @@ para volver a la vista normal.
 En pantalla completa, el candado del lateral del reproductor bloquea los
 controles táctiles: un toque en el bolsillo o en el borde de la pantalla ya no
 pausa, no hace avanzar el vídeo ni sale de pantalla completa. Toca de nuevo el
-candado para desbloquear. El ajuste se llama **Lock screen button**; todavía no
-está traducido en la aplicación.
+candado para desbloquear. El ajuste se llama **Botón de bloqueo de
+pantalla**.
 
 ![Bloquear el reproductor en pantalla completa: los toques y deslizamientos se ignoran hasta tocar de nuevo el candado](/screenshots/pipepipe-lock-screen-5.5.0-api36.gif)
 
