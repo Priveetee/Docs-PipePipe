@@ -1,27 +1,100 @@
 # Playlists, history, and subscriptions
 
-## Playlists and queue
+## "What's New" does not update
 
-For an online playlist that is empty, incomplete, or cannot load, include its URL, service, login state, endpoint, and whether the same playlist works after reopening. For local playlists, also include the sort mode and the action that changed the list.
+### Some channels are not loaded
 
-Online playlists are service data; local playlists are PipePipe data. Always say which one you mean. For an online list, capture whether every page/continuation fails or only later items are missing. For a local list, capture the exact edit/navigation sequence and whether backup import or a sort mode preceded it.
+1. Wait for the update to finish: the counter is in the notification.
+2. Refresh once more. A short connection failure is enough to skip a few channels.
+3. If YouTube [limits your network](./youtube-playback#youtube-limits-your-network),
+   the feed stops too.
 
-## Subscriptions and feeds
+### PipePipe closes during the update
 
-For missing feed items, a failed subscription, or an interrupted import, include the channel URL, service, content country, login state, and whether the problem affects one channel or all subscriptions. Do not publish a complete private subscription export.
+Updating hundreds of channels needs memory, and Android closes the app when the phone
+runs out of it. It mostly happens on phones with 2 or 3 GB.
 
-Say whether the channel page itself shows the missing item. If it does, but the subscription feed does not, give the item URL/date and whether refresh/reopen changes the result. If the channel page also fails, it is likely a different service/extraction route.
+1. Update PipePipe: recent versions use less memory.
+2. Restart the phone, then let PipePipe open completely before you refresh.
+3. Stay in PipePipe until the end.
+4. Turn on the **fast mode**, described below.
 
-::: info Expected incomplete feed metadata
-Closed report [#2521](https://github.com/InfinityLoop1308/PipePipe/issues/2521)
-showed that missing durations in a feed can be expected when the dedicated/fast
-feed path is enabled: it can return faster but omit metadata such as duration,
-live/upcoming state, or Short filtering. First identify the feed mode and
-refresh once before filing it as a display defect.
-:::
+### Fast mode or normal mode
 
-## History and playback positions
+The fast mode is in **Settings > Advanced > Fetch from dedicated feed when
+available**.
 
-Describe whether history is enabled, whether positions are restored, and whether the problem occurs after a backup import. Playback-position behaviour and watch-history visibility are separate settings.
+| | Normal mode | Fast mode |
+| --- | --- | --- |
+| Speed | Slower | Much faster |
+| Duration of the videos | Shown | Often missing |
+| Shorts and live streams | Recognised | Often not recognised, so the filters can miss them |
 
-For an unexpected restart, add whether it is a saved playback position, a queue transition, or an online playlist reload. These look similar from the player, but belong to different subsystems.
+If durations are missing, or if Shorts appear although you hide them, turn the fast
+mode off and refresh.
+
+![Feed settings](/screenshots/pipepipe-feed-5.5.0-api36.png)
+
+***Feed update threshold** is the time during which a channel is not checked again.
+**Fetch channel tabs** decides which tabs are checked.*
+
+## A channel shows no video
+
+1. Read the message at the bottom of the screen, if there is one.
+2. Close PipePipe completely and open the channel again. This failure is often random.
+3. If only a few videos appear, your
+   [filters](./content-controls#a-channel-shows-only-a-few-videos) may be hiding the
+   others.
+
+## A channel tab is missing
+
+Open **Settings > Appearance > Channel tabs** and choose the tabs to display:
+Shorts, live, playlists, courses and others. **Courses** appears on the YouTube
+channels that publish some. A tab only shows when the channel has something to put in
+it.
+
+## Subscriptions
+
+- **Some disappeared after an update.** They probably belong to SoundCloud, Bandcamp,
+  PeerTube or media.ccc.de. [Install the plugin](/user-guide/plugins): they are still
+  there.
+- **The import stops with errors.** The channels listed no longer exist, or YouTube
+  refused the request. The other ones are imported. Import the same file again later
+  for the missing ones.
+- **Blocking a channel does not unsubscribe you.** See
+  [Filters](./content-controls#blocking-a-channel).
+
+## Playlists
+
+PipePipe handles two kinds of playlists:
+
+- a **local playlist** is stored on your device, and you can change it;
+- an **online playlist** belongs to its service; PipePipe only displays it.
+
+**Sorting by upload date does not exist.** YouTube only says "1 year ago", so PipePipe
+cannot sort old videos correctly. You can sort by the original order, the duration or
+the name; see [Sort a list](/user-guide/core-features#sort-a-list).
+
+**An online playlist is incomplete.** Scroll to the end to load the rest, or turn on
+**Settings > Advanced > Load full playlist**.
+
+## History and positions
+
+- **A video always starts from the beginning.** Check **Resume playback** in
+  **Settings > History and cache**, and that **Always start play from beginning** is
+  off in **Settings > Advanced**.
+- **You cannot mark a whole channel as watched.** This does not exist in PipePipe.
+- **To remove many entries,** open the history, then the **⋮** menu: you can filter by
+  date, select several items, or clear everything.
+
+## Report a problem with your library
+
+```text
+PipePipe version and device (with its memory):
+Local playlist or online playlist? Address of the channel or playlist:
+Number of subscriptions:
+Fast mode on or off:
+What you see, and the error report if there is one:
+```
+
+Do not publish your full list of subscriptions.

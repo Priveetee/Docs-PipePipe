@@ -1,23 +1,84 @@
 # Accounts and services
 
-## Accounts and cookies
+## Do you need an account?
 
-Only sign in when you need a service feature that requires it. If login, logout, reCAPTCHA, or account switching fails, include the service, Android version, endpoint, exact screen/result, and whether clearing WebView cookies changes the behaviour. Do not publish credentials, cookies, tokens, or a full account export.
+Usually not. PipePipe works without any account, and your subscriptions stay on
+your device. Log in to YouTube only for one of these reasons:
 
-The controls do not clear the same data. A report about **Clear reCAPTCHA cookie** should name that action and say whether a confirmation was shown; clearing **WebView cookies** is a different account/WebView action and can show its own confirmation. “I cleared cookies” is not enough to reproduce the problem.
+- YouTube blocks your network and asks you to log in;
+- you want to watch a video with an age limit;
+- you want to watch videos reserved for the members of a channel;
+- you want YouTube's automatic translation of subtitles.
 
-Before clearing anything, note the symptom and the service. Clearing cookies signs you out or removes challenge state and is a diagnostic/reset step, not a universal fix. Retest the exact same URL after the action.
+Being logged in has drawbacks on YouTube: only AVC video formats, no audio-only
+download, no rewinding in a live stream in progress, and playback that is a
+little less reliable. If a problem starts right after you log in, log out and try
+again.
 
-![PipePipe Account settings on Android 16](/screenshots/pipepipe-account-5.5.0-api36.png)
+## Log in, log out
 
-*Reference capture: Android 16/API 36. It illustrates the separate service entries and the distinct **Clear WebView cookies** action.*
+Open **Settings > Account**, choose the service, then **Login** or **Log out**.
 
-## Service-specific reports
+<div class="screenshot-callout" role="img" aria-label="Account settings with the service list and the cookie clearing entry highlighted">
+  <img src="/screenshots/pipepipe-account-5.6.2-api36.png" alt="Account settings on Android 16">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="12" y="304" width="1056" height="430" rx="28" />
+    <circle class="callout-number" cx="900" cy="304" r="42" /><text x="900" y="304">1</text>
+    <rect class="callout-box" x="12" y="888" width="1056" height="212" rx="28" />
+    <circle class="callout-number" cx="900" cy="888" r="42" /><text x="900" y="888">2</text>
+  </svg>
+</div>
 
-PipePipe supports several services. Always identify the service first: a YouTube endpoint setting does not explain a BiliBili or NicoNico failure. Include the content URL and the service login state; these are often the shortest path to the correct extractor.
+***1** opens each service. **2** logs you out everywhere and forgets everything.*
 
-## Restricted content
+### You were logged out automatically
 
-For age-restricted or member-only YouTube content, say whether login is active and whether the content is expected to be available to that account. Avoid sharing personal account details in public.
+PipePipe checks your session once a day. If the site closed it, PipePipe shows a
+message saying that the login has expired and logs you out. Log in again.
 
-Logging in does not guarantee that an extractor/upstream problem disappears. If a restricted video and automatic subtitle translation both fail after successful login, report them as their respective content/extraction behaviours with the URL and visible error—not as proof that your account is invalid.
+### Change account
+
+Log out, then log in with the other account. If the site logs you straight back
+in with the old one:
+
+1. Check that **Settings > Advanced > Keep web session on logout** is off. This
+   option keeps the session of the website on purpose, so that logging in again
+   is faster.
+2. Tap **Settings > Account > Clear WebView cookies and log out**, then log in
+   again. This logs you out of **all** services.
+
+### A members-only or age-restricted video refuses to play
+
+1. Check that you are logged in, and that the video plays in a browser with the
+   same account.
+2. Log out, tap **Clear WebView cookies and log out**, then log in again. An old
+   session is the usual cause.
+
+## YouTube asks you to log in or to verify
+
+The messages about your network, and what to do about them, are in
+[YouTube playback](./youtube-playback#youtube-limits-your-network).
+
+If you solved a reCAPTCHA and it keeps coming back, open **Settings > History and
+cache** and tap **Clear reCAPTCHA cookies**. It does not log you out.
+
+## SoundCloud, Bandcamp, PeerTube or media.ccc.de is missing
+
+These services are now plugins. [Install the plugin](/user-guide/plugins) and the
+service comes back with your subscriptions. A SoundCloud track protected by
+SoundCloud (DRM) cannot be played, with or without the plugin.
+
+## BiliBili and NicoNico
+
+- **BiliBili: no picture, or an error when the video starts.** Open **Settings >
+  Player > Enable advanced formats** and turn off **HEVC**. PipePipe then uses
+  AVC, which every device can play.
+- **NicoNico: nothing works.** The site itself is sometimes down. Check it in a
+  browser before you report a problem.
+
+The YouTube extraction endpoint has no effect on these services.
+
+## Report an account problem
+
+Say which service, whether you are logged in, and the exact message. Never
+publish a password, a cookie, an email address or a recording of the login page.
