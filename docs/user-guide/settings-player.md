@@ -31,6 +31,37 @@ Sets the preferred video quality for videos played in the popup player.
 A lower resolution is often sufficient for the small popup window and consumes fewer resources.
 :::
 
+## Which resolution you get
+
+PipePipe starts from the setting of the player you use, then looks at what the
+video really offers.
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/resolution-choice.svg-->
+</div>
+
+If you often get less than you asked for, check these points:
+
+- The video may not exist in that quality.
+- **Limit resolution when using mobile data** may be active. It applies to every
+  connection that Android treats as metered, which includes some Wi-Fi networks
+  and phone hotspots.
+- 1440p and 2160p on YouTube need **VP9** or **AV01** in
+  [Enable advanced formats](#enable-advanced-formats).
+- When you are logged in to YouTube, only AVC formats are available, which
+  usually stop at 1080p.
+
+### Change the quality while a video plays
+
+1. Tap the video to show the controls.
+2. Tap the resolution shown at the top, for example **480p**.
+3. Choose another one.
+
+![List of resolutions opened during playback](/screenshots/pipepipe-quality-menu-5.6.2-api36.png)
+
+The player keeps this choice for the next videos, until you close it. Your
+default resolution does not change.
+
 ## Preferred audio quality
 
 When a video offers several audio tracks of different quality, this decides
@@ -150,10 +181,36 @@ screen.
 
 **Path:** Settings > Advanced > Limit resolution when using mobile data
 
-Caps the video resolution when you are not on Wi-Fi.
+Caps the video resolution when your connection is metered, and picks the
+lightest audio track. Android decides which connections are metered: mobile data,
+phone hotspots, and the Wi-Fi networks you marked as metered.
 
 - **Options:** No limit, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p.
 - **Default:** No limit
+
+### Buffer after starting or seeking
+
+**Path:** Settings > Advanced > ExoPlayer settings > Buffer after starting or
+seeking
+
+Decides how much of the video PipePipe loads ahead at the start, and after you
+jump to another moment. Once 30 seconds have played in a row, it loads normally
+again.
+
+- **Options:** Whole buffer, 10 seconds, 20 seconds, 30 seconds.
+- **Default:** Whole buffer
+
+<div class="screenshot-callout" role="img" aria-label="ExoPlayer settings with Buffer after starting or seeking highlighted">
+  <img src="/screenshots/pipepipe-exoplayer-5.6.2-api36.png" alt="ExoPlayer settings on Android 16">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="12" y="612" width="1056" height="330" rx="28" />
+    <circle class="callout-number" cx="900" cy="612" r="42" /><text x="900" y="612">1</text>
+  </svg>
+</div>
+
+Choose a short duration if you often leave videos early or jump around, and want
+to use less data. Keep **Whole buffer** if your connection is unstable. Close the
+player and open the video again to apply the change.
 
 ### Require audio focus
 

@@ -18,18 +18,21 @@ playback](/issues/webview) for what that means for YouTube.
 
 ## Services
 
-The app currently includes YouTube, NicoNico, BiliBili, SoundCloud, Bandcamp,
-PeerTube, and media.ccc.de. YouTube supports videos, Shorts, and live streams;
-NicoNico and BiliBili also have service-specific live and comment features.
-Menus and features are not identical across services, and a change on one site
-can affect that service without breaking the others. On YouTube channels, the
-channel's **Releases** tab appears as **Albums**.
+YouTube, BiliBili and NicoNico are included. SoundCloud, Bandcamp, PeerTube and
+media.ccc.de are [plugins](./plugins) that you add from the settings. Each service has
+its own menus, and a change on one site does not break the others.
+
+On the page of a YouTube channel, the tabs show the videos, the Shorts, the live
+streams, the playlists, and the **Courses** when the channel publishes some. The
+**Releases** tab of YouTube is named **Albums**. Choose the tabs in **Settings >
+Appearance > Channel tabs**.
 
 ## Watching and listening
 
 - Keep audio playing in the background or watch in a floating popup window.
-- Pick a quality for supported live streams when the service offers more than
-  one. See [Player settings](./settings-player) for the live quality control.
+- Change the quality [while a video plays](./settings-player#change-the-quality-while-a-video-plays),
+  and see [which resolution you get](./settings-player#which-resolution-you-get).
+- Send a video from your phone to your TV: see [Play on your TV](./casting).
 - Choose the audio quality PipePipe prefers, from the highest bitrate to the
   lightest one; see [Preferred audio quality](./settings-player#preferred-audio-quality).
 - Available video formats depend on the service and your device. Enabling AV1,
@@ -124,3 +127,6 @@ Download available audio or video formats, choose a storage location, and save
 playlists or channel content where the service supports it. Download controls
 and available formats can differ from ordinary playback; see the
 [downloads guide](/issues/downloads) if a download fails.
+
+Your subscriptions, playlists and history can be saved automatically every day or every
+week; see [Backup and restore](./backup-and-restore#make-backups-automatically).

@@ -26,25 +26,32 @@ and queue controls. The Gestures screen controls player interactions separately.
 
 ## Appearance, content, and feed
 
-Appearance changes theme, grid, and tab layout. Content changes the app
-language, the content country, the preferred audio language and the PeerTube
-instances. Feed controls the subscribed-content experience. These are
-presentation settings; they do not repair an extractor or playback failure.
+**Appearance** changes the theme, the grid and the tabs. These settings change what
+you see; they do not repair a video that fails.
 
 ![Appearance settings](/screenshots/pipepipe-appearance-5.5.0-api36.png)
 
-Lower on the Appearance screen:
+Lower on the screen:
 
-- **Play buttons on list pages** chooses the pages that show the Background,
-  Play All and Popup buttons above a list: What's New, channel videos, remote
-  playlists, local playlists and history. All are enabled by default; restart
-  the app after a change.
-- **Show live chat and danmaku as chat** and **Danmaku Settings** are explained
-  in [Live chat and danmaku](./core-features#live-chat-and-danmaku).
+- **Channel tabs** chooses the tabs shown on the page of a channel: Shorts, live,
+  playlists, albums, podcasts, courses and others. A tab only appears when the channel
+  has something in it.
+- **Play buttons on list pages** chooses the pages that show the Background, Play All
+  and Popup buttons above a list. All are enabled by default; restart the app after a
+  change.
+- **Show live chat and danmaku as chat** and **Danmaku Settings** are explained in
+  [Live chat and danmaku](./core-features#live-chat-and-danmaku).
 
 ![Lower part of the Appearance settings with Play buttons on list pages, live chat and danmaku](/screenshots/pipepipe-appearance-end-5.5.0-api36.png)
 
-![Content settings](/screenshots/pipepipe-content-5.5.0-api36.png)
+**Content** changes the language of the app, the content country and the preferred
+audio language. The list of PeerTube instances is there too, once the
+[PeerTube plugin](./plugins#use-another-peertube-site) is installed.
+
+![Content settings](/screenshots/pipepipe-content-5.6.2-api36.png)
+
+**Feed** controls how "What's New" is updated; see
+[Playlists, history, and subscriptions](/issues/library-and-feeds#what-s-new-does-not-update).
 
 ![Feed settings](/screenshots/pipepipe-feed-5.5.0-api36.png)
 
@@ -119,44 +126,21 @@ thumbnail again.
 *Reference capture: Android 16/API 36. **1** turns DeArrow on; the options below
 stay greyed out until you do.*
 
-### YouTube extraction endpoint
+### Other useful options
 
-This is the Advanced setting that decides which YouTube client PipePipe asks for
-a video. Open **Settings → Advanced → YouTube extraction endpoint**:
+| Setting in **Settings > Advanced** | What it is for |
+| --- | --- |
+| **YouTube extraction endpoint** | How PipePipe asks YouTube for a video: [which one to choose](/issues/youtube-playback#choose-the-extraction-endpoint) |
+| **ExoPlayer settings** | Stuttering, black picture, time kept in memory: [Picture and sound](/issues/android), [Buffering](./settings-player#buffer-after-starting-or-seeking) |
+| **Fetch from dedicated feed when available** | A faster "What's New": [Fast mode](/issues/library-and-feeds#fast-mode-or-normal-mode) |
+| **Use experimental new UI** | An interface still being worked on: [Experimental interface](/issues/interface-and-language#the-experimental-interface) |
+| **Receive casts from other PipePipe devices** | Lets another PipePipe send a video here: [Casting](./casting) |
+| **Keep web session on logout** | Keeps the login of the web page when you log out: [Accounts](/issues/accounts-and-services) |
 
-<div class="screenshot-callout" role="img" aria-label="YouTube extraction endpoint picker with the VisionOS, TV (Samsung) and MWEB (SABR) choices highlighted">
-  <img src="/screenshots/pipepipe-endpoint-picker-5.5.0-api36.png" alt="YouTube extraction endpoint picker on Android 16">
-  <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="55" y="1005" width="970" height="428" rx="24" />
-    <circle class="callout-number" cx="1025" cy="1005" r="42" /><text x="1025" y="1005">1</text>
-  </svg>
-</div>
+## More screens
 
-*Reference capture: Android 16/API 36 on an anonymous installation. **1** is the
-picker with its three choices. A signed-in installation lists MWEB only.*
-
-| Value | What it is | When it fails |
-| --- | --- | --- |
-| **MWEB (SABR)** | The current session-based path, and the only one that can play SABR formats. A signed-in session is locked to it. | Needs `googleapis.com` and `google.com` reachable for the proof-of-origin token, so a DNS filter breaks it. YouTube can make you wait before playback starts. |
-| **VisionOS** | The anonymous default, kept for installations without a session. | YouTube is retiring that client: playback can stop around 0:59 with `Response code: 403`. |
-| **TV (Samsung)** | An anonymous alternative based on a YouTube TV client. Live streams still use MWEB. | It arrived the same day the maintainer wrote that a new no-wait workaround "will only last for some time" and that SABR is the long-term path ([#3007](https://github.com/InfinityLoop1308/PipePipe/issues/3007)); treat it as temporary. |
-
-If a report shows `Endpoint: visionos` and playback stops around 0:59, switch to
-**MWEB (SABR)**. The symptom and the checks around it are in [YouTube playback,
-network, and sign-in](/issues/youtube-playback#playback-stops-around-1-minute-with-a-403).
-
-![YouTube extraction endpoint entry set to MWEB (SABR) in Advanced settings on Android 16](/screenshots/pipepipe-advanced-endpoint-5.5.0-api36.png)
-
-*Reference capture: the same entry in the Advanced list, here set to MWEB (SABR).
-Your value may differ; that is the value to note in a report.*
-
-## More task-specific screens
-
-- [Downloads](/issues/downloads) shows destination and retry controls.
-- [Accounts and services](/issues/accounts-and-services) shows service entries
-  and WebView-cookie clearing.
-- [Setup, updates, and backups](/issues/setup) highlights prereleases and the
-  manual update check.
-- [Backup and restore](./backup-and-restore) highlights export before import.
-- [Playback, network, and sign-in](/issues/youtube-playback#endpoint-is-evidence-not-a-magic-switch)
-  covers the endpoint choice and the 0:59 `403` case.
+- **Plugins**: [add SoundCloud, Bandcamp, PeerTube or media.ccc.de](./plugins).
+- **Download**: [folders and retries](/issues/downloads).
+- **Account**: [login and logout](/issues/accounts-and-services).
+- **Updates**: [keep PipePipe up to date](./installation).
+- **Backup**: [save and restore your data](./backup-and-restore).

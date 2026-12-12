@@ -1,64 +1,79 @@
 # Installation and updates
 
-PipePipe is distributed outside Google Play. Choose a trusted update source and
-keep using it; release timing can differ between sources.
+PipePipe is not on Google Play. You install it from one of the sources below,
+and you keep the same source afterwards for the updates.
 
-## System requirements
+## Before you start
 
-PipePipe requires **Android 6.0 (API 23) or newer**. Release assets may include
-separate APKs for `arm64-v8a`, `armeabi-v7a`, `x86_64`, and `x86`. Most phones
-use `arm64-v8a`; `armeabi-v7a` is for 32-bit ARM devices, and x86 builds are
-mainly for Android emulators. Choose the APK matching your device's ABI; one
-APK for every device is not always available.
+You need **Android 7.0 or newer**. To check, open the Android **Settings** and
+look for **About phone**, then **Android version**.
 
-That is the APK installation floor, not a guarantee that the WebView bundled by
-an old ROM can still play current YouTube streams. Protected playback also needs
-an active, compatible WebView provider. See [WebView and YouTube playback](/issues/webview),
-including the Android 6, 7, and 8 results without Google services.
+A new version of PipePipe does not install on Android 6. The older versions stay
+on the releases page, but they no longer receive fixes, and YouTube changes too
+often for them to keep working.
 
-## Choose an update path
+## Which file to download
 
-Use the [GitHub Releases page](https://github.com/InfinityLoop1308/PipePipe/releases)
-to compare stable builds with prereleases and read the notes attached to each
-one. A prerelease is not necessarily newer than the installed stable build.
-For everyday use, stick with stable releases unless you are testing a specific
-change.
+Each release contains several files ending in `.apk`. They are the same app,
+prepared for different processors. You only need one.
 
-### PipePipe's update settings
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/which-apk.svg-->
+</div>
 
-PipePipe includes update settings under **Settings → Updates**. You can check
-manually and opt in to prerelease notifications. The checker tells you when a
-build is available; it does not install an APK for you. Stick with stable
-releases unless you are trying a specific fix and are ready to report what
-happened.
+- **arm64-v8a** suits almost every phone and tablet. Start with this one.
+- **armeabi-v7a** is for very old phones and for many TV boxes and TV sticks.
+- **x86_64** and **x86** are for PCs and Android emulators.
+
+Choosing the wrong one breaks nothing: Android refuses to install it, and you
+can try another.
+
+## Where to get it
 
 ### GitHub Releases
 
-[GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases) is the
-direct upstream source. It is the best place to check whether a reported issue
-has already been fixed in a newer release.
+1. Open [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases)
+   on your phone.
+2. Take the most recent version that is **not** marked **Pre-release**.
+3. Under **Assets**, tap the file that matches your device.
+4. Open the downloaded file. Android may ask you to allow your browser to
+   install apps: accept, then go back and confirm.
+
+This is the source that receives new versions first.
 
 ### Obtainium
 
-[Obtainium](https://github.com/ImranR98/Obtainium/releases) watches the GitHub
-repository and can notify you about new releases without an app-store account.
-Add `https://github.com/InfinityLoop1308/PipePipe` as the source, then verify
-the signing certificate below before enabling automatic updates.
+[Obtainium](https://github.com/ImranR98/Obtainium/releases) watches GitHub for
+you and installs the updates, without an app store account. Add
+`https://github.com/InfinityLoop1308/PipePipe` as a source, and compare the
+signing certificate [below](#verify-the-apk) the first time.
 
 ### F-Droid and IzzyOnDroid
 
 [F-Droid](https://f-droid.org/packages/InfinityLoop1309.NewPipeEnhanced/) and
 [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/InfinityLoop1309.NewPipeEnhanced)
-are alternative catalogues. Their publication timing is independent of GitHub,
-so a new upstream release may not appear there immediately. For a known urgent
-fix, compare the installed version with GitHub Releases instead of assuming a
-catalogue is current.
+pick the right file for your device by themselves. They can publish a new
+version a little later than GitHub.
+
+## Update
+
+Update from the source you installed from. Your subscriptions, history and
+settings stay in place; there is no need to uninstall first.
+
+PipePipe can tell you when a new version exists. Open **Settings > Updates**:
+the first switch shows a notification when there is one, and **Check for
+updates** looks for it right now. It only warns you, it does not install
+anything by itself.
+
+**Show pre-releases**, on the same screen, also announces test versions. Leave
+it off unless you want to try a specific fix, and make a
+[backup](./backup-and-restore) before you do.
 
 ## Verify the APK
 
-Before installing or accepting an update from any source, verify PipePipe's
-signing certificate. Obtainium accepts the hex form as an allowed signing-key
-fingerprint; AppVerifier can display and compare the colon-separated form.
+This optional check confirms that the file really comes from PipePipe. Obtainium
+accepts the first form as an allowed signing key; AppVerifier displays and
+compares the second one.
 
 **SHA-256 (hex):**
 
@@ -72,6 +87,5 @@ dec73429ce2563275f5ed19825e44652b32b363a46f38bdff9ad6dcde4842d88
 DE:C7:34:29:CE:25:63:27:5F:5E:D1:98:25:E4:46:52:B3:2B:36:3A:46:F3:8B:DF:F9:AD:6D:CD:E4:84:2D:88
 ```
 
-If Android refuses an APK, check both the Android version/ABI and whether the
-package was downloaded completely. Do not install an APK from an untrusted
-mirror merely to bypass an update delay.
+The installation is refused? See [Setup, updates, and
+backups](/issues/setup#installation-problems).
