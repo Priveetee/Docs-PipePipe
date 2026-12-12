@@ -2,13 +2,15 @@
 
 El extractor está construido en torno a una fábrica abstracta por servicio. Todo lo demás, el manejo de URLs, la descarga, la paginación, la construcción del modelo, cuelga de esa fábrica con una forma fija. Aprende la forma una vez y todos los servicios se leen igual.
 
-![Arquitectura del extractor](/diagrams/extractor-architecture.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/extractor-architecture.svg-->
+</div>
 
 ## Arranque: `NewPipe` y `ServiceList`
 
 Nada funciona hasta que se inicializa la biblioteca. `NewPipe.init(Downloader d)` se llama una vez al arrancar (hay sobrecargas que toman un `Localization` y un `ContentCountry`). Guarda el downloader y la localización por defecto de forma global.
 
-`ServiceList` es el registro: un array fijo de instancias `StreamingService`, cada una creada con un `serviceId` constante. Ese id se asigna aquí y en ningún otro sitio, así que se mantiene estable entre ejecuciones y puede persistirse. Las búsquedas pasan por `NewPipe`:
+`ServiceList` es el registro de instancias `StreamingService`: las integradas, cada una creada con un `serviceId` constante, y las que un [plugin](./plugins) añade en tiempo de ejecución con `register()`. Un id no cambia entre ejecuciones, así que puede persistirse. Las búsquedas pasan por `NewPipe`:
 
 ```java
 NewPipe.getService(int serviceId)
@@ -21,7 +23,7 @@ Cada `Extractor` saca el downloader de `NewPipe.getDownloader()` en su construct
 
 ## `StreamingService`: la fábrica por servicio
 
-Un servicio es una `abstract class StreamingService`, construida con `(int id, String name, List<MediaCapability>)`. El id viene de `ServiceList`, nunca de dentro de la implementación. Su `ServiceInfo` lleva las capacidades que el resto del código comprueba antes de ofrecer una función:
+Un servicio es una `abstract class StreamingService`, construida con `(int id, String name, List<MediaCapability>)`. El id viene de `ServiceList`, o del host para un plugin, nunca de dentro de la implementación. Su `ServiceInfo` lleva las capacidades que el resto del código comprueba antes de ofrecer una función:
 
 ```java
 enum MediaCapability { AUDIO, VIDEO, LIVE, COMMENTS, BULLET_COMMENTS, SPONSORBLOCK }

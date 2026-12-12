@@ -7,7 +7,9 @@ vídeo con sus flujos, un canal con sus pestañas, una lista, una página de
 resultados o un hilo de comentarios. La aplicación proporciona el descargador
 de red y convierte esos resultados en pantallas, reproducción y descargas.
 
-![Vista general del extractor](/diagrams/extractor-overview.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/extractor-overview.svg-->
+</div>
 
 Empezó como un fork del extractor de NewPipe, y la ruta del paquete (`org.schabi.newpipe.extractor`) todavía lo delata. Vale la pena decirlo una vez y luego dejarlo de lado: las dos bases de código han divergido mucho. Los servicios, las abstracciones, el parseo y el comportamiento difieren lo suficiente como para que la documentación, los issues y los parches de NewPipe rara vez encajen limpiamente en PipePipe. Trátalo como su propia base de código, no como un espejo de NewPipe.
 

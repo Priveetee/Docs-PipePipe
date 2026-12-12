@@ -6,6 +6,8 @@ Dos sistemas de comentarios conviven uno junto al otro: los comentarios ordinari
 
 Un `CommentsExtractor` es un `ListExtractor<CommentsInfoItem>`; `CommentsInfo.getInfo(url)` lo conduce como a cualquier lista, con `getMoreItems` para la paginación. Puede reportar que toda la sección está desactivada mediante `isCommentsDisabled()`.
 
+Un servicio que sabe ordenar los comentarios devuelve las opciones con `getSortOrders()`, en el orden en que se muestran, y recibe el índice elegido con `setSortOrder(int)`. La lista está vacía por defecto, y la app no muestra entonces ningún botón de ordenación.
+
 Un `CommentsInfoItem` es rico:
 
 ```java

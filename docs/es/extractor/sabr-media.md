@@ -71,6 +71,18 @@ inicio, duración y fin calculado. `YoutubeSabrFormatTimeline` asigna secuencias
 a rangos de tiempo y un tiempo solicitado al primer segmento cuyo final queda
 después de ese tiempo.
 
+### Directos terminados
+
+Un directo terminado no tiene caja `sidx` ni `Cues`. El timeline se construye con
+`YoutubeSabrFormatTimeline.fromLiveMetadata(session, format)`, que devuelve `null`
+mientras la sesión no conoce la ventana disponible. Empieza en `getStartSequence()`, que
+rara vez es `1`, y da la misma duración a cada secuencia.
+
+Tampoco hay un segmento de inicialización aparte: cada segmento empieza con sus propias
+cajas `ftyp` y `moov`. `SabrSelfInitializingSegment.initializationEnd(data)` encuentra
+dónde terminan, para que el cliente las guarde una vez como datos de inicialización y
+las quite de los segmentos siguientes.
+
 El extractor actual ya no contiene las antiguas clases `SabrSegmentRequest` ni
 `YoutubeSabrStreamState`. La selección de segmentos y la política de rangos
 almacenados corresponden al llamador que construye `YoutubeSabrRequest`.

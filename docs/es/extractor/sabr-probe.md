@@ -24,7 +24,8 @@ Construye el objeto inmutable `YoutubeSabrInfo` que consume
 
 `YoutubeSabrInfo` contiene el id del vídeo, CPN, versión del cliente, datos de
 visitante, endpoint SABR resuelto, configuración ustreamer, PO token opcional y
-la lista de formatos. Cada formato conserva su `ItagItem` analizado, tipo MIME,
+la lista de formatos, e indica con `isPostLive()` si el vídeo es un directo terminado.
+Cada formato conserva su `ItagItem` analizado, tipo MIME,
 metadatos relacionados con el códec, identidad de la pista de audio, indicador
 DRC, URL/rango de inicialización y duración aproximada. La clase no expone
 estado HTTP ni del decodificador.

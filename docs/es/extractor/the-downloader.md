@@ -2,7 +2,9 @@
 
 El extractor nunca abre un socket por sí mismo. Toda llamada de red pasa por una única abstracción, `Downloader`, que implementa la aplicación anfitriona. Eso mantiene al extractor libre de cualquier librería HTTP y deja que la app sea dueña de las cookies, la caché, los user agents y el proxying.
 
-![El Downloader](/diagrams/downloader.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/downloader.svg-->
+</div>
 
 ## El contrato
 
@@ -10,7 +12,7 @@ El extractor nunca abre un socket por sí mismo. Toda llamada de red pasa por un
 
 ```java
 public abstract Response execute(@Nonnull Request request)
-        throws IOException, ReCaptchaException;
+        throws IOException, AntiBotException;
 ```
 
 Los métodos de conveniencia son los que los extractores llaman de verdad: `get(url[, headers][, localization])`, `head(url)`, `post(url, headers, data[, localization])`, `options(url, headers)`. Implementa `execute` y todos funcionan.

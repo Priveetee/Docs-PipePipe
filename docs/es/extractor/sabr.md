@@ -10,8 +10,9 @@ decodificación y ensamblaje de medios.
 
 Los flujos SABR solo se construyen en la ruta **MWEB**.
 `ensureStreamsAreCached()` llama a `buildSabrStreams()` cuando el endpoint
-seleccionado es `mweb`, el elemento no es un directo ni un post-live, y la
-respuesta del player trae una URL de streaming SABR. Cualquier otra combinación
+seleccionado es `mweb`, el elemento no es un directo en curso, y la respuesta del
+player trae una URL de streaming SABR. Un directo terminado también usa SABR: la
+sesión lleva toda la grabación, sin un manifiesto de miles de segmentos. Cualquier otra combinación
 extrae formatos directos, y por eso pasar a VisionOS no evita un problema SABR:
 abandona la ruta SABR y vuelve a la entrega antigua, que YouTube está retirando.
 
@@ -62,12 +63,12 @@ de SABR.
 | Área | Clases actuales |
 | --- | --- |
 | Respuesta del player | `YoutubeStreamExtractor`, `YoutubeSabrInfo`, `YoutubeSabrInfo.Format` |
-| Sesión y peticiones | `YoutubeSabrSession`, `YoutubeSabrRequest`, `YoutubeSabrRequest.Track`, `YoutubeSabrRequestHelper` |
+| Sesión y peticiones | `YoutubeSabrSession`, `YoutubeSabrRequest`, `YoutubeSabrRequest.Track`, `YoutubeSabrRequestHelper`, `SabrInfoReloader` |
 | Respuesta y UMP | `YoutubeSabrResponse`, `SabrResponseDecoder`, `SabrStreamingResponseReader`, `UmpReader`, `SabrProto` |
-| Ensamblaje de medios | `SabrMediaSegment`, `SabrMediaSegmentCollector`, `SabrMediaHeader`, `SabrFormatInitializationMetadata` |
+| Ensamblaje de medios | `SabrMediaSegment`, `SabrSelfInitializingSegment`, `SabrMediaSegmentCollector`, `SabrMediaHeader`, `SabrFormatInitializationMetadata` |
 | Líneas temporales | `YoutubeSabrFormatTimeline`, `SabrSegmentIndex`, `SabrMp4SegmentIndexParser`, `SabrWebmSegmentIndexParser` |
 | Diagnóstico | `YoutubeSabrSessionDiagnostics`, `YoutubeSabrSession.TraceSnapshot` |
-| Errores | `SabrProtocolException`, `SabrRecoverableException`, `SabrAttestationException` |
+| Errores | `SabrProtocolException`, `SabrRecoverableException`, `SabrAttestationException`, `SabrReloadException` |
 
 El mapa solo enumera clases que existen en el código actual de
 PipePipeExtractor. La documentación antigua citaba clases de probe, perfiles y

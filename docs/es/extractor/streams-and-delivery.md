@@ -2,7 +2,9 @@
 
 `extractStreams` produce los formatos que consume el reproductor. El resultado no es una sola lista sino tres, y cada entrada describe tanto *qué* es el medio como *cómo* lo obtienes.
 
-![Flujos y delivery](/diagrams/streams-and-delivery.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/streams-and-delivery.svg-->
+</div>
 
 ## Tres listas, no una
 
@@ -49,9 +51,10 @@ enum DeliveryMethod { PROGRESSIVE_HTTP, DASH, HLS, SS, TORRENT, SABR }
 
 Para todos los métodos de delivery excepto SABR, el reproductor acaba con una URL o un manifest, y ExoPlayer se encarga del resto. SABR es la excepción. Un flujo SABR no es algo que descargas una vez; es una conversación que mantienes: petición, respuesta UMP, segmentos, petición de seguimiento, con la atestación regulando el acceso al medio protegido.
 
-`SABR` solo aparece en el endpoint MWEB, y solo para vídeos normales, así que el
-endpoint elegido en los ajustes avanzados decide si este método de entrega es
-alcanzable. La condición exacta está en [SABR en el extractor](./sabr).
+`SABR` solo aparece en el endpoint MWEB, para los vídeos normales y para los
+directos terminados, así que el endpoint elegido en los ajustes avanzados decide si
+este método de entrega es alcanzable. Un directo en curso usa HLS en todos los
+endpoints. La condición exacta está en [SABR en el extractor](./sabr).
 
 El extractor expone los metadatos del flujo `SABR` y también proporciona el
 driver `YoutubeSabrSession`, que convierte peticiones en segmentos completados.

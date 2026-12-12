@@ -2,7 +2,9 @@
 
 Los segmentos de SponsorBlock (patrocinio, intro, outro, ...) se extraen junto con el flujo para que el reproductor pueda saltarlos o marcarlos. Es una capacidad a la que un servicio se suma, no parte de la extracción de flujo del núcleo.
 
-![Obtención de SponsorBlock](/diagrams/sponsorblock.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/sponsorblock.svg-->
+</div>
 
 ## El modelo
 

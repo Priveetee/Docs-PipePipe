@@ -2,7 +2,9 @@
 
 La mayoría de los extractores devuelven una lista, y todos comparten una misma base, `ListExtractor`, y una misma forma de resultado, `ListInfo`. Esta página cubre los tipos de lista más allá de la búsqueda y los comentarios.
 
-![Familia de extractores de lista](/diagrams/list-extractors.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/list-extractors.svg-->
+</div>
 
 ## `ListInfo`: el resultado de lista
 
@@ -23,7 +25,7 @@ Un `ChannelExtractor` es un `ListExtractor<StreamInfoItem>`. Sus campos obligato
 Un channel no es una sola lista plana. `getTabs()` devuelve una `List<ListLinkHandler>`, una por pestaña, y cada pestaña es su propio `ChannelTabExtractor` (un `ListExtractor<InfoItem>`). El nombre de la pestaña es el primer content filter del handler, tomado de las constantes de `ChannelTabs`:
 
 ```java
-VIDEOS, TRACKS, SHORTS, LIVESTREAMS, CHANNELS, PLAYLISTS, PODCASTS, ALBUMS, SEARCH
+VIDEOS, TRACKS, SHORTS, LIVESTREAMS, CHANNELS, PLAYLISTS, PODCASTS, COURSES, ALBUMS, SEARCH
 ```
 
 Así que "los vídeos de este channel" y "las playlists de este channel" son dos `ChannelTabExtractor` construidos a partir de dos handlers y obtenidos de forma independiente.
@@ -49,4 +51,4 @@ kioskList.addKioskEntry(extractorFactory, listLinkHandlerFactory, id);
 kioskList.setDefaultKiosk(id);
 ```
 
-Cada entrada empareja una `KioskExtractorFactory` (construye el extractor para una url + id de kiosco) con una factoría de link-handler. Así es como YouTube expone Trending, BiliBili sus Recommended / Top-100, y los plugins de PeerTube y media.ccc.de sus Trending / Recent / Local y sus conferencias, todos detrás de un único `getKioskList()` uniforme.
+Cada entrada empareja una `KioskExtractorFactory` (construye el extractor para una url + id de kiosco) con una factoría de link-handler. Así es como YouTube expone Recommended Lives (directos recomendados), BiliBili sus Recommended / Top 100, y los plugins de PeerTube y media.ccc.de sus Trending / Recent / Local y sus conferencias, todos detrás de un único `getKioskList()` uniforme.

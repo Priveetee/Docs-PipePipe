@@ -41,9 +41,10 @@ un `YoutubeSabrRequest`.
 
 ### `RELOAD_PLAYER_RESPONSE` — id 46
 
-El decodificador activa `reloadRequested`. `YoutubeSabrSession` lo entrega como
-error de protocolo; obtener una nueva respuesta del player y crear un nuevo
-`YoutubeSabrInfo` es una recuperación de la aplicación.
+El decodificador activa `reloadRequested` y guarda el token de recarga.
+`YoutubeSabrSession` entrega ese token al `SabrInfoReloader` instalado y continúa con el
+nuevo `YoutubeSabrInfo`, o lanza `SabrReloadException`; consulta
+[El driver de sesión](./sabr-session#recuperacion-limitada).
 
 ### `PLAYBACK_START_POLICY` — id 47
 
@@ -76,10 +77,12 @@ La sesión consume actualmente:
 | 3 | secuencia del live edge |
 | 4 | tiempo del live edge en milisegundos |
 | 8 | indicador DVR post-live |
+| 12 / 13 | inicio de la ventana disponible, ticks / timescale |
+| 14 / 15 | final de la ventana disponible, ticks / timescale |
 
 Recibir esta parte marca la sesión como directo. Los valores se consultan con
-`isLive()`, `getLiveHeadSequenceNumber()`, `getLiveHeadTimeMs()` y
-`isPostLiveDvr()`.
+`isLive()`, `getLiveHeadSequenceNumber()`, `getLiveHeadTimeMs()`, `isPostLiveDvr()`,
+`getLiveSeekableStartTimeMs()` y `getLiveSeekableEndTimeMs()`.
 
 ## Controles de formatos y medios
 

@@ -13,6 +13,13 @@ Hay dos fábricas públicas:
 - `YoutubeSabrRequest.playback(playerTimeMs, playbackRate, tracks)` declara las
   pistas de audio/vídeo activas y su posición almacenada.
 
+Las dos aceptan además un `bufferByteBudget`. Es una indicación, por pista, para la
+antelación del servidor: un valor pequeño da lotes más pequeños, más a menudo. No es
+un límite estricto de la respuesta, y `0` deja sin cambios la política del servidor.
+PipePipe envía `1`, para recibir los pocos segmentos siguientes en lugar de minutos de
+medios guardados en memoria (consulta
+[`SabrMediaBridge.java`](https://github.com/InfinityLoop1308/PipePipeClient/blob/bd446b967f91cc71d32bf66ddc1f436666144735/app/src/main/java/org/schabi/newpipe/player/datasource/SabrMediaBridge.java)).
+
 Cada petición debe contener al menos una pista. No puede contener dos pistas de
 audio, dos de vídeo ni el mismo itag como audio y vídeo. Una pista puede llevar
 un `YoutubeSabrFormatTimeline` y el último número de segmento almacenado.
@@ -59,27 +66,35 @@ El codificador actual escribe estos campos:
 | 40 | modo de pistas (`1` solo audio, `2` solo vídeo, `0` ambas y omitido) |
 | 46 | DRC activado si el formato de audio seleccionado es DRC |
 | 69 | id de pista de audio seleccionada, si existe |
+| 74 | indicación de antelación de audio, cuando `bufferByteBudget` es positivo |
+| 75 | indicación de antelación de vídeo, cuando `bufferByteBudget` es positivo |
 
 La información del cliente en `streamerContext` identifica MWEB (client id `2`),
 la versión y la localización `en-US`/`US` que usa el helper.
 
 ## Rangos almacenados
 
-Para una pista con timeline analizado y `bufferedThrough > 0`, el helper escribe
-un rango con:
+Para una pista con timeline, y cuando `bufferedThrough` alcanza la primera secuencia
+de ese timeline, el helper escribe un rango con:
 
 | Campo | Valor |
 | --- | --- |
 | `formatId` | itag, last-modified y xtags |
-| `startTimeMs` | `0` |
-| `durationMs` | final del último segmento almacenado |
-| `startSegmentIndex` / `endSegmentIndex` | `1` / el segmento almacenado acotado |
+| `startTimeMs` | inicio de la primera secuencia, `0` para un vídeo normal |
+| `durationMs` | final del último segmento almacenado, menos ese inicio |
+| `startSegmentIndex` / `endSegmentIndex` | primera secuencia del timeline (`1` para un vídeo normal) / el segmento almacenado acotado |
 | timescale de time-range | `1000` |
 
 `YoutubeSabrFormatTimeline` se construye desde bytes de inicialización con el
 parser de índices MP4 o WebM. Asocia secuencias con tiempos de inicio/fin y
 asocia un tiempo solicitado con el primer segmento cuyo final queda después de
 ese tiempo.
+
+Un directo terminado no tiene ese índice. Su timeline viene de los metadatos de directo
+y puede empezar en cualquier secuencia, consulta
+[Medios, segmentos e índice](./sabr-media#directos-terminados). Su tiempo de
+reproducción se eleva a 1 ms como mínimo, porque una petición en el tiempo cero parece
+un cold start y no selecciona ninguna pista.
 
 ## `streamerContext`
 
