@@ -30,6 +30,37 @@ Définit la qualité vidéo préférée pour les vidéos lues dans le lecteur po
 Une résolution plus basse est souvent suffisante pour la petite fenêtre du popup et consomme moins de ressources.
 :::
 
+## Quelle résolution vous obtenez
+
+PipePipe part du réglage du lecteur que vous utilisez, puis regarde ce que la
+vidéo propose vraiment.
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/resolution-choice.svg-->
+</div>
+
+Si vous obtenez souvent moins que demandé, vérifiez ces points :
+
+- La vidéo n'existe peut-être pas dans cette qualité.
+- **Limiter la résolution lors de l'utilisation des données mobiles** est
+  peut-être actif. Il s'applique à toute connexion qu'Android considère comme
+  limitée, ce qui comprend certains Wi-Fi et les partages de connexion.
+- Le 1440p et le 2160p sur YouTube demandent **VP9** ou **AV01** dans
+  [Activer les formats avancés](#activer-les-formats-avances).
+- Quand vous êtes connecté à YouTube, seuls les formats AVC sont disponibles ; ils
+  s'arrêtent en général à 1080p.
+
+### Changer la qualité pendant la lecture
+
+1. Touchez la vidéo pour afficher les commandes.
+2. Touchez la résolution affichée en haut, par exemple **480p**.
+3. Choisissez-en une autre.
+
+![Liste des résolutions ouverte pendant la lecture](/screenshots/pipepipe-quality-menu-5.6.2-api36.png)
+
+Le lecteur garde ce choix pour les vidéos suivantes, jusqu'à ce que vous le
+fermiez. Votre résolution par défaut ne change pas.
+
 ## Qualité audio préférée
 
 Quand une vidéo propose plusieurs pistes audio de qualités différentes, ce
@@ -158,10 +189,38 @@ sur l'écran Lecteur.
 
 **Chemin :** Paramètres > Avancé > Limiter la résolution lors de l'utilisation des données mobiles
 
-Plafonne la résolution vidéo quand vous n'êtes pas en Wi-Fi.
+Plafonne la résolution vidéo quand votre connexion est limitée, et prend la piste
+audio la plus légère. C'est Android qui décide quelles connexions sont limitées :
+les données mobiles, les partages de connexion et les Wi-Fi que vous avez marqués
+comme tels.
 
 - **Options :** Aucune limite, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p.
 - **Défaut :** Aucune limite
+
+### Mise en mémoire tampon après le démarrage ou la recherche
+
+**Chemin :** Paramètres > Avancé > Paramètres ExoPlayer > Mise en mémoire tampon
+après le démarrage ou la recherche
+
+Décide combien de vidéo PipePipe charge d'avance au démarrage, et après un saut à
+un autre moment. Une fois 30 secondes lues d'affilée, le chargement redevient
+normal.
+
+- **Options :** Tampon complet, 10 secondes, 20 secondes, 30 secondes.
+- **Défaut :** Tampon complet
+
+<div class="screenshot-callout" role="img" aria-label="Paramètres ExoPlayer avec la mise en mémoire tampon au démarrage surlignée">
+  <img src="/screenshots/pipepipe-exoplayer-5.6.2-api36.png" alt="Paramètres ExoPlayer sur Android 16">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="12" y="612" width="1056" height="330" rx="28" />
+    <circle class="callout-number" cx="900" cy="612" r="42" /><text x="900" y="612">1</text>
+  </svg>
+</div>
+
+Choisissez une durée courte si vous quittez souvent les vidéos tôt ou si vous
+sautez d'un moment à l'autre, et que vous voulez consommer moins de données.
+Gardez **Tampon complet** si votre connexion est instable. Fermez le lecteur et
+rouvrez la vidéo pour appliquer le changement.
 
 ### Nécessiter l'accent audio
 

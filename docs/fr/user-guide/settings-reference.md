@@ -26,31 +26,36 @@ du lecteur.
 
 ![Réglages des gestes](/screenshots/pipepipe-gestures-5.5.0-api36.png)
 
-## Apparence, contenu et fil
+## Apparence, contenu et flux
 
-Apparence change le thème, la grille et la disposition des onglets. Contenu
-change la langue de l'application, le pays du contenu, la langue audio préférée
-et les instances PeerTube. Fil règle l'expérience des abonnements. Ce sont des
-réglages de présentation ; ils ne réparent pas une panne d'extraction ou de
-lecture.
+**Apparence** change le thème, la grille et les onglets. Ces réglages changent ce que
+vous voyez ; ils ne réparent pas une vidéo qui échoue.
 
 ![Réglages Apparence](/screenshots/pipepipe-appearance-5.5.0-api36.png)
 
-Plus bas sur l'écran Apparence :
+Plus bas sur l'écran :
 
-- **Boutons de lecture sur les pages de liste** choisit les pages qui affichent
-  les boutons Arrière-plan, Tout lire et Popup au-dessus d'une liste : What's
-  New, les vidéos d'une chaîne, les playlists distantes, les playlists locales
-  et l'historique. Toutes sont activées par défaut ; redémarrez l'application
-  après un changement.
+- **Onglets de chaîne** choisit les onglets affichés sur la page d'une chaîne : Shorts,
+  directs, playlists, albums, podcasts, cours et d'autres. Un onglet n'apparaît que si
+  la chaîne a quelque chose à y mettre.
+- **Boutons de lecture sur les pages de liste** choisit les pages qui affichent les
+  boutons Arrière-plan, Tout lire et Popup au-dessus d'une liste. Toutes sont activées
+  par défaut ; redémarrez l'app après un changement.
 - **Afficher le chat en direct et les danmaku comme chat** et **Paramètres des
   danmaku** sont expliqués dans [Chat en direct et danmaku](./core-features#chat-en-direct-et-danmaku).
 
 ![Bas des réglages Apparence avec les boutons de lecture sur les pages de liste, le chat en direct et les danmaku](/screenshots/pipepipe-appearance-end-5.5.0-api36.png)
 
-![Réglages Contenu](/screenshots/pipepipe-content-5.5.0-api36.png)
+**Contenu** change la langue de l'app, le pays du contenu et la langue audio préférée.
+La liste des instances PeerTube s'y trouve aussi, une fois le
+[plugin PeerTube](./plugins#utiliser-un-autre-site-peertube) installé.
 
-![Réglages Fil](/screenshots/pipepipe-feed-5.5.0-api36.png)
+![Réglages Contenu](/screenshots/pipepipe-content-5.6.2-api36.png)
+
+**Flux** règle la mise à jour de « Quoi de neuf » ; voyez
+[Playlists, historique et abonnements](/fr/issues/library-and-feeds#quoi-de-neuf-ne-se-met-pas-a-jour).
+
+![Réglages Flux](/screenshots/pipepipe-feed-5.5.0-api36.png)
 
 ## Données locales et filtres
 
@@ -128,44 +133,21 @@ et miniatures.
 *Capture de référence : Android 16/API 36. **1** active DeArrow ; les options en
 dessous restent grisées tant qu'il n'est pas activé.*
 
-### Point de terminaison d'extraction YouTube
+### Autres options utiles
 
-C'est le réglage Avancé qui décide quel client YouTube PipePipe interroge pour
-une vidéo. Ouvrez **Paramètres → Avancé → Point de terminaison d'extraction
-YouTube** :
+| Réglage dans **Paramètres > Avancé** | À quoi il sert |
+| --- | --- |
+| **Point de terminaison d'extraction YouTube** | La façon dont PipePipe demande une vidéo à YouTube : [lequel choisir](/fr/issues/youtube-playback#choisir-le-point-de-terminaison) |
+| **Paramètres ExoPlayer** | Saccades, image noire, durée gardée en mémoire : [Image et son](/fr/issues/android), [Mise en mémoire](./settings-player#mise-en-memoire-tampon-apres-le-demarrage-ou-la-recherche) |
+| **Récupérer à partir du flux dédié lorsque disponible** | Un « Quoi de neuf » plus rapide : [Mode rapide](/fr/issues/library-and-feeds#mode-rapide-ou-mode-normal) |
+| **Utiliser la nouvelle interface utilisateur expérimentale** | Une interface encore en travaux : [Interface expérimentale](/fr/issues/interface-and-language#l-interface-experimentale) |
+| **Recevoir des diffusions d'autres appareils PipePipe** | Permet à un autre PipePipe d'envoyer une vidéo ici : [Diffusion](./casting) |
+| **Conserver la session web lors de la déconnexion** | Garde la connexion de la page web quand vous vous déconnectez : [Comptes](/fr/issues/accounts-and-services) |
 
-<div class="screenshot-callout" role="img" aria-label="Sélecteur du point de terminaison d'extraction YouTube avec les choix VisionOS, TV (Samsung) et MWEB (SABR) mis en évidence">
-  <img src="/screenshots/pipepipe-endpoint-picker-5.5.0-api36.png" alt="Sélecteur du point de terminaison d'extraction YouTube sur Android 16">
-  <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="55" y="1005" width="970" height="428" rx="24" />
-    <circle class="callout-number" cx="1025" cy="1005" r="42" /><text x="1025" y="1005">1</text>
-  </svg>
-</div>
+## Autres écrans
 
-*Capture de référence : Android 16/API 36 sur une installation anonyme. **1**
-montre le sélecteur et ses trois choix. Une installation connectée n'affiche que
-MWEB.*
-
-| Valeur | Ce que c'est | Quand cela casse |
-| --- | --- | --- |
-| **MWEB (SABR)** | Le chemin actuel basé sur des sessions, et le seul qui lit les formats SABR. Une session connectée y est limitée. | Nécessite `googleapis.com` et `google.com` joignables pour le jeton proof-of-origin, donc un filtrage DNS le casse. YouTube peut vous faire attendre avant le début de la lecture. |
-| **VisionOS** | L'endpoint par défaut en mode anonyme, conservé pour les installations sans session. | YouTube retire ce client : la lecture peut s'arrêter vers 0:59 avec `Response code: 403`. |
-| **TV (Samsung)** | Une alternative anonyme basée sur un client YouTube pour téléviseur. Les directs passent toujours par MWEB. | Il est arrivé le jour même où le mainteneur écrivait qu'un nouveau contournement sans attente « ne durera qu'un temps » et que SABR est la voie à long terme ([#3007](https://github.com/InfinityLoop1308/PipePipe/issues/3007)) ; considérez-le comme temporaire. |
-
-Si un rapport affiche `Endpoint: visionos` et que la lecture s'arrête vers 0:59,
-passez sur **MWEB (SABR)**. Le symptôme et les vérifications associées sont dans
-[Lecture YouTube, réseau et connexion](/fr/issues/youtube-playback#la-lecture-s-arrete-vers-1-minute-avec-un-403).
-
-![Ligne Point de terminaison d'extraction YouTube réglée sur MWEB (SABR) dans les réglages Avancé sur Android 16](/screenshots/pipepipe-advanced-endpoint-5.5.0-api36.png)
-
-*Capture de référence : la même ligne dans la liste Avancé, ici réglée sur
-MWEB (SABR). Votre valeur peut différer ; c'est celle à noter dans un rapport.*
-
-## Écrans liés à une tâche
-
-- [Téléchargements](/fr/issues/downloads) : destination et tentatives.
-- [Comptes et services](/fr/issues/accounts-and-services) : services et cookies WebView.
-- [Configuration, mises à jour et sauvegardes](/fr/issues/setup) : préversions et contrôle manuel.
-- [Sauvegarde et restauration](./backup-and-restore) : export avant import.
-- [Lecture YouTube, réseau et connexion](/fr/issues/youtube-playback#l-endpoint-est-une-information-pas-un-bouton-magique)
-  : le choix d'endpoint et le cas du 403 à 0:59.
+- **Plugins** : [ajouter SoundCloud, Bandcamp, PeerTube ou media.ccc.de](./plugins).
+- **Télécharger** : [dossiers et tentatives](/fr/issues/downloads).
+- **Compte** : [connexion et déconnexion](/fr/issues/accounts-and-services).
+- **Mises à jour** : [garder PipePipe à jour](./installation).
+- **Sauvegarde** : [enregistrer et restaurer vos données](./backup-and-restore).

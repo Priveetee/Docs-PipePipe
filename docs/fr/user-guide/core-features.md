@@ -19,20 +19,21 @@ YouTube.
 
 ## Services
 
-L'application propose actuellement YouTube, NicoNico, BiliBili, SoundCloud,
-Bandcamp, PeerTube et media.ccc.de. YouTube propose des vidéos, des Shorts et
-des directs ; NicoNico et BiliBili ont aussi leurs fonctions propres pour les
-directs et les commentaires. Les menus et fonctions varient selon le service :
-un changement sur un site peut en affecter un sans casser les autres. Sur les
-chaînes YouTube, l'onglet **Releases** de la chaîne apparaît sous le nom
-**Albums**.
+YouTube, BiliBili et NicoNico sont inclus. SoundCloud, Bandcamp, PeerTube et
+media.ccc.de sont des [plugins](./plugins) que vous ajoutez depuis les réglages. Chaque
+service a ses propres menus, et un changement sur un site ne casse pas les autres.
+
+Sur la page d'une chaîne YouTube, les onglets montrent les vidéos, les Shorts, les
+directs, les playlists, et les **Cours** quand la chaîne en publie. L'onglet **Releases**
+de YouTube s'appelle **Albums**. Choisissez les onglets dans **Paramètres > Apparence >
+Onglets de chaîne**.
 
 ## Regarder et écouter
 
 - Continuez à écouter en arrière-plan ou regardez dans une fenêtre flottante.
-- Choisissez la qualité de certains directs lorsque le service en propose
-  plusieurs. Le [guide des réglages du lecteur](./settings-player) explique où
-  trouver ce réglage.
+- Changez la qualité [pendant la lecture](./settings-player#changer-la-qualite-pendant-la-lecture),
+  et voyez [quelle résolution vous obtenez](./settings-player#quelle-resolution-vous-obtenez).
+- Envoyez une vidéo de votre téléphone vers votre TV : voyez [Lire sur votre TV](./casting).
 - Choisissez la qualité audio que PipePipe préfère, du débit le plus élevé au
   plus léger ; voir [Qualité audio préférée](./settings-player#qualite-audio-preferee).
 - Les formats vidéo disponibles dépendent du service et de votre appareil.
@@ -120,8 +121,8 @@ ouvrir la chaîne.
 
 ### SponsorBlock : saisir une heure
 
-Dans l'onglet **SponsorBlock** sous une vidéo, les deux heures entre **Start**
-et **End** forment le segment que vous marquez. Touchez une heure encore vide
+Dans l'onglet **SponsorBlock** sous une vidéo, les deux heures entre **Commencer**
+et **Fin** forment le segment que vous marquez. Touchez une heure encore vide
 pour la taper ; une fois l'heure définie, un toucher y fait sauter la lecture et
 un appui long permet de la retaper. Utilisez le format `[[h:]m:]s`, par exemple
 `1:23:45.5`. Le champ part de la position de lecture actuelle.
@@ -134,3 +135,7 @@ Téléchargez les formats audio ou vidéo proposés, choisissez où les enregist
 et téléchargez des playlists ou le contenu d'une chaîne lorsque le service le
 permet. Les options de téléchargement peuvent différer de la lecture normale ;
 en cas d'échec, consultez le [guide des téléchargements](/fr/issues/downloads).
+
+Vos abonnements, playlists et historique peuvent être enregistrés automatiquement, chaque
+jour ou chaque semaine ; voyez
+[Sauvegarde et restauration](./backup-and-restore#sauvegarder-automatiquement).

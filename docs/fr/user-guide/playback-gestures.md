@@ -47,8 +47,8 @@ pour revenir à l'affichage normal.
 En plein écran, le cadenas sur le côté du lecteur verrouille les commandes
 tactiles : une pression dans la poche ou sur le bord de l'écran ne met plus en
 pause, ne fait plus avancer la vidéo et ne quitte plus le plein écran. Touchez
-de nouveau le cadenas pour déverrouiller. Le réglage s'appelle **Lock screen
-button**, il n'est pas encore traduit dans l'application.
+de nouveau le cadenas pour déverrouiller. Le réglage s'appelle **Bouton de
+verrouillage de l'écran**.
 
 ![Verrouiller le lecteur en plein écran : les touchers et balayages sont ignorés jusqu'à ce que le cadenas soit touché de nouveau](/screenshots/pipepipe-lock-screen-5.5.0-api36.gif)
 
