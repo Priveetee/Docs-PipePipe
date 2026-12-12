@@ -6,9 +6,11 @@ Para devolver medio protegido, SABR necesita un Proof of Origin token en el cont
 
 Obtener un token es una cadena de pasos. El cliente recupera un challenge, lo ejecuta, envía el resultado a Google, recibe un integrity token de vuelta, y acuña un token ligado al vídeo concreto.
 
-![Flujo de atestación](/diagrams/attestation-flow.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/attestation-flow.svg-->
+</div>
 
-Todo empieza cuando el cliente recupera un challenge de atestación desde YouTube. Ese challenge se ejecuta dentro de BotGuard, la VM descrita en [Dentro de BotGuard](./sabr-botguard), que mide el entorno y produce un snapshot. El snapshot va hacia un punto de acceso de Google llamado GenerateIT, que lo verifica y devuelve un integrity token. A partir de ese integrity token, el cliente acuña un Proof of Origin token para el vídeo que quiere reproducir, y lo coloca en el contexto de la petición SABR.
+Todo empieza cuando el cliente recupera un challenge de atestación desde YouTube. Ese challenge se ejecuta dentro de BotGuard, la VM descrita en [Dentro de BotGuard](./sabr-botguard), que mide el entorno y produce un snapshot. El snapshot va hacia un punto de acceso de Google llamado GenerateIT, que lo verifica y devuelve un integrity token. A partir de ese integrity token, el cliente acuña un Proof of Origin token y lo coloca en la petición player y en el contexto de la petición SABR.
 
 ## Qué devuelve el servidor
 
@@ -18,7 +20,19 @@ Un snapshot válido devuelve un token junto con un tiempo de vida, en torno a do
 
 Una consecuencia útil de ese tiempo de vida es que una sola atestación se amortiza entre muchos vídeos. No necesitas ejecutar todo el challenge para cada vídeo. La parte costosa se ejecuta una vez, y a partir de ella el cliente puede acuñar tokens por vídeo mientras el integrity token siga siendo válido.
 
-![Ciclo de vida del token](/diagrams/token-lifecycle.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/token-lifecycle.svg-->
+</div>
+
+## Cómo lo hace PipePipe
+
+Toda la cadena vive en la app, en [`LocalDomPoTokenProvider.kt`](https://github.com/InfinityLoop1308/PipePipeClient/blob/bd446b967f91cc71d32bf66ddc1f436666144735/app/src/main/java/org/schabi/newpipe/youtube/LocalDomPoTokenProvider.kt), porque necesita un WebView:
+
+- **El challenge viene de la página de inicio de YouTube.** La misma página dice a qué debe ligarse el token: al vídeo (`CONTENT`), o a la sesión (`SESSION`), es decir, los datos de visitante, o el Data Sync ID de una cuenta con sesión iniciada.
+- **El mismo user agent se usa en todas partes**, en el WebView, para el challenge y para GenerateIT: el del propio WebView, sin la marca `wv`. Un valor distinto en un solo paso basta para que YouTube siga pidiendo una atestación.
+- **El minter se conserva** hasta un minuto antes del final de su vida útil, y se prepara al iniciar la app, para que un vídeo no tenga que esperarlo.
+
+Aun así, un token puede ser rechazado. Todos los tokens del mismo minter lo son entonces también, así que reintentar con otro del mismo origen no sirve de nada. [`SabrAttestationRetryHandler.java`](https://github.com/InfinityLoop1308/PipePipeClient/blob/bd446b967f91cc71d32bf66ddc1f436666144735/app/src/main/java/org/schabi/newpipe/youtube/SabrAttestationRetryHandler.java) desecha ese minter, restablece el estado de la sesión y acuña con uno nuevo, tres veces seguidas como máximo. El primer medio recibido devuelve los tres intentos.
 
 ## Por qué esto no puede hacerse sin conexión
 

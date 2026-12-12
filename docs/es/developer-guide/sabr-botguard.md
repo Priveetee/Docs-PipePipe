@@ -10,7 +10,9 @@ Lo que el navegador carga es un pequeño intérprete estable. Ese intérprete no
 
 Así que la lógica real vive varias capas por debajo de todo lo que puedes leer.
 
-![Las capas de BotGuard](/diagrams/botguard-layers.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/botguard-layers.svg-->
+</div>
 
 El intérprete lee el bytecode cifrado, lo ejecuta dentro de su propia VM, y la VM acaba produciendo un snapshot. Ese snapshot es lo que el cliente envía a Google para la atestación. Está cifrado a su vez antes de salir, así que incluso la salida es opaca.
 
