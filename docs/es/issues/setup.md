@@ -1,17 +1,14 @@
 # Configuración, actualizaciones y copias
 
-## Actualiza antes de diagnosticar
+## Actualiza primero
 
-Compara la versión instalada con [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases). Los catálogos pueden retrasarse. Usa versiones estables normalmente; prueba una preliminar solo para una corrección identificada y si puedes informar el resultado.
+Muchos problemas informados ya están corregidos en una versión más reciente.
+Compara la tuya con
+[GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases),
+actualiza, reinicia PipePipe y vuelve a probar.
 
-Si una issue menciona una versión preliminar, comprueba su fecha y sus notas en
-la página de releases antes de instalarla; puede ser anterior a la última
-versión estable.
-
-La comprobación integrada de actualizaciones es un mecanismo de aviso: indica que hay una versión disponible, no sustituye silenciosamente el APK instalado. En **Ajustes → Actualizaciones**, comprueba la búsqueda de actualizaciones y **Mostrar pre-lanzamientos** antes de informar que no aparece una beta esperada.
-
-<div class="screenshot-callout" role="img" aria-label="Ajustes de actualizaciones PipePipe con preliminares y comprobación manual resaltados">
-  <img src="/screenshots/pipepipe-updates-5.5.0-api36.png" alt="Ajustes de actualizaciones PipePipe en Android 16">
+<div class="screenshot-callout" role="img" aria-label="Ajustes de actualizaciones de PipePipe con las preversiones y la comprobación manual resaltadas">
+  <img src="/screenshots/pipepipe-updates-5.5.0-api36.png" alt="Ajustes de actualizaciones de PipePipe en Android 16">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
     <rect class="callout-box" x="12" y="545" width="1056" height="190" rx="28" />
     <circle class="callout-number" cx="760" cy="545" r="42" /><text x="760" y="545">1</text>
@@ -20,43 +17,84 @@ La comprobación integrada de actualizaciones es un mecanismo de aviso: indica q
   </svg>
 </div>
 
-*Captura de referencia: Android 16/API 36. **1** activa las preversiones; **2** inicia la comprobación manual. La app solo avisa, no instala el APK por su cuenta.*
+***1** anuncia también las versiones de prueba. **2** busca una versión nueva en
+ese momento.*
 
-::: tip
-Cuando una issue diga «corregido en beta» o «en la próxima versión», instala exactamente esa compilación, reinicia PipePipe y vuelve a probar una vez antes de abrir un duplicado.
+Si una issue dice "fixed in beta" o "fixed in the next version", instala
+exactamente la versión que nombra. Haz antes una
+[copia de seguridad](/es/user-guide/backup-and-restore) y vuelve a la versión
+estable cuando incluya la corrección.
+
+### No aparece la versión nueva
+
+- Instalaste desde F-Droid o IzzyOnDroid: pueden publicar un poco más tarde que
+  GitHub. Espera, o mira la fecha en GitHub Releases.
+- Esperas una beta: activa **Configuraciones > Actualizaciones > Mostrar
+  pre-lanzamientos**.
+- PipePipe te avisa, pero no instala la actualización por su cuenta. Instálala
+  desde la fuente que usaste la primera vez.
+
+## Problemas de instalación
+
+### "Aplicación no instalada" o "Se produjo un problema al analizar el paquete"
+
+1. Comprueba tu versión de Android. PipePipe necesita **Android 7.0 o
+   posterior**.
+2. Comprueba que elegiste el archivo correcto: `arm64-v8a` para casi todos los
+   teléfonos, `armeabi-v7a` para teléfonos muy antiguos y muchas cajas de TV. La
+   [página de instalación](/es/user-guide/installation#que-archivo-descargar) te
+   ayuda a elegir.
+3. Descarga el archivo otra vez: una descarga interrumpida da el mismo mensaje.
+
+### La actualización entra en conflicto con la aplicación instalada
+
+Android solo acepta una actualización firmada con la misma clave que la
+aplicación instalada. Un APK de otra fuente, o modificado por alguien, se
+rechaza.
+
+1. Descarga la actualización desde la fuente de tu instalación.
+2. Si se sigue rechazando, [exporta tus datos](/es/user-guide/backup-and-restore)
+   y comprueba que el archivo está ahí.
+3. Desinstala PipePipe, instala el archivo nuevo e importa tus datos.
+
+::: warning Desinstalar lo borra todo
+Las suscripciones, el historial y las listas desaparecen con la aplicación. No
+desinstales nunca sin tener antes una exportación.
 :::
 
-## Instalación
+### PipePipe se cierra nada más abrirse
 
-PipePipe requiere Android 6.0 / API 23 o posterior. Para un fallo de instalación, anota Android, ABI, fuente del APK y mensaje exacto.
+Si habías activado **Configuraciones > Avanzado > Usar la nueva interfaz de usuario
+experimental**, esa interfaz todavía está en desarrollo. Desactívala si aún
+puedes abrir los ajustes. Si no, actualiza PipePipe e informa del problema con el
+informe de error.
 
-No deduzcas la arquitectura de CPU solo por el modelo del teléfono. El proyecto publica `armeabi-v7a`, `arm64-v8a`, `x86` y `x86_64`; un mensaje de paquete incompatible, firma o ABI aporta evidencia útil. Indica si la compilación viene de GitHub Releases, Obtainium, F-Droid/IzzyOnDroid u otra fuente: un catálogo puede publicar después del upstream.
+## Problemas de importación
 
-Si Android rechaza una actualización con PipePipe ya instalado, conserva el mensaje exacto. Un conflicto de clave de firma normalmente no se arregla instalando encima: exporta primero los datos locales y desinstala solo si entiendes el riesgo de pérdida de datos.
+Una importación **reemplaza** tu historial, tus suscripciones y tus listas.
+Exporta el estado actual antes de probar nada.
 
-## Exportación, importación y migración
+- **La importación de una copia de NewPipe falla o se cierra.** Haz una
+  exportación nueva en NewPipe e importa esa. Un archivo que mezcla dos bases de
+  datos no se puede reparar.
+- **Faltan suscripciones.** Mira a qué servicio pertenecen: SoundCloud, Bandcamp,
+  PeerTube y media.ccc.de necesitan un [plugin](/es/user-guide/plugins).
+- **La copia programada falla.** Elige su carpeta de nuevo; consulta
+  [Copia de seguridad y restauración](/es/user-guide/backup-and-restore#la-copia-de-seguridad-programada-fallo).
 
-Crea una exportación antes de importar, migrar o probar una preliminar. La importación puede reemplazar historial, suscripciones, listas y ajustes; no es una combinación inocua que se pueda deshacer fácilmente.
+No hay sincronización entre dos dispositivos. Activa la copia programada, deja
+que una aplicación como Syncthing copie la carpeta e importa el archivo en el
+otro dispositivo cuando lo necesites.
 
-1. Exporta desde la instalación origen y guarda una copia intacta fuera del dispositivo si es posible.
-2. Anota versiones origen/destino y formato elegido.
-3. Importa una sola vez; evita reintentos repetidos después de cambiar listas locales.
-4. Comprueba una muestra: suscripciones, listas locales, historial/posiciones y ajustes.
+## Qué informar
 
-## Importación interrumpida
-
-Indica formato, versiones origen/destino, paso, número aproximado de elementos e interrupción. Di también si se revocó el acceso al almacenamiento. Para una suscripción ausente, aporta la URL pública del canal en vez del archivo completo e indica si los datos eran locales o de un servicio.
-
-Nunca adjuntes una copia privada a una issue pública.
-
-## Plantilla de informe
+No adjuntes nunca una copia de seguridad a una issue pública: contiene tu
+historial.
 
 ```text
-Versión y fuente de PipePipe:
-Versión de Android / ABI del dispositivo:
-Instalación anterior y versión:
-Ajustes de actualización (incluidas preliminares):
-Error exacto de instalador o importación:
-Esperaba / ocurrió:
-Formato y tamaño aproximado de la copia (sin adjuntarla):
+Versión de PipePipe y procedencia:
+Versión de Android y dispositivo:
+Versión instalada antes:
+Mensaje exacto:
+Qué hiciste justo antes:
 ```

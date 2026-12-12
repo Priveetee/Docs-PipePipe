@@ -1,114 +1,80 @@
-# WebView y la reproducción de YouTube
+# WebView y reproducción de YouTube
 
-El comportamiento de WebView ha cambiado con el tiempo. Antes de sustituir un
-proveedor del sistema, consulta [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases)
-y actualiza PipePipe; esta guía distingue el antiguo límite por versión de un
-proveedor que Android no puede iniciar.
+**WebView** es un pequeño navegador integrado en Android. PipePipe lo usa, en tu
+dispositivo, para obtener la prueba que YouTube pide antes de enviar un vídeo. Si
+WebView no arranca, los vídeos de YouTube tampoco.
 
-## Empieza aquí: comprueba PipePipe antes de sustituir WebView
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/webview-playback.svg-->
+</div>
 
-Las versiones antiguas de PipePipe rechazaban algunos proveedores WebView por
-su número de versión. Ese bloqueo se eliminó después. Comprueba que la app está
-actualizada antes de sustituir un componente del sistema.
+## "Error de WebView. Por favor, inténtalo de nuevo."
 
-| Situación | Qué significa | Primera acción |
-| --- | --- | --- |
-| App actualizada | Necesita un proveedor WebView activo que Android pueda iniciar; el antiguo mínimo de versión mayor 80 ya no se aplica. | Conserva el proveedor seleccionado por la ROM. No lo sustituyas solo porque sea antiguo. |
-| App antigua | Puede seguir aplicando el antiguo límite de versión mínima. | Actualiza PipePipe antes de tocar el proveedor del sistema. |
-| No existe proveedor o falla la inicialización | Android no está ofreciendo a PipePipe un proveedor utilizable. | Comprueba **Implementación de WebView** y el estado del proveedor. |
+1. Toca **Reintentar**. A menudo es suficiente.
+2. Cierra PipePipe por completo y ábrelo de nuevo.
+3. Comprueba que se abre una página web en tu teléfono. Sin conexión con Google, la
+   prueba no se puede obtener; consulta el
+   [filtrado DNS](./youtube-playback#fallan-todos-los-videos-de-youtube-comprueba-el-filtrado-dns).
+4. Reinicia el teléfono.
+5. Si tienes la sesión de YouTube iniciada, ciérrala e iníciala de nuevo en **Configuraciones
+   > Cuenta**.
+6. Actualiza WebView, como se explica más abajo.
 
-Las versiones antiguas aplicaban realmente el requisito indicado en este mensaje:
+Si el mensaje vuelve de vez en cuando pero **Reintentar** funciona, no hay nada que
+cambiar en tu teléfono.
 
-> **WebView no disponible. Por favor, asegúrese de que su versión de WebView sea superior a 80.**
+Una versión antigua de PipePipe decía **"WebView unavailable. Please make sure your
+WebView version is higher than 80"**. Ese límite ya no existe: actualiza primero
+PipePipe.
 
-Las versiones posteriores eliminaron ese bloqueo por versión, pero el mismo
-texto genérico sigue utilizándose cuando el motor WebView no está disponible.
-En una versión actualizada, el
-mensaje **no** demuestra que el proveedor sea anterior a la versión 80: Android
-puede no exponer ningún proveedor o el motor seleccionado puede no iniciarse.
-No es una petición para iniciar sesión en YouTube ni una prueba de que el
-teléfono sea demasiado antiguo. Instala la [última versión estable](https://github.com/InfinityLoop1308/PipePipe/releases/latest),
-o la versión preliminar concreta que pida la issue, antes de sustituir el
-proveedor del sistema.
-
-![Cómo interviene WebView en la reproducción de YouTube](/diagrams/webview-playback.png)
-
-## Por qué PipePipe comprueba WebView
-
-Algunos flujos de YouTube usan SABR, un protocolo de entrega basado en sesiones.
-PipePipe usa Android WebView localmente para dos tareas JavaScript: decodificar
-datos del reproductor de YouTube mediante EJS y ejecutar BotGuard para obtener
-tokens de sesión y vídeo de corta duración. Google Play Services no participa
-en esta ruta.
-
-La ruta de compatibilidad actualizada usa recursos EJS compatibles con ES5,
-polyfills y un puente BotGuard compatible con JavaScript antiguo. Ya no depende
-del límite 80 ni de la comprobación de capacidades JavaScript modernas. PipePipe
-todavía comprueba que Android expone un proveedor y que su motor se inicia de
-verdad; un proveedor ausente, desactivado, bloqueado por el fabricante
-o averiado todavía puede fallar.
-
-Tres consecuencias importantes:
-
-- Cambiar el endpoint de YouTube no sustituye el motor WebView local.
-- Un proveedor antiguo ya no se rechaza solo por su número de versión.
-- Un proveedor reciente todavía puede no inicializarse. En ese caso hace falta
-  el registro y los datos del proveedor, no instalaciones repetidas de APK.
-
-Para la explicación técnica, consulta la [guía SABR](/es/developer-guide/introduction) y [Atestación](/es/developer-guide/sabr-attestation).
-
-## Comprobar el proveedor WebView activo
-
-1. Abre los **Ajustes** de Android.
-2. Activa las **Opciones de desarrollador** si aún no están disponibles.
-3. Abre **Implementación de WebView**. El texto y la ubicación varían entre dispositivos.
-4. Comprueba que hay un proveedor seleccionado y activado. Anota el nombre de paquete y la versión completa.
-5. Reinicia PipePipe después de cambiar o actualizar el proveedor.
-
-Android 6 puede no mostrar el selector **Implementación de WebView**. Su
-proveedor normalmente está fijado por la ROM; comprueba la versión de
-**Android System WebView** en **Ajustes → Aplicaciones** y usa únicamente la
-ruta de actualización admitida por la ROM.
-
-![Pantalla Android de implementación WebView, Android 16](/screenshots/android-webview-provider-api36.png)
-
-*Captura de referencia: Android 16/API 36. Nombre y versión son ejemplos: informa los valores de tu propio dispositivo.*
-
-Con una versión actualizada de PipePipe, el proveedor incluido en una ROM antigua
-puede ser suficiente. Verificamos una reproducción real con los proveedores
-originales de Android 6, 7 y 8. No instales Chrome únicamente porque el teléfono
-use Android 7 a 9.
-
-En la configuración habitual con Google, Android 7 a 9 puede ofrecer Chrome
-como WebView. Una ROM sin Google puede ofrecer un proveedor independiente. Lo
-importante es el proveedor que Android selecciona realmente, no que aparezca un
-APK de Chrome o WebView sin relación en la lista de aplicaciones.
-
-::: info Android orientado a la privacidad y fabricantes
-Algunos sistemas ofrecen otro proveedor WebView; algunos dispositivos solo
-permiten el proveedor del fabricante. Conserva el proveedor admitido por la ROM
-cuando funcione. PipePipe no puede instalar, seleccionar ni sustituir un
-proveedor WebView del sistema por ti.
+::: tip WebView no siempre es la causa
+Un vídeo que se detiene, una cuenta atrás o un mensaje sobre tu red son otros
+problemas: consulta [Reproducción de YouTube](./youtube-playback).
 :::
 
-## Lo que verificamos en Android antiguos sin servicios de Google
+## Actualizar WebView
 
-Probamos una versión x86_64 de PipePipe con la ruta de compatibilidad
-actualizada en imágenes AOSP limpias, sin Play Store, Google Play Services ni
-Chrome. Conservamos la WebView original de cada sistema y abrimos el mismo vídeo
-público de YouTube.
+1. Abre Play Store y busca **Android System WebView**. Si ofrece **Actualizar**,
+   acepta.
+2. Haz lo mismo con **Google Chrome**: en algunos teléfonos, Chrome hace de WebView.
+3. Reinicia el teléfono.
 
-| Sistema | Proveedor activo original | Resultado verificado |
-| --- | --- | --- |
-| Android 6.0 / API 23 | AOSP `com.android.webview` 44.0.2403.119 | Motor compartido listo, decodificación EJS y creación de tokens correctas, reproducción SABR en movimiento verificada. |
-| Android 7.0 / API 24 | AOSP `com.android.webview` 52.0.2743.100 | Reproducción SABR en movimiento verificada sin instalar Chrome. |
-| Android 8.1 / API 27 | AOSP `com.android.webview` 61.0.3163.98 | Proveedor seleccionado por Android y reproducción SABR en movimiento verificada. |
+En un teléfono sin Play Store, WebView llega con las actualizaciones del sistema.
+Instala la última que ofrezca tu teléfono o tu ROM.
 
-Son resultados de reproducción de extremo a extremo, no pruebas que terminaron
-después de cargar el inicio, una miniatura o la página del vídeo.
+No descargues un WebView de un sitio desconocido. Android solo acepta los que el
+fabricante permitió, y un archivo cualquiera no cambia nada.
 
-<div class="screenshot-callout" role="img" aria-label="Reproducción de YouTube en PipePipe en Android 6 con la WebView 44 original">
-  <img src="/screenshots/pipepipe-playback-5.5.0-android6-webview44.png" alt="Reproducción de YouTube en PipePipe en Android 6 con WebView 44">
+## Ver qué WebView usa Android
+
+1. Abre los ajustes de Android y busca **Implementación de WebView**. Si no aparece
+   nada, activa antes las opciones de desarrollador: en **Acerca del teléfono**, toca
+   siete veces **Número de compilación**.
+2. Comprueba que hay una línea seleccionada. Anota su nombre y su versión completa.
+3. Si hay varias líneas, elige otra y reinicia PipePipe.
+
+![Pantalla Implementación de WebView de Android](/screenshots/android-webview-provider-api36.png)
+
+*El nombre y la versión son ejemplos; los tuyos serán distintos.*
+
+Si no hay ninguna línea seleccionada, o la lista está vacía, WebView está desactivado.
+Abre los ajustes de Android, luego **Aplicaciones**, muestra las del sistema y activa
+**Android System WebView**.
+
+## Teléfonos antiguos y teléfonos sin Google
+
+PipePipe necesita Android 7.0 o posterior, pero no un WebView reciente, ni ningún
+servicio de Google. Reprodujimos vídeos de YouTube en sistemas limpios, sin Play Store
+ni Chrome, con el WebView original:
+
+| Sistema | WebView |
+| --- | --- |
+| Android 7.0 | 52.0.2743.100 |
+| Android 8.1 | 61.0.3163.98 |
+
+::: details Ver las dos pruebas
+<div class="screenshot-callout" role="img" aria-label="Reproducción de YouTube en PipePipe en Android 7 con la WebView 52 original">
+  <img src="/screenshots/pipepipe-playback-5.5.0-android7-webview52.png" alt="Reproducción de YouTube en PipePipe en Android 7 con WebView 52">
   <svg viewBox="0 0 1080 960" aria-hidden="true">
     <rect class="callout-box" x="12" y="66" width="1056" height="608" rx="28" />
     <path class="callout-arrow" d="M 920 770 L 990 692 M 950 706 L 990 692 L 980 734" />
@@ -116,249 +82,36 @@ después de cargar el inicio, una miniatura o la página del vídeo.
   </svg>
 </div>
 
-*Android 6/API 23 · WebView AOSP 44 original · sin servicios de Google. **1** resalta un fotograma real del vídeo en movimiento.*
-
-<div class="screenshot-callout" role="img" aria-label="Reproducción de YouTube en PipePipe en Android 7 con la WebView 52 original">
-  <img src="/screenshots/pipepipe-playback-5.5.0-android7-webview52.png" alt="Reproducción de YouTube en PipePipe en Android 7 con WebView 52">
-  <svg viewBox="0 0 1080 960" aria-hidden="true">
-    <rect class="callout-box" x="12" y="66" width="1056" height="608" rx="28" />
-    <path class="callout-arrow" d="M 920 770 L 990 692 M 950 706 L 990 692 L 980 734" />
-    <circle class="callout-number" cx="920" cy="770" r="42" /><text x="920" y="770">2</text>
-  </svg>
-</div>
-
-*Android 7/API 24 · WebView AOSP 52 original · sin Chrome ni servicios de Google. **2** resalta la reproducción en movimiento.*
+*Android 7.0 con su WebView original.*
 
 <div class="screenshot-callout" role="img" aria-label="Reproducción de YouTube en PipePipe en Android 8.1 con la WebView 61 original">
   <img src="/screenshots/pipepipe-playback-5.5.0-android8-webview61.png" alt="Reproducción de YouTube en PipePipe en Android 8.1 con WebView 61">
   <svg viewBox="0 0 1080 960" aria-hidden="true">
     <rect class="callout-box" x="12" y="66" width="1056" height="608" rx="28" />
     <path class="callout-arrow" d="M 920 770 L 990 692 M 950 706 L 990 692 L 980 734" />
-    <circle class="callout-number" cx="920" cy="770" r="42" /><text x="920" y="770">3</text>
+    <circle class="callout-number" cx="920" cy="770" r="42" /><text x="920" y="770">1</text>
   </svg>
 </div>
 
-*Android 8.1/API 27 · WebView AOSP 61 original · sin Chrome ni servicios de Google. **3** resalta la reproducción en movimiento.*
-
-::: details Por qué las capturas antiguas exigían actualizar WebView
-Una versión antigua de PipePipe rechazaba, antes de la reproducción, los proveedores
-con una versión principal inferior a 80. En los mismos sistemas limpios, las
-WebView 44, 52 y 61 mostraban por tanto el mensaje exacto **WebView no disponible**,
-aunque los inicios seguían cargando.
-
-Nuestras pruebas controladas anteriores lograron que esa versión reprodujera el
-vídeo tras integrar WebView 119 en Android 7 y WebView 131 en Android 8 como
-proveedores de confianza de la ROM. Esas sustituciones de proveedor ya no son
-necesarias con la ruta de compatibilidad actualizada.
-
-![Antiguo error de versión de WebView de PipePipe en Android 8.1](/screenshots/pipepipe-webview-unavailable-5.2.3-android8.png)
+*Android 8.1 con su WebView original.*
 :::
 
-### Comprobación visual si el error continúa
+Un WebView antiguo ya no recibe correcciones de seguridad. Le basta a PipePipe, pero
+evita navegar por la web con él.
 
-Si una versión actualizada todavía informa que WebView no está
-disponible, abre **Opciones para desarrolladores → Implementación de WebView**.
-Deben verse el botón seleccionado y la versión completa. Instalar un APK no es
-suficiente.
+Un WebView demasiado reciente para el sistema puede fallar: la versión 138, por
+ejemplo, se instala en Android 8.1 pero no arranca. Prefiere el que ofrece tu sistema.
 
-<div class="screenshot-callout" role="img" aria-label="Pantalla de implementación WebView de Android 8.1 con la WebView 61 original seleccionada">
-  <img src="/screenshots/android8-webview-provider-61.png" alt="Pantalla de implementación WebView de Android 8.1 con Android System WebView 61 seleccionada">
-  <svg viewBox="0 0 1080 1920" aria-hidden="true">
-    <rect class="callout-box" x="18" y="240" width="1044" height="218" rx="28" />
-    <path class="callout-arrow" d="M 820 555 L 980 460 M 930 462 L 980 460 L 955 505" />
-    <circle class="callout-number" cx="820" cy="555" r="42" /><text x="820" y="555">4</text>
-  </svg>
-</div>
+## Informar de un problema de WebView
 
-*Android 8.1/API 27 · WebView AOSP 61 original · sin servicios de Google. **4** resalta el proveedor seleccionado y su versión completa. La captura de Android 8 anterior verifica que este mismo proveedor funcionó realmente.*
+Adjunta el informe de error y añade:
 
-Después cierra PipePipe por completo, vuelve a abrirlo y reproduce un vídeo
-público de YouTube. Cargar el inicio o una miniatura no prueba por sí solo la
-ruta completa de EJS, BotGuard, tokens y SABR.
-
-### Un proveedor seleccionado puede seguir siendo incompatible
-
-También probamos Cromite SystemWebView 138.0.7204.169 porque Chrome 138 es la
-[última familia Chrome compatible con Android 8 y 9](https://support.google.com/chrome/thread/352616098/sunsetting-chrome-support-for-android-8-0-oreo-and-android-9-0-pie?hl=en-GB).
-Su manifiesto declara la API 26 como mínima y Android 8.1 lo seleccionó, pero el
-proveedor falló durante la inicialización porque `android.webkit.PacProcessor`
-no existe en ese sistema. PipePipe recibió una WebView inutilizable. Por eso
-esta versión **no** aparece abajo como descarga funcional para Android 8.
-
-<div class="screenshot-callout" role="img" aria-label="Cromite WebView 138 seleccionada en Android 8.1 pese a su incompatibilidad en tiempo de ejecución">
-  <img src="/screenshots/android8-webview-provider-138-incompatible.png" alt="Android 8.1 mostrando Android System WebView 138 como proveedor seleccionado">
-  <svg viewBox="0 0 720 1280" aria-hidden="true">
-    <rect class="callout-box" x="24" y="158" width="672" height="150" rx="20" />
-    <path class="callout-arrow" d="M 610 360 L 654 286 M 620 300 L 654 286 L 650 322" />
-    <circle class="callout-number" cx="610" cy="360" r="30" /><text x="610" y="360">6</text>
-  </svg>
-</div>
-
-*Captura de diagnóstico: Android 8.1 aceptó WebView 138 en la lista. **6** muestra por qué el botón seleccionado es una prueba necesaria, pero no garantiza la compatibilidad.*
-
-<div class="screenshot-callout" role="img" aria-label="Fallo de renderizado WebView tras seleccionar WebView 138 incompatible en Android 8.1">
-  <img src="/screenshots/android8-webview-provider-138-failed.png" alt="Superficie de renderizado WebView fallida en Android 8.1 con WebView 138 incompatible">
-  <svg viewBox="0 0 720 1280" aria-hidden="true">
-    <rect class="callout-box" x="238" y="126" width="244" height="270" rx="24" />
-    <path class="callout-arrow" d="M 580 430 L 488 370 M 514 372 L 488 370 L 500 394" />
-    <circle class="callout-number" cx="580" cy="430" r="30" /><text x="580" y="430">7</text>
-  </svg>
-</div>
-
-*Captura de diagnóstico: superficie WebView fallida después del error de inicialización. **7** no es una página de error propia de PipePipe; el registro de Android identifica la clase de sistema ausente.*
-
-Las pruebas establecen tres hechos diferentes:
-
-1. PipePipe no necesita Google Play Services ni Chrome para la reproducción SABR local.
-2. El código de compatibilidad de PipePipe, no la sustitución del proveedor, hizo utilizables de nuevo las WebView 44, 52 y 61.
-3. Android todavía decide qué paquete WebView está autorizado y activo. Instalar un APK que nunca se convierte en el proveedor seleccionado no cambia nada. Chromium documenta el registro de proveedores como tarea de integración del sistema en su [guía de integración de WebView en AOSP](https://chromium.googlesource.com/chromium/src/+/HEAD/android_webview/docs/aosp-system-integration.md).
-
-::: warning La compatibilidad de reproducción no es una actualización de seguridad
-Los proveedores originales probados arriba son antiguos y ya no reciben los
-parches de seguridad de Chromium. Que PipePipe haga compatible su JavaScript
-local no convierte WebView en una opción segura para navegación normal o
-contenido no fiable. Prefiere una ROM mantenida y su canal de actualización
-compatible cuando exista.
-:::
-
-::: details Artefactos históricos de proveedores para responsables de ROM
-Esta sección documenta ensayos de proveedores con versiones antiguas de
-PipePipe. No es necesaria con la ruta de compatibilidad actualizada. Estos enlaces están fijados a
-las versiones o commits archivados examinados
-aquí. **No** son actualizaciones universales de un solo toque. En las imágenes
-AOSP limpias, la instalación normal de los paquetes probados en Android 7,
-Android 8 y Cromite fue rechazada con `INSTALL_FAILED_UPDATE_INCOMPATIBLE`
-porque su firma no coincidía con la del proveedor de la ROM. Usa solo un
-artefacto y un procedimiento de firma o actualización admitidos expresamente
-por tu ROM.
-
-- **Android 6 / API 23, inspeccionado pero sin prueba de reproducción:**
-  Bromite SystemWebView 106.0.5249.163 para
-  [ARM](https://github.com/bromite/bromite/releases/download/106.0.5249.163/arm_SystemWebView.apk),
-  [ARM64](https://github.com/bromite/bromite/releases/download/106.0.5249.163/arm64_SystemWebView.apk),
-  [x86](https://github.com/bromite/bromite/releases/download/106.0.5249.163/x86_SystemWebView.apk) o
-  [x86_64](https://github.com/bromite/bromite/releases/download/106.0.5249.163/x64_SystemWebView.apk).
-  Consulta la [página de la versión](https://github.com/bromite/bromite/releases/tag/106.0.5249.163)
-  y las [sumas de comprobación oficiales](https://github.com/bromite/bromite/releases/download/106.0.5249.163/brm_106.0.5249.163.sha256.txt).
-  Su paquete es `org.bromite.webview`; la ROM debe permitir y confiar en ese
-  proveedor. Bromite está archivado y esta versión ya no es segura.
-- **Android 7 / API 24, reproducción probada:** AOSP Chromium WebView
-  119.0.6045.141 para
-  [ARM](https://android.googlesource.com/platform/external/chromium-webview/+archive/aca588a17000289da9b228d94cc82bd751f91f85/prebuilt/arm.tar.gz),
-  [ARM64](https://android.googlesource.com/platform/external/chromium-webview/+archive/aca588a17000289da9b228d94cc82bd751f91f85/prebuilt/arm64.tar.gz),
-  [x86](https://android.googlesource.com/platform/external/chromium-webview/+archive/aca588a17000289da9b228d94cc82bd751f91f85/prebuilt/x86.tar.gz) o
-  [x86_64](https://android.googlesource.com/platform/external/chromium-webview/+archive/aca588a17000289da9b228d94cc82bd751f91f85/prebuilt/x86_64.tar.gz).
-  Cada archivo AOSP oficial contiene `webview.apk`; el
-  [commit de integración](https://android.googlesource.com/platform/external/chromium-webview/+/aca588a17000289da9b228d94cc82bd751f91f85)
-  registra `sdkVersion=24` y todos los metadatos del paquete.
-- **Android 8/9 / API 26 a 28, reproducción probada en API 27:** Mulch WebView
-  131.0.6778.200 para ARM/ARM64 y 131.0.6778.81 para x86/x86_64:
-  [ARM](https://gitlab.com/divested-mobile/mulch/-/raw/c4c5b73fa5a599fbc61568c5ce0d2cc6d33ad4f2/prebuilt/arm/webview.apk?inline=false),
-  [ARM64](https://gitlab.com/divested-mobile/mulch/-/raw/c4c5b73fa5a599fbc61568c5ce0d2cc6d33ad4f2/prebuilt/arm64/webview.apk?inline=false),
-  [x86](https://gitlab.com/divested-mobile/mulch/-/raw/c4c5b73fa5a599fbc61568c5ce0d2cc6d33ad4f2/prebuilt/x86/webview.apk?inline=false) o
-  [x86_64](https://gitlab.com/divested-mobile/mulch/-/raw/c4c5b73fa5a599fbc61568c5ce0d2cc6d33ad4f2/prebuilt/x86_64/webview.apk?inline=false).
-  El [commit fijado de Mulch](https://gitlab.com/divested-mobile/mulch/-/tree/c4c5b73fa5a599fbc61568c5ce0d2cc6d33ad4f2)
-  está archivado y está destinado expresamente a integrarse en un OS, no a una
-  instalación APK normal.
-
-Para identificar la arquitectura del OS, usa
-`adb shell getprop ro.product.cpu.abi`. `armeabi-v7a` corresponde a ARM,
-`arm64-v8a` a ARM64, y las dos opciones x86 interesan sobre todo a dispositivos
-poco habituales y entornos Android virtualizados. Un procesador de 64 bits
-puede ejecutar un Android de 32 bits, así que usa la ABI que indique el OS.
-:::
-
-Si un proveedor alternativo se instala pero no aparece en **Implementación de WebView**, no está activo. Reinstalarlo no cambiará la lista de proveedores permitidos ni la política de firmas de la ROM. Informa la versión de Android, ROM, paquete y versión instalados, proveedor activo y resultado exacto del instalador.
-
-::: details Android 8 rooteado: qué puede corregir root y qué no
-En una imagen de prueba rooteada con Android 8.0/API 26 reproducimos el estado
-exacto en el que el paquete Mulch se instala correctamente, pero no aparece en
-**Implementación de WebView**. Android conocía el APK, pero su servicio WebView
-no consideraba `us.spotco.mulch_wv` un proveedor permitido.
-
-Un overlay de recursos del framework que añadía el paquete Mulch y su certificado
-de firma oficial cambió el resultado. Tras reiniciar, Android mostró Mulch y
-`dumpsys webviewupdate` lo marcó como proveedor válido y actual. Compilaciones x86
-correctamente empaquetadas de Mulch 119 y 131 pudieron renderizar después una
-página HTTPS real en API 26. También verificamos que el certificado permitido
-por el overlay coincide exactamente con los APK oficiales Mulch ARM y ARM64.
-
-Esto valida el mecanismo de registro del proveedor, no todos los teléfonos
-rooteados. El emulador Android de este host x86_64 no puede arrancar la imagen
-ARM64, por lo que aquí no se ejecutó la combinación Sony/ARM exacta. La versión
-antigua de PipePipe inicializó su WebView compartida en API 26, pero la extracción del flujo de
-YouTube probado no terminó; esta ejecución **no** se presenta como una prueba de
-reproducción superada en API 26. El resultado de reproducción en API 27 descrito
-arriba sigue siendo la prueba completa verificada.
-
-Recoge estos diagnósticos de solo lectura antes de modificar el sistema:
-
-```sh
-adb shell getprop ro.product.cpu.abi
-adb shell pm path us.spotco.mulch_wv
-adb shell dumpsys webviewupdate
+```text
+Versión de PipePipe:
+Versión de Android y dispositivo, o nombre de la ROM:
+Nombre y versión completa del WebView:
+¿Funciona Reintentar? ¿Con sesión de YouTube o sin ella?
 ```
 
-- Una ruta de Mulch bajo `/data/app/` sin una entrada `us.spotco.mulch_wv` en
-  **WebView packages** reproduce el problema de la lista de proveedores.
-- `Valid package us.spotco.mulch_wv` junto con el mismo **Current WebView
-  package** demuestra que Android lo aceptó y seleccionó.
-- Un proveedor válido y actual seguido de un fallo en PipePipe requiere el log
-  de la aplicación; la selección no demuestra por sí sola JavaScript o vídeo.
-
-[Open WebView](https://github.com/Magisk-Modules-Alt-Repo/open_webview) es una
-implementación de referencia del overlay Magisk necesario y declara soporte para
-API 26/27. Trátalo como referencia para usuarios expertos, no como una
-actualización rutinaria: consulta su
-[página de releases](https://github.com/Magisk-Modules-Alt-Repo/open_webview/releases)
-para conocer el estado actual. No actualiza automáticamente el proveedor y
-Mulch está archivado. Haz una copia completa del estado de arranque y del sistema y sigue la ruta de recuperación
-específica de la ROM; un reemplazo genérico puede eliminar todas las WebView
-funcionales o impedir el arranque.
-:::
-
-## No confundas estos fallos
-
-| Lo que ves | Lo que establece | Siguiente acción |
-| --- | --- | --- |
-| Mensaje exacto que exige una versión **superior a 80** | La app instalada quizá aún aplica el antiguo bloqueo por versión. | Actualiza PipePipe antes de sustituir el proveedor del sistema. |
-| Mensaje que exige la versión 80 después de actualizar | El texto genérico de WebView no indica qué comprobación falló. | Comprueba **Implementación de WebView** y después informa los datos del proveedor y el registro. |
-| **No hay ningún proveedor Android WebView disponible** o falla la inicialización del motor | Android no ofreció un proveedor, o el proveedor seleccionado no pudo iniciarse. | Comprueba **Implementación de WebView** y después informa los datos del proveedor y el registro. |
-| `Source error`, buffering o reproducción detenida | No demuestra que WebView sea la causa. Pueden intervenir SABR, red, cuenta o reproductor. | Actualiza PipePipe y adjunta el informe de error generado. |
-| `AntiBotException: Sign in to confirm you're not a bot` | Restricción de YouTube, red o autenticación. | Consulta [Reproducción, red e inicio de sesión](./youtube-playback). |
-| La búsqueda no devuelve resultados | Problema independiente del extractor o la búsqueda. | Abre un informe separado con servicio, país, endpoint y estado de VPN. |
-
-Que otra aplicación funcione en el mismo dispositivo no demuestra que el
-proveedor WebView seleccionado por Android funcione. Las aplicaciones pueden
-usar otros clientes de YouTube, endpoints o servicios remotos. PipePipe ejecuta
-EJS y la atestación localmente; su código de compatibilidad adapta el
-JavaScript a proveedores antiguos.
-
-## Si WebView sigue sin estar disponible
-
-1. Actualiza PipePipe desde [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases).
-   Las versiones antiguas pueden aplicar el límite 80; las actuales pueden
-   mostrar el mismo mensaje genérico si Android no proporciona un motor
-   funcional.
-2. Confirma de nuevo el proveedor activo en **Implementación de WebView**; instalar Chrome o Android System WebView no basta si Android no lo ha seleccionado.
-3. Si el proveedor está bloqueado por el fabricante o no se puede cambiar, no supongas que un proveedor descargado arbitrariamente es compatible. Mantén una ruta de actualización de sistema/WebView compatible y mantenida.
-4. Envía un informe de bug con la información siguiente.
-
-La antigüedad del proveedor ya no decide por sí sola. PipePipe necesita el
-registro para distinguir un proveedor ausente, un fallo al inicializar el motor
-y un error posterior de YouTube o SABR.
-
-## Contenido de un informe de bug
-
-Abre un **informe de bug**, no una petición de función, e incluye:
-
-- versión de PipePipe y fuente de instalación;
-- versión de Android y modelo del dispositivo;
-- nombre de paquete y versión completa del proveedor WebView;
-- endpoint de extracción de YouTube seleccionado;
-- estado de sesión de YouTube, país de red y estado de VPN/proxy;
-- una URL afectada y hora de la prueba;
-- el informe de error o crash log generado por PipePipe;
-- una captura de **Implementación de WebView** si el proveedor no está disponible o está bloqueado.
-
-Mantén los síntomas no relacionados, especialmente los problemas de búsqueda, en una issue independiente. Los dos informes necesitan evidencias distintas y sus causas pueden ser independientes.
+Los desarrolladores encontrarán los detalles en
+[Atestación](/es/developer-guide/sabr-attestation).
