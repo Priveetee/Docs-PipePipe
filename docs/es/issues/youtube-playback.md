@@ -1,20 +1,83 @@
 # Reproducción YouTube, red e inicio de sesión
 
-YouTube cambia sus peticiones y PipePipe adapta sus rutas de extracción.
-Consulta [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases)
-antes de diagnosticar e indica en el informe qué build tienes instalada. Si una
-issue pide probar una versión preliminar concreta, usa esa y dilo; no supongas
-que una beta antigua se comporta como la app actual.
+Busca primero tu mensaje en este esquema. Cada caso tiene su sección más abajo.
+
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/playback-help.svg-->
+</div>
+
+## Primeros pasos
+
+1. **Actualiza PipePipe.** YouTube cambia a menudo, y una actualización
+   corrige la mayoría de los fallos. Compara tu versión con
+   [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases).
+2. Toca **Reintentar** una vez. Algunos fallos duran un solo intento.
+3. Cierra PipePipe por completo y ábrelo de nuevo.
+4. Prueba otro vídeo. Si solo falla uno, ve a
+   [Falla un vídeo](#falla-un-video-o-unos-pocos-mientras-los-demas-funcionan).
+
+| Lo que ves | Dónde mirar |
+| --- | --- |
+| YouTube "está limitando las peticiones desde tu red" o "marcó las peticiones desde tu red como inusuales" | [YouTube limita tu red](#youtube-limita-tu-red) |
+| "Sign in to confirm you're not a bot", `AntiBotException`, "got HTML, expected JSON" | [YouTube limita tu red](#youtube-limita-tu-red) |
+| **Error de red** en todos los vídeos | [Filtrado DNS](#fallan-todos-los-videos-de-youtube-comprueba-el-filtrado-dns) |
+| Una cuenta atrás antes del vídeo | [Aparece una cuenta atrás](#aparece-una-cuenta-atras-antes-del-video) |
+| La reproducción se detiene hacia 0:59 | [La reproducción se detiene con un 403](#la-reproduccion-se-detiene-hacia-el-minuto-1-con-un-403) |
+| "Could not get any stream" en todos los vídeos | [YouTube cambió su cifrado](#could-not-get-any-stream-en-todos-los-videos) |
+| "Error de WebView. Por favor, inténtalo de nuevo." | [WebView](./webview) |
+
+## YouTube limita tu red
+
+YouTube decide a veces que las peticiones que salen de tu conexión parecen las de un
+robot. Puede afectar a toda una calle o a todos los usuarios de una VPN. No es un
+defecto de PipePipe, y reinstalar la aplicación no cambia nada.
+
+<div class="screenshot-callout" role="img" aria-label="Pantalla que dice que YouTube marcó la red, con los botones Iniciar sesión, Reintentar y Reportar numerados">
+  <img src="/screenshots/pipepipe-network-flagged-5.6.2-api36.png" alt="Mensaje de PipePipe cuando YouTube marca tu red">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="395" y="1170" width="290" height="130" rx="28" />
+    <circle class="callout-number" cx="740" cy="1235" r="42" /><text x="740" y="1235">1</text>
+    <rect class="callout-box" x="395" y="1313" width="290" height="130" rx="28" />
+    <circle class="callout-number" cx="740" cy="1378" r="42" /><text x="740" y="1378">2</text>
+    <rect class="callout-box" x="395" y="1456" width="290" height="130" rx="28" />
+    <circle class="callout-number" cx="740" cy="1521" r="42" /><text x="740" y="1521">3</text>
+  </svg>
+</div>
+
+***1** inicia tu sesión en YouTube. **2** lo intenta de nuevo. **3** abre el informe
+de error.*
+
+Prueba, en este orden:
+
+1. Espera unos minutos y toca **Reintentar**. El límite suele ser temporal.
+2. **Cambia de red.** Pasa del Wi-Fi a los datos móviles, o al revés. Si usas una
+   VPN, elige otro servidor o desactívala.
+3. Si PipePipe muestra **Verificar**, tócalo y completa la comprobación que pide
+   YouTube.
+4. Si nada ayuda, toca **Iniciar sesión**. YouTube acepta más peticiones de una
+   cuenta. Lee antes
+   [¿Necesitas una cuenta?](./accounts-and-services#necesitas-una-cuenta), porque
+   tiene inconvenientes.
+
+Si el mensaje apareció después de dejar un vídeo abierto durante horas, basta con
+reiniciar PipePipe.
+
+Las versiones antiguas mostraban el mismo problema como "Sign in to confirm you're
+not a bot", `AntiBotException` o "got HTML, expected JSON". Actualiza para tener el
+mensaje claro y los botones.
 
 ## Fallan todos los vídeos de YouTube: comprueba el filtrado DNS
 
-Si todos los vídeos públicos de YouTube fallan casi de inmediato, consulta el
-informe generado por PipePipe antes de cambiar el endpoint de extracción,
-reinstalar la aplicación o actualizar WebView.
+Un bloqueador de anuncios, un DNS privado, una VPN o tu router pueden bloquear una
+dirección que PipePipe necesita. Entonces todos los vídeos de YouTube fallan casi de
+inmediato, mientras los demás servicios funcionan.
 
-### Paso 1: confirma la firma DNS
+### Paso 1: comprueba que la causa es un filtro
 
-Si PipePipe muestra **Network error**, pulsa **REPORT**:
+La prueba rápida: desactiva el Wi-Fi y abre el mismo vídeo con los datos móviles. Si
+se reproduce, el filtro está en tu red Wi-Fi. Si no, mira el informe de error.
+
+En la pantalla de error, toca **Reportar** (**Report**):
 
 <div class="screenshot-callout" role="img" aria-label="Botón Report resaltado en la pantalla Network error de PipePipe">
   <img src="/screenshots/pipepipe-network-error-5.5.0-api36.png" alt="Pantalla Network error de PipePipe con los botones Report y Retry">
@@ -25,8 +88,7 @@ Si PipePipe muestra **Network error**, pulsa **REPORT**:
   </svg>
 </div>
 
-En la página **Error report**, pulsa el icono de compartir para copiar el texto
-generado en una nota local y busca dentro de ese texto:
+En la página siguiente, toca el icono de compartir y copia el texto en una nota:
 
 <div class="screenshot-callout" role="img" aria-label="Botón de compartir resaltado en la pantalla Error report de PipePipe">
   <img src="/screenshots/pipepipe-error-report-5.5.0-api36.png" alt="Pantalla Error report de PipePipe con el botón de compartir">
@@ -37,12 +99,8 @@ generado en una nota local y busca dentro de ese texto:
   </svg>
 </div>
 
-*Capturas de referencia en Android 16. El fallo de red controlado solo sirve
-para localizar los botones; usa el texto de tu propio informe para el
-diagnóstico.*
-
-Busca `googleapis.com` y `google.com` en el informe. Estas formas identifican un
-bloqueo DNS o de red local:
+Busca `googleapis.com` y `google.com` en ese texto. Si ves una de estas formas, un
+filtro está bloqueando la dirección:
 
 ```text
 jnn-pa.googleapis.com/0.0.0.0:443
@@ -50,28 +108,22 @@ jnn-pa.googleapis.com/127.0.0.1:443
 localhost/127.0.0.1:...
 ```
 
-::: warning La petición nunca llegó a Google
-`0.0.0.0`, `127.0.0.1` y `localhost` apuntan al propio dispositivo en vez de al
-servicio real. PipePipe no puede evitar esa redirección cambiando de endpoint.
-:::
-
-![Cómo el filtrado DNS detiene la reproducción de YouTube](/diagrams/dns-filtering.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/es/dns-filtering.svg-->
+</div>
 
 ### Paso 2: encuentra el filtro responsable
 
-Comprueba estas capas una por una:
+Comprueba estos lugares uno por uno:
 
-1. **DNS privado de Android:** abre **Ajustes → Redes e Internet → DNS
-   privado**. En Samsung, la ruta habitual es **Ajustes → Conexiones → Más
-   ajustes de conexión → DNS privado**. Anota el proveedor seleccionado y
-   consulta su panel o registro de consultas.
-2. **VPN o filtro local:** revisa el registro de peticiones bloqueadas de la
-   VPN, bloqueador de anuncios, cortafuegos o aplicación DNS mientras vuelves a
-   probar el vídeo.
-3. **Router o DNS autoalojado:** revisa el registro y la lista de permitidos del
-   router, Pi-hole, AdGuard Home, NextDNS o servicio equivalente.
-4. **Dispositivo rooteado o ROM personalizada:** comprueba si el archivo hosts
-   redirige un dominio necesario a `0.0.0.0` o `127.0.0.1`.
+1. **El DNS privado de Android.** Abre los ajustes de Android y luego **Redes e
+   Internet > DNS privado**. En Samsung: **Conexiones > Más ajustes de conexión >
+   DNS privado**.
+2. **Una VPN, un bloqueador de anuncios o un cortafuegos** instalado en el
+   dispositivo. Mira su lista de peticiones bloqueadas.
+3. **El router**, o un servicio como Pi-hole, AdGuard Home o NextDNS. Mira su
+   registro.
+4. **El archivo hosts**, si tu dispositivo está rooteado.
 
 <div class="screenshot-callout" role="img" aria-label="Fila DNS privado resaltada en los ajustes de Redes e Internet de Android">
   <img src="/screenshots/android-network-private-dns-api36.png" alt="Ajustes de Redes e Internet de Android con la fila DNS privado">
@@ -93,238 +145,137 @@ Comprueba estas capas una por una:
   </svg>
 </div>
 
-**4.** Anota el modo o proveedor activo. Si está seleccionado un nombre de host
-de proveedor, abre el panel y el registro de consultas de ese servicio. El modo
-**Automatic** no descarta un filtro en el router o en otra parte de la red.
+**4.** Elige el modo automático para la prueba. Si los vídeos se reproducen, el
+servicio escrito en esta ventana los estaba bloqueando.
 
-*Las capturas muestran Android 16 en inglés. Los nombres y las rutas pueden
-variar según el fabricante.*
+### Paso 3: permite las direcciones necesarias
 
-### Paso 3: permite las familias de dominios necesarias
+En el filtro que encontraste, añade estas dos direcciones **y todos sus
+subdominios** a la lista de direcciones permitidas:
 
-PipePipe necesita actualmente:
+- `googleapis.com`
+- `google.com`
 
-- `googleapis.com` y todos sus subdominios, incluidos
-  `jnn-pa.googleapis.com` y `youtubei.googleapis.com`;
-- `google.com` y todos sus subdominios.
+Algunas herramientas esperan `*.googleapis.com`. No hace falta desactivar el resto
+del filtrado. PipePipe usa estas direcciones para obtener la prueba que YouTube pide
+antes de enviar el vídeo; no necesita los servicios de Google Play.
 
-Añade ambas familias a la lista de permitidos del componente encontrado en el
-paso 2. La sintaxis depende de la herramienta: puede usar el dominio base, un
-comodín como `*.googleapis.com` o su propia regla. Configura esta lista en lugar
-de desactivar permanentemente todo el filtrado. Permitir solo el host visible
-hoy puede no cubrir otro host que YouTube use más adelante.
+### Paso 4: comprueba que funciona
 
-::: info Por qué PipePipe necesita estas direcciones
-El cliente actual contacta con `jnn-pa.googleapis.com` para preparar la prueba
-necesaria para la reproducción protegida, mientras que el extractor usa
-`youtubei.googleapis.com` para solicitar información de YouTube. Si el DNS
-devuelve cualquiera de estas direcciones al teléfono, el intercambio se detiene
-antes de la reproducción. Esto **no** requiere los servicios de Google Play.
-:::
+1. Activa y desactiva el modo avión, para olvidar las respuestas antiguas.
+2. Cierra PipePipe por completo, ábrelo y reproduce el mismo vídeo.
 
-### Paso 4: vuelve a conectarte y verifica la solución
+El mantenedor guarda la lista de direcciones necesarias en
+[#2757](https://github.com/InfinityLoop1308/PipePipe/issues/2757).
 
-1. Vuelve a conectar el Wi-Fi o activa brevemente el modo avión para descartar
-   resultados DNS antiguos.
-2. Fuerza la detención de PipePipe y vuelve a abrirlo.
-3. Reintenta el mismo vídeo público.
-4. Genera un informe nuevo y confirma que el host necesario ya no resuelve a
-   `0.0.0.0`, `127.0.0.1` o `localhost`.
+### Wi-Fi público, escuela o trabajo
 
-Una prueba temporal con datos móviles u otra red sin filtros puede confirmar el
-diagnóstico. No es una recomendación para dejar desactivada la protección.
+Algunas redes bloquean YouTube por completo. No puedes cambiar su filtro: usa los
+datos móviles, o una VPN que lleve todo el tráfico del teléfono.
 
-El aviso fijado [#2757](https://github.com/InfinityLoop1308/PipePipe/issues/2757)
-documenta las familias de dominios necesarias. En
-[#2712](https://github.com/InfinityLoop1308/PipePipe/issues/2712), permitir
-`jnn-pa.googleapis.com` restauró la reproducción.
-[#2750](https://github.com/InfinityLoop1308/PipePipe/issues/2750) contiene la
-misma firma `0.0.0.0`/localhost.
+### "Unable to resolve host" o tiempo agotado
 
-### Si el informe muestra una dirección pública real
+Tu conexión se cortó un momento. Comprueba que se abre una página web y toca
+**Reintentar**. Si se repite en una sola red, reinicia el router.
 
-Un error `ENETUNREACH`, un tiempo de espera agotado o un fallo de conexión a una
-IP pública real es distinto: el DNS no redirigió el host localmente. Continúa
-con la prueba de red controlada de abajo y anota VPN, ISP, país, endpoint y error
-exacto en vez de añadir excepciones DNS no relacionadas.
+## Aparece una cuenta atrás antes del vídeo
 
-## `AntiBotException`
+YouTube hace esperar a veces a PipePipe antes de enviar el vídeo. PipePipe muestra
+los segundos que faltan y la reproducción empieza sola. La espera puede durar unos
+segundos o llegar hasta medio minuto aproximadamente.
 
-`Sign in to confirm you're not a bot` significa que YouTube restringe una petición anónima. No es una petición de actualizar WebView. Prueba una vez más; si el mensaje apareció tras una sesión inactiva mucho tiempo (por ejemplo, un vídeo abierto toda la noche en modo avión), reinicia PipePipe o borra su caché primero: en [#3020](https://github.com/InfinityLoop1308/PipePipe/issues/3020) el mantenedor explicó que ese caso no es un bloqueo y que vuelve a reproducir tras un reinicio. Si el mensaje sigue en todos los vídeos, prueba otra red o salida VPN; en la misma issue, una persona solo se libró de él cambiando de IP. Anota el endpoint de extracción de YouTube antes de informarlo.
+Depende de tu red, de tu cuenta y del vídeo, así que cambia de un día a otro. No hay
+nada que reparar:
 
-Usa el mismo vídeo público en cada prueba. Anota país/salida de red y si el fallo es inmediato o aparece después de algunos streams. Un resultado que cambia solo con la red es evidencia útil; no publiques IP ni datos de cuenta.
+- deja que termine la cuenta atrás: abrir el vídeo de nuevo puede reiniciarla;
+- si es larga cada vez, prueba otra red;
+- mira también [Elegir el endpoint de extracción](#elegir-el-endpoint-de-extraccion).
 
-## `Source error` o búfer
+En segundo plano, te avisa de esta espera una notificación.
 
-Estos mensajes no identifican una sola causa. Actualiza PipePipe, adjunta el informe generado e incluye URL, endpoint, sesión, país y estado de VPN/proxy. Di si falla al inicio, tras un tiempo fijo, al cambiar calidad, al volver a la app o tras seek.
+## La reproducción se detiene hacia el minuto 1 con un 403
 
-Para vídeos normales de YouTube que no son directos, **MWEB (SABR)** es la ruta
-actual de reproducción basada en sesión cuando la respuesta MWEB expone datos
-SABR. **VisionOS** es una ruta de extracción anónima separada. Probar otro
-endpoint puede ser un diagnóstico temporal; no prueba que el endpoint inicial o
-WebView sean culpables.
+El vídeo empieza bien y se detiene hacia 0:59. El informe de error contiene
+`Response code: 403` y `Endpoint: visionos`.
 
-### Falla un vídeo (o unos pocos) mientras los demás funcionan
+YouTube está retirando el acceso que PipePipe llama **VisionOS**, que se usa de forma
+predeterminada cuando no has iniciado sesión. Cámbialo:
 
-Este es un punto de partida distinto de «fallan todos los vídeos». Primero
-vuelve a probar la misma URL pública después de actualizar PipePipe y anota el
-resultado. Si el resto de YouTube funciona, no empieces reinstalando WebView ni
-cambiando el DNS.
+1. Abre **Configuraciones > Avanzado > Endpoint de extracción de YouTube**.
+2. Elige **MWEB (SABR)**. PipePipe se reinicia.
+3. Abre el vídeo de nuevo.
 
-1. Comprueba si es un directo, un Short, un vídeo restringido por edad, solo
-   para miembros o no disponible en un navegador normal. Anótalo en el informe.
-2. Abre **Ajustes → Avanzado → Endpoint de extracción de YouTube** y anota el
-   valor seleccionado. Las opciones pueden depender del build instalado y del
-   estado de sesión. Las capturas o issues antiguas pueden mencionar **Android
-   VR**; fíate de lo que aparece en tus propios ajustes.
-3. Vuelve a probar la misma URL una vez sin cambiar calidad, códec, red ni sesión.
-4. Si sigue fallando, cambia solo una variable y vuelve a probar la misma URL.
-   La comparación útil es «mismo vídeo, un cambio», no varios ajustes a la vez.
-5. Adjunta el informe generado y di si los demás vídeos públicos siguen
-   funcionando.
+La misma elección ayuda cuando un vídeo se detiene más tarde, por ejemplo después de
+uno o dos minutos, con un 403.
 
-### La reproducción se detiene hacia el minuto 1 con un 403
+Si todos los vídeos fallan después del cambio, mira el
+[filtrado DNS](#fallan-todos-los-videos-de-youtube-comprueba-el-filtrado-dns): MWEB
+necesita las direcciones que se indican allí.
 
-Este caso tiene una firma reconocible: el vídeo arranca con normalidad, se
-detiene hacia el segundo 59 con un **Source error**, y el informe contiene
-`ERROR_CODE_IO_BAD_HTTP_STATUS` con `Response code: 403`.
+## "Could not get any stream" en todos los vídeos
 
-Mira la línea `__Endpoint:__` de ese informe. Si dice `visionos`, ese endpoint
-es la causa. YouTube está retirando el cliente VisionOS: la respuesta del player
-se sigue extrayendo y sigue listando formatos, pero las peticiones de medios
-empiezan a ser rechazadas una vez que la reproducción está en marcha. No es un
-fallo de códec, WebView ni DNS.
+YouTube cambió la forma de cifrar sus vídeos y PipePipe tiene que aprender la nueva.
+Normalmente afecta a todo el mundo al mismo tiempo.
 
-Abre **Ajustes → Avanzado → Endpoint de extracción de YouTube** y selecciona
-**MWEB (SABR)**. Una instalación anónima usa VisionOS por defecto, y una sesión
-iniciada ya está limitada a MWEB: por eso el síntoma llega sobre todo a quienes
-no han iniciado sesión. Una instalación anónima también ofrece **TV (Samsung)**;
-llegó junto con un apaño que el mantenedor espera que solo dure un tiempo,
-mientras que SABR es el camino a largo plazo
-([#3007](https://github.com/InfinityLoop1308/PipePipe/issues/3007)).
+1. Actualiza PipePipe.
+2. Si aún no hay una versión nueva, prueba unas horas más tarde. PipePipe usa también
+   un servicio en línea que el mantenedor puede corregir sin actualización.
+3. Si solo ocurre de vez en cuando, basta con **Reintentar**.
 
-![Selector de endpoint YouTube con MWEB (SABR) seleccionado](/screenshots/pipepipe-endpoint-picker-mweb-5.5.0-api36.png)
+## Falla un vídeo (o unos pocos) mientras los demás funcionan
 
-*El estado al que hay que llegar: **MWEB (SABR)** seleccionado. Este cambio
-reinicia la app, así que vuelve a abrir el vídeo después.*
+- **Es un directo que no ha empezado.** PipePipe puede mostrar una página de error en
+  lugar de la página de espera. Vuelve cuando empiece el directo.
+- **Está reservado a miembros, tiene límite de edad o es privado.** Tienes que
+  [iniciar sesión](./accounts-and-services) con una cuenta que pueda verlo.
+- **Está bloqueado en tu país.** Compruébalo en un navegador.
+- **Va a saltos o la imagen está negra.** Consulta
+  [Imagen, sonido y Android Auto](./android).
 
-MWEB necesita que `googleapis.com` y `google.com` sean accesibles, porque el
-flujo del token proof-of-origin los usa. Si la reproducción sigue fallando tras
-el cambio, revisa la [sección sobre filtrado
-DNS](#fallan-todos-los-videos-de-youtube-comprueba-el-filtrado-dns) antes que
-cualquier otra cosa, y adjunta un informe nuevo que muestre el nuevo endpoint.
+Si no, toca **Reintentar** una vez y prueba otro
+[endpoint](#elegir-el-endpoint-de-extraccion) con el mismo vídeo. Si sigue fallando,
+informa del problema con su dirección.
 
-Las respuestas del mantenedor detrás de este diagnóstico están en
-[#2931](https://github.com/InfinityLoop1308/PipePipe/issues/2931),
-[#2935](https://github.com/InfinityLoop1308/PipePipe/issues/2935) y
-[#2992](https://github.com/InfinityLoop1308/PipePipe/issues/2992).
-[#3007](https://github.com/InfinityLoop1308/PipePipe/issues/3007) es un informe
-reciente con la misma firma a 0:59 y dos logs `visionos`.
+## Elegir el endpoint de extracción
 
-### Vídeos muy largos y cantidad de segmentos SABR
+Este ajuste decide cómo pide PipePipe un vídeo a YouTube. Abre **Configuraciones > Avanzado >
+Endpoint de extracción de YouTube**. Cambiarlo reinicia la aplicación.
 
-Un vídeo no deja de ser compatible solo por durar mucho. En la
-[issue #2973](https://github.com/InfinityLoop1308/PipePipe/issues/2973), un
-vídeo de 36 horas fallaba con `Invalid exact SABR segment count`: su cronología
-MWEB/SABR contenía 23.954 segmentos mientras que el límite del cliente Android
-era de 10.000. Es una comprobación del número de segmentos en el reproductor,
-no un error del decodificador ni de WebView. La
-[PR #99 de PipePipeClient](https://github.com/InfinityLoop1308/PipePipeClient/pull/99)
-documenta un cambio propuesto; consulta la issue y la PR para ver su estado
-actual y si la corrección ha llegado a una release. Un límite más alto tampoco
-puede garantizar la reproducción de todas las cronologías extremas que devuelva
-YouTube.
-
-Si aparece este error exacto, consulta la issue y las notas de release para ver
-el estado actual. Incluye en el informe la línea exacta del error, la URL y
-duración del vídeo, el build instalado, el endpoint seleccionado y la calidad.
-Otra aplicación puede usar una ruta de
-extracción de YouTube distinta; que allí funcione no demuestra que PipePipe
-recibiera los mismos datos del flujo.
-
-Un fallo aislado puede venir de la respuesta de ese vídeo o de un formato que el
-dispositivo no puede decodificar. Por sí solo no demuestra que PipePipe, WebView
-o toda la red estén rotos. Si el informe contiene `video/av01`, `MediaCodec` o
-un nombre de decodificador, consulta la [guía de
-MediaCodec](./android) como comprobación separada.
-
-::: info Opciones de endpoint
-Los nombres, la disponibilidad y los valores predeterminados pueden cambiar
-según el build, las respuestas de YouTube y el estado de sesión. Fíate del
-selector de tu app e indica exactamente lo que muestra.
-:::
-
-### Prueba de reproducción controlada
-
-1. Empieza con un vídeo público y anota endpoint.
-2. Prueba una vez en red normal sin cambiar varios ajustes.
-3. Si falla, repite una vez con el mismo vídeo y anota tiempo/posición.
-4. Si procede, cambia solo una variable —red/salida VPN, endpoint o sesión— y vuelve a probar.
-5. Adjunta informe generado y ambos resultados.
-
-Así se separa un fallo de extracción repetible de un incidente aislado de red/sesión y se evita afirmar que cinco cambios fueron la solución.
-
-## Reproducción con sesión
-
-Con MWEB, YouTube puede hacer esperar a PipePipe unos segundos antes de que
-empiece un vídeo. El mantenedor explicó que la duración de esa espera depende de
-lo probable que YouTube considere que tu conexión es un bot
-([#3007](https://github.com/InfinityLoop1308/PipePipe/issues/3007)), así que puede
-cambiar de una red a otra.
-
-La sesión se reserva para bloqueos IP, contenido de edad/miembros o traducción automática de YouTube. Sus limitaciones actuales incluyen formatos AVC, sin descarga solo audio, sin retroceso en un directo ya iniciado y extracción menos predecible. Si falla después de iniciar sesión, prueba una vez sin sesión e informa ambos resultados.
-
-No publiques cookies, tokens, correo de cuenta ni grabación del flujo de inicio. «Con sesión/sin sesión» y error visible bastan para el primer informe.
-
-## El endpoint es evidencia, no un botón mágico
-
-Un endpoint elige ruta de petición/extracción. Puede hacer aparecer o desaparecer un síntoma y debe anotarse, pero un endpoint que funciona una vez no prueba que los demás estén rotos. Indica endpoint por defecto, los probados y resultado para la misma URL. No mezcles pruebas de endpoint con una issue WebView salvo que aparezca el mensaje WebView exacto.
-
-Un endpoint también puede dejar de funcionar porque YouTube retire el cliente
-que hay detrás. Cuando eso pasa, cambiar de endpoint es la solución, no solo un
-paso de diagnóstico. VisionOS está retirándose: un informe `visionos` que se
-detiene hacia 0:59 con un 403 corresponde a **MWEB (SABR)**.
-
-<div class="screenshot-callout" role="img" aria-label="Selector de endpoint YouTube con las opciones VisionOS, TV (Samsung) y MWEB (SABR) resaltadas">
-  <img src="/screenshots/pipepipe-endpoint-picker-5.5.0-api36.png" alt="Selector de endpoint de extracción YouTube en Android 16">
+<div class="screenshot-callout" role="img" aria-label="Selector del endpoint de YouTube con sus tres opciones resaltadas">
+  <img src="/screenshots/pipepipe-endpoint-picker-5.5.0-api36.png" alt="Selector del endpoint de YouTube en Android 16">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
     <rect class="callout-box" x="55" y="1005" width="970" height="428" rx="24" />
     <circle class="callout-number" cx="1025" cy="1005" r="42" /><text x="1025" y="1005">1</text>
   </svg>
 </div>
 
-*Captura de referencia: Android 16/API 36 en una instalación anónima. **1** es
-el selector; las opciones disponibles en tu build pueden ser distintas.*
+***1** muestra las tres opciones. Con la sesión iniciada, solo está disponible MWEB.*
 
-La [issue #2686](https://github.com/InfinityLoop1308/PipePipe/issues/2686) es
-un ejemplo histórico de comparación de endpoints: el mantenedor preguntó si
-estaba seleccionado **Android VR (DASH)** y aconsejó probar **MWEB (SABR)**. En
-el selector actual esa opción ya no existe. Trátalo como evidencia histórica,
-no como la promesa de que MWEB arregle cualquier fallo de red o cuenta.
+| Opción | Cuándo usarla |
+| --- | --- |
+| **VisionOS** | Predeterminada cuando no has iniciado sesión. Empieza rápido, pero YouTube la está retirando: puede detenerse hacia 0:59. |
+| **MWEB (SABR)** | La opción más duradera, y la única con la sesión iniciada. Puede aparecer una cuenta atrás antes del vídeo. |
+| **TV (Samsung)** | Otra opción para probar cuando fallan las dos primeras. Puede dejar de funcionar algún día. |
 
-El historial de issues muestra por qué importa indicar la fase exacta. En
-[#2901](https://github.com/InfinityLoop1308/PipePipe/issues/2901), la reproducción
-se detenía al apagar la pantalla y el informe incluía un destino `UnknownHost`.
-En [#2905](https://github.com/InfinityLoop1308/PipePipe/issues/2905), la
-reproducción funcionaba pero una descarga SABR fallaba con una VPN. Son dos
-informes «YouTube/SABR», pero necesitan evidencias distintas y no deben reducirse
-a un diagnóstico genérico de WebView o DNS.
+Cambia una sola cosa cada vez y prueba siempre con el mismo vídeo.
 
-## Informe mínimo de reproducción
+## Con la sesión iniciada
+
+Una cuenta puede desbloquear una red limitada, pero trae restricciones: consulta
+[Cuentas y servicios](./accounts-and-services). Si un problema empieza justo después
+de iniciar sesión, ciérrala y prueba de nuevo.
+
+## Informar de un problema de reproducción
+
+Usa **Reportar** en la pantalla de error: el texto generado ya contiene la versión,
+el endpoint y la dirección del vídeo. Añade lo que probaste:
 
 ```text
-URL de vídeo y servicio:
-Versión PipePipe / Android:
-Endpoint antes y durante el fallo:
-Con sesión o sin sesión:
-País de red / VPN o proxy:
-Tipo de vídeo y calidad/códec seleccionados, si se muestran:
-DNS privado / bloqueador / cortafuegos y host bloqueado, si lo hay:
-Punto del fallo (inicio / tiempo / seek / calidad / volver a app):
-Mensaje visible e informe generado:
-Prueba de una variable y resultado:
+Informe de error:
+¿Se reproduce otro vídeo?
+¿Funciona con datos móviles, o sin la VPN?
+Endpoints probados:
+Cuándo se detiene (inicio, tiempo, tras un salto, al volver a la aplicación):
 ```
 
-## No confundir con WebView
-
-El mensaje exacto **WebView unavailable** tiene su [guía propia](./webview). Un WebView reciente no excluye red o SABR, y `Source error` no prueba que WebView necesite actualizarse.
+No publiques nunca tu dirección IP, una cookie ni un nombre de cuenta.
