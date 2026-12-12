@@ -10,7 +10,7 @@ export default (d) => {
     const setting = d.one({
         icon: "settings",
         fill: "yellow",
-        title: ["Your default resolution", "Votre résolution par défaut", "Su resolución predeterminada"],
+        title: ["Your default resolution", "Votre résolution par défaut", "Tu resolución predeterminada"],
         sub: [
             "One setting for the main player, another for the popup player.",
             "Un réglage pour le lecteur principal, un autre pour la fenêtre flottante.",
@@ -25,7 +25,7 @@ export default (d) => {
             sub: [
                 "If you set a limit, PipePipe does not go above it.",
                 "Si vous avez fixé une limite, PipePipe ne la dépasse pas.",
-                "Si ha puesto un límite, PipePipe no lo supera.",
+                "Si has puesto un límite, PipePipe no lo supera.",
             ],
         },
         { before: 34 }
@@ -38,7 +38,7 @@ export default (d) => {
             sub: [
                 "Formats you turned off are left out.",
                 "Les formats que vous avez désactivés sont écartés.",
-                "Los formatos que ha desactivado quedan fuera.",
+                "Los formatos que has desactivado quedan fuera.",
             ],
         },
         { before: 34 }
@@ -57,7 +57,7 @@ export default (d) => {
         {
             icon: "hand",
             fill: "blue",
-            title: ["You change it while watching", "Vous la changez pendant la lecture", "La cambia durante la reproducción"],
+            title: ["You change it while watching", "Vous la changez pendant la lecture", "La cambias durante la reproducción"],
             sub: [
                 "Your choice also applies to the next videos of this player. The setting stays the same.",
                 "Votre choix vaut aussi pour les vidéos suivantes de ce lecteur. Le réglage, lui, ne change pas.",
