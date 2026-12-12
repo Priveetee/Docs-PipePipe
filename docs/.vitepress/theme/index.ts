@@ -1,4 +1,5 @@
 import DefaultTheme from "vitepress/theme";
+import { installDiagramZoom } from "./diagram-zoom";
 import "./style.css";
 
 // Persist scroll position per page and restore it on refresh (F5).
@@ -9,6 +10,7 @@ export default {
         if (typeof window === "undefined") {
             return;
         }
+        installDiagramZoom();
         // we restore manually, so stop the browser from fighting us
         if ("scrollRestoration" in history) {
             history.scrollRestoration = "manual";

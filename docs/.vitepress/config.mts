@@ -1,9 +1,9 @@
-import { withMermaid } from "vitepress-plugin-mermaid";
+import { defineConfig } from "vitepress";
 import { en } from "./en.mts";
 import { fr } from "./fr.mts";
 import { es } from "./es.mts";
 
-export default withMermaid({
+export default defineConfig({
     title: "PipePipe Wiki",
     base: "/Docs-PipePipe/",
 
@@ -37,10 +37,5 @@ export default withMermaid({
             link: "/es/",
             ...es,
         },
-    },
-
-    vite: {
-        optimizeDeps: { include: ["mermaid"] },
-        ssr: { noExternal: ["mermaid"] },
     },
 });
