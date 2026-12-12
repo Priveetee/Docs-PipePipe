@@ -48,8 +48,8 @@ interface.
 ## Sharing and notifications
 
 - **PipePipe is not in the share menu.** Tap **More** at the end of the Android list.
-- **No notification, or no playback controls.** Open the Android settings, then **Apps
-  > PipePipe > Notifications**, and allow them.
+- **No notification, or no playback controls.** Open the Android settings, then **Apps >
+  PipePipe > Notifications**, and allow them.
 
 ## Report a display problem
 

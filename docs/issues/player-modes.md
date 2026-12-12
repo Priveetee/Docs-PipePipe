@@ -64,8 +64,8 @@ On a TV, see [PipePipe on a TV](./tv).
   check that **Fast-forward during silence** is off. Then check
   [SponsorBlock](/user-guide/settings-reference#local-data-and-filtering), which
   skips the parts reported by other users.
-- **Going back a few seconds returns to the very beginning.** Turn off **Settings
-  > Advanced > Use fast inexact seek**, then try another format or resolution.
+- **Going back a few seconds returns to the very beginning.** Turn off **Settings >
+  Advanced > Use fast inexact seek**, then try another format or resolution.
   Some devices keep this problem near the start of a video.
 - **Swiping does nothing or does too much.** See
   [Playback Gestures](/user-guide/playback-gestures).
