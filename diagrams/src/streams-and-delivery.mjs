@@ -42,7 +42,7 @@ export default (d) => {
     );
     const [media, bridge] = d.row(
         [
-            { title: "Media3 ExoPlayer", sub: ["downloads by itself", "télécharge seul", "descarga por sí solo"], fill: "yellow", w: 3 },
+            { title: "ExoPlayer", sub: ["downloads by itself", "télécharge seul", "descarga por sí solo"], fill: "yellow", w: 3 },
             { title: ["SABR bridge of the app", "Pont SABR de l'app", "Puente SABR de la app"], sub: ["gives the segments to ExoPlayer", "donne les segments à ExoPlayer", "entrega los segmentos a ExoPlayer"], fill: "yellow", w: 3 },
         ],
         { before: 40, gap: 44 }

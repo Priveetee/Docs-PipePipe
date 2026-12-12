@@ -19,9 +19,9 @@ export default (d) => {
             fill: "yellow",
             title: ["2. BotGuard runs in WebView", "2. BotGuard tourne dans WebView", "2. BotGuard se ejecuta en WebView"],
             sub: [
-                "Same user agent everywhere: the one of this WebView",
-                "Le même user-agent partout : celui de ce WebView",
-                "El mismo user agent en todas partes: el de este WebView",
+                "Steps 1 to 3 send the same user agent, the one of this WebView",
+                "Les étapes 1 à 3 envoient le même user-agent, celui de ce WebView",
+                "Los pasos 1 a 3 envían el mismo user agent, el de este WebView",
             ],
         },
         {
