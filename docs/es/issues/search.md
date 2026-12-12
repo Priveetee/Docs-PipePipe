@@ -1,37 +1,38 @@
 # Búsqueda y descubrimiento
 
-La búsqueda es una operación de extractor, no de reproducción. No se debe asumir que una corrección de reproductor o WebView arreglará una búsqueda vacía.
+## Una búsqueda no da nada, o da un error
 
-Hay síntomas distintos: error de petición; resultados vacíos para una consulta pública normal; falta un resultado esperado; resultados en idioma/país inesperado; filtro, pestaña o continuación incorrectos. Los dos últimos pueden ser datos del servicio o localización, no un fallo al enviar la consulta.
+1. Prueba una palabra corta y común. Si funciona, tu primera búsqueda era demasiado
+   precisa.
+2. Toca **Reintentar**, o cierra PipePipe y ábrelo de nuevo.
+3. Lee el mensaje: YouTube puede
+   [limitar tu red](./youtube-playback#youtube-limita-tu-red) para las búsquedas igual que
+   para los vídeos.
+4. Comprueba el servicio que aparece en la parte superior del menú lateral. Una búsqueda
+   solo abarca ese servicio.
+5. Actualiza PipePipe.
 
-## Antes de informar
+## Faltan resultados esperados
 
-Prueba una consulta pública simple y anota:
+- Puede que un [filtro](./content-controls) los oculte: mira **Configuraciones > Filtro de
+  Contenido > Aplicar filtros a**.
+- Puede que siga activo un filtro de búsqueda: abre el botón de filtro de la pantalla de
+  búsqueda.
+- Los resultados dependen de **Configuraciones > Contenido > País de contenido predeterminado**.
 
-- servicio (YouTube, BiliBili, NicoNico u otro);
-- consulta exacta y un resultado esperado;
-- país de contenido por defecto;
-- endpoint YouTube si buscas en YouTube;
-- sesión, UI experimental y VPN/proxy.
+## Títulos en otro idioma
 
-Adjunta informe generado si PipePipe lo ofrece. Si falla solo a veces, da hora y si es vacío, irrelevante o parcialmente ausente. Para un elemento ausente, añade URL pública y si abrir canal/página directamente funciona. Para idioma inesperado, añade idiomas de app y Android. Para filtro/pestaña, anota filtro y si cambió antes o después de la consulta.
+YouTube elige el idioma según las palabras que escribes; consulta [Interfaz e
+idioma](./interface-and-language#los-titulos-de-los-videos-estan-en-otro-idioma).
 
-## Una consulta, una comparación
+## Informar de un problema de búsqueda
 
-No uses una consulta privada larga ni una página de tendencias cambiante. Usa una frase pública corta, cópiala exactamente e identifica un resultado público esperado. Si comparas endpoint o red, cambia solo una variable conservando servicio/consulta/país.
-
-## Mantén el informe separado
-
-No añadas una queja de búsqueda a una issue de reproducción o WebView: el mantenedor debe examinar otra petición y ruta de respuesta.
-
-## Plantilla de búsqueda
+Da una búsqueda que cualquiera pueda repetir:
 
 ```text
-Servicio y consulta exacta:
-Resultado público esperado (URL si es posible):
-Resultado observado (vacío / ausente / incorrecto / error):
-Versión PipePipe / Android:
-País de contenido / idioma app / idioma Android:
-Endpoint YouTube, sesión, UI experimental, VPN/proxy:
-Hora de prueba e informe generado:
+Servicio y palabras exactas buscadas:
+Resultado esperado (su dirección, si es posible):
+Lo que obtienes (nada, falta algo, un error):
+País de contenido e idioma de la aplicación:
+Versión de PipePipe:
 ```

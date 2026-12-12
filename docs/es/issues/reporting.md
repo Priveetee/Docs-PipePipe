@@ -1,61 +1,66 @@
 # Informar un problema
 
-Un buen informe permite al mantenedor reproducir el problema en lugar de adivinar por un título. Abre informe de bug para un mal funcionamiento; reserva petición de función para capacidad nueva o decisión de producto. Un error de compatibilidad o regresión es un bug aunque también quieras una mejora amplia.
+Un buen informe permite al mantenedor ver el problema en otro teléfono. Bastan cinco
+minutos.
 
-## Datos que incluir
+## Antes de escribir
 
-- versión y fuente de PipePipe;
-- versión Android y modelo;
-- servicio y URL o consulta;
-- endpoint YouTube seleccionado;
-- sesión, país de contenido y VPN/proxy;
-- pasos exactos, esperado, resultado real y hora aproximada;
-- informe o crash log generado por PipePipe.
+1. Actualiza PipePipe y prueba de nuevo.
+2. Mira la [lista de solución de problemas](./): puede que tu mensaje ya tenga respuesta.
+3. Busca en las [issues](https://github.com/InfinityLoop1308/PipePipe/issues), abiertas y
+   cerradas, con las palabras exactas del mensaje. Si es el mismo problema, añade allí tu
+   información.
 
-Para WebView, añade paquete/versión del proveedor y captura de **Implementación WebView** de Android. Para búsqueda, resultado esperado. Para reproducción, inicio, durante reproducción, cambio de calidad, volver a app o seek.
+Un problema que solo afecta a un plugin va al autor de ese plugin; consulta
+[Plugins](/es/user-guide/plugins#si-algo-va-mal).
 
-![Error de red PipePipe con acción REPORT](/screenshots/pipepipe-network-error-5.5.0-api36.png)
+## Adjunta el informe de error
 
-Cuando PipePipe ofrece **REPORT**, ábrelo antes de reintentar o borrar datos. La
-página generada contiene servicio, URL/petición, endpoint, idioma/país, versión y
-detalles que fueron esenciales en correcciones SABR recientes. Quita u oculta una
-URL privada, cookie, token, cuenta u otro dato sensible antes de compartirlo.
+Cuando algo falla, PipePipe muestra un botón **Reportar**. Tócalo antes de volver a
+intentarlo.
 
-![Informe de error PipePipe generado](/screenshots/pipepipe-error-report-5.5.0-api36.png)
+![Pantalla de error de PipePipe con el botón Reportar](/screenshots/pipepipe-network-error-5.5.0-api36.png)
 
-*Capturas de referencia: Android 16/API 36. El error mostrado
-es solo un ejemplo; informa los campos de tu propio fallo.*
+La página siguiente contiene la versión, el servicio, la dirección del vídeo, el endpoint y
+los detalles del error. Cópiala con el icono de compartir, arriba.
 
-## Escribe pasos ejecutables
+![Informe de error generado por PipePipe](/screenshots/pipepipe-error-report-5.5.0-api36.png)
 
-Da acciones numeradas, no conclusiones. «Abrir URL, elegir MWeb, reproducir, seek a 01:00 y volver desde Inicio» se puede comprobar; «la reproducción está rota tras actualizar» no. Di si ocurre siempre y qué cambio único, si lo hay, modifica el resultado.
+Léela antes de publicarla y quita lo que sea privado: una dirección que no quieras
+compartir, un nombre de cuenta, una dirección IP. No publiques nunca una cookie, una
+contraseña ni una copia de seguridad.
 
-No ocultes contexto que cambia extracción: sesión, endpoint, país, UI experimental y VPN/proxy. Pero no pegues copia privada, cookie, token, IP, correo ni volcado de logs sin relación.
+## Escribe los pasos
 
-## Plantilla copiable
+Escribe lo que haces, una acción por línea, para que otra persona pueda repetirlo.
+
+- Claro: "Abrir este vídeo, pasar a pantalla completa, girar el teléfono, pulsar Atrás."
+- No claro: "La pantalla completa está rota desde la actualización."
+
+Di si ocurre cada vez y qué has probado ya.
+
+## Un informe para copiar
+
+El proyecto trabaja en inglés. Si puedes, escribe en ese idioma, aunque sea de forma
+sencilla.
 
 ```text
-### Entorno
-Versión PipePipe y fuente:
-Android / dispositivo:
-Servicio y URL o consulta exacta:
-Endpoint / sesión / país / VPN-proxy:
+Versión de PipePipe y procedencia:
+Versión de Android y dispositivo:
+Dirección del vídeo, o búsqueda exacta:
+Con sesión o sin ella, con VPN o sin ella:
 
-### Reproducción
+Pasos:
 1.
 2.
 3.
 
-### Resultado esperado
-
-### Resultado real
-
-### Evidencia
-Error exacto, hora aproximada, informe generado y captura segura:
+Lo que debería ocurrir:
+Lo que ocurre:
+Informe de error:
 ```
 
-## Mantén alcance pequeño
+## Un problema por informe
 
-Una issue debe describir un síntoma reproducible. Dos informes separados de búsqueda y reproducción son más útiles que uno combinado, incluso si ambos comenzaron tras la misma actualización.
-
-Antes de crearla, busca en issues recientes abiertas y cerradas el error exacto y versión actual. Añade evidencia a una existente si el síntoma es igual; crea una nueva si servicio, desencadenante o ruta de error son materialmente distintos.
+Dos problemas necesitan dos informes, aunque empezaran con la misma actualización. Elige
+**bug report** cuando algo no funciona, y **feature request** solo para algo nuevo.
