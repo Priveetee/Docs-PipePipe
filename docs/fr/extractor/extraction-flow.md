@@ -2,7 +2,9 @@
 
 Voici une requête de bout en bout : une URL de visionnage YouTube transformée en `StreamInfo`. Le squelette est le même pour chaque service et chaque type de contenu. Seuls `onFetchPage` et les getters changent.
 
-![Flux d'extraction](/diagrams/extraction-flow.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/extraction-flow.svg-->
+</div>
 
 ## De l'URL à l'extracteur
 
@@ -20,39 +22,37 @@ getInfo(url)
 
 `getInfo(extractor)` appelle `extractor.fetchPage()` une fois, ce qui délègue au `onFetchPage(Downloader)` concret. C'est là que vivent les entrées/sorties.
 
-Prenons `YoutubeStreamExtractor.onFetchPage` comme cas concret. Il lit le `videoId` depuis `getId()` et déclenche plusieurs requêtes InnerTube en parallèle via l'API asynchrone du downloader (`CancellableCall`) :
+Prenons `YoutubeStreamExtractor.onFetchPage` comme cas concret. Il appelle d'abord `NewPipe.checkWebViewAvailable()`, qui arrête tout de suite l'extraction quand l'app ne peut pas créer de WebView. Puis il lit le `videoId` depuis `getId()` et déclenche plusieurs requêtes InnerTube en parallèle via l'API asynchrone du downloader (`CancellableCall`) :
 
 - une réponse player **web**,
-- la réponse player sélectionnée, **VisionOS** par défaut sans cookies et **MWEB** lorsqu'un compte a des cookies,
-- l'endpoint **next** pour les métadonnées,
-- des appels annexes en best-effort (return-dislike, SponsorBlock et une réponse Android Reel utilisée seulement comme fallback pour certains échecs).
+- l'endpoint **next** pour les métadonnées, qui est obligatoire,
+- la réponse player de l'endpoint choisi : **VisionOS** par défaut sans connexion, **MWEB** lorsque le compte a des cookies, ou **TV (Samsung)**,
+- une réponse **Android Reel**, seulement avec VisionOS, utilisée en secours pour certains échecs,
+- le nombre de dislikes, seulement quand l'option est active ; rien ne l'attend.
 
-L'endpoint sélectionné n'est pas codé en dur dans cette méthode. `NewPipe.getYoutubePlayerClient()` accepte `visionos`, `mweb` ou la valeur interne `tv_downgraded`. Le client Android expose actuellement VisionOS et MWEB dans les réglages avancés ; l'ancien endpoint Android-VR n'est plus une option actuelle.
+Sur un direct avec **TV (Samsung)**, une requête MWEB de plus va chercher le manifeste HLS.
 
-L'endpoint par défaut en mode anonyme est **VisionOS**, un client que YouTube
-retire progressivement ; l'échec qu'il produit et la raison pour laquelle MWEB
-est le chemin maintenu sont décrits dans [À l'intérieur du service
-YouTube](./youtube-service#l-extinction-de-visionos) et dans le [guide de
-lecture](/fr/issues/youtube-playback#la-lecture-s-arrete-vers-1-minute-avec-un-403).
+L'endpoint vient de `NewPipe.getYoutubePlayerClient()`. Les valeurs possibles, et la raison pour laquelle VisionOS disparaît, sont décrites dans
+[À l'intérieur du service YouTube](./youtube-service#l-extinction-de-visionos) et, pour les utilisateurs, dans le
+[guide de lecture](/fr/issues/youtube-playback#la-lecture-s-arrete-vers-1-minute-avec-un-403).
 
 ```java
 public void onFetchPage(@Nonnull final Downloader downloader) {
+    NewPipe.checkWebViewAvailable();
     final String videoId = getId();
     ...
-    CancellableCall webPageCall = YoutubeParsingHelper.getWebPlayerResponse(...);
+    final CancellableCall webPageCall = YoutubeParsingHelper.getWebPlayerResponse(...);
+    final CancellableCall nextDataCall = getJsonPostResponseAsync(NEXT, body, ...);
     final CancellableCall jsonPlayerCall;
     switch (NewPipe.getYoutubePlayerClient()) {
-        case "visionos": case "tv_simply": case "tv_downgraded":
+        case "visionos":
+        case "tv_samsung":
             jsonPlayerCall = fetchConfiguredJsonPlayer(...);
-            break;
-        case "web":
-            jsonPlayerCall = fetchWebJsonPlayer(...);
             break;
         default:
             jsonPlayerCall = fetchMwebJsonPlayer(...);
             break;
     }
-    CancellableCall nextDataCall = getJsonPostResponseAsync(NEXT, body, ...);
     ...
 }
 ```
@@ -63,17 +63,19 @@ Pourquoi plusieurs clients à la fois : différents clients InnerTube exposent d
 
 ## Construire le modèle
 
-Une fois la page fetchée, `getInfo` exécute trois passes. Chacune est enveloppée pour qu'un échec dans l'une devienne une erreur collectée sur le `StreamInfo` plutôt qu'une perte totale :
+Une fois la page fetchée, `getInfo` exécute trois passes. Les deux premières doivent réussir ; la dernière range ses erreurs dans le `StreamInfo` :
 
 ```java
-streamInfo = extractImportantData(extractor); // id, url, name, type, duration, age limit
+streamInfo = extractImportantData(extractor); // url, type, id, name, age limit
 extractStreams(streamInfo, extractor);        // audio / video / video-only / subtitles
-extractOptionalData(streamInfo, extractor);   // description, thumbnails, uploader, related
+extractOptionalData(streamInfo, extractor);   // duration, description, uploader, ...
 ```
 
-- **`extractImportantData`** construit le `StreamInfo` et est la seule passe qui doit réussir. Le chemin YouTube ici distingue aussi le contenu soumis à une limite d'âge de celui bloqué par pays, et lève `ContentNotAvailableException` avec le vrai message du serveur au lieu d'un message trompeur.
-- **`extractStreams`** tire les formats lisibles. C'est ce que le player consomme au final, et là où la `DeliveryMethod` (progressive, DASH, HLS, SABR) est décidée. C'est le sujet de [Flux et delivery](./streams-and-delivery).
+- **`extractImportantData`** construit le `StreamInfo` à partir des champs indispensables. Le chemin YouTube ici distingue aussi le contenu soumis à une limite d'âge de celui bloqué par pays, et lève `ContentNotAvailableException` avec le vrai message du serveur au lieu d'un message trompeur.
+- **`extractStreams`** tire les formats lisibles, et échoue s'il n'y en a aucun. C'est ce que le player consomme au final, et là où la `DeliveryMethod` (progressive, DASH, HLS, SABR) est décidée. C'est le sujet de [Flux et delivery](./streams-and-delivery).
 - **`extractOptionalData`** est en best-effort. Une description ou une miniature manquante dégrade un champ, elle ne fait pas échouer la vidéo.
+
+SponsorBlock est à part : `getInfo` lance sa requête dans son propre thread avant `fetchPage()`, et l'attend au plus trois secondes de plus à la fin. Voir [SponsorBlock](./sponsorblock).
 
 ## Le même squelette partout
 

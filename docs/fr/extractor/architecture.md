@@ -2,13 +2,15 @@
 
 L'extracteur est bâti autour d'une fabrique abstraite par service. Tout le reste, la gestion des URLs, le fetch, la pagination, la construction du modèle, découle de cette fabrique selon une forme fixe. Apprenez la forme une fois et chaque service se lit de la même manière.
 
-![Architecture de l'extracteur](/diagrams/extractor-architecture.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/extractor-architecture.svg-->
+</div>
 
 ## Bootstrap : `NewPipe` et `ServiceList`
 
 Rien ne fonctionne tant que la bibliothèque n'est pas initialisée. `NewPipe.init(Downloader d)` est appelé une fois au démarrage (des surcharges prennent une `Localization` et une `ContentCountry`). Cela stocke globalement le downloader et la localisation par défaut.
 
-`ServiceList` est le registre : un tableau fixe d'instances `StreamingService`, chacune créée avec un `serviceId` constant. Cet id est attribué ici et nulle part ailleurs, donc il reste stable d'une exécution à l'autre et peut être persisté. Les recherches passent par `NewPipe` :
+`ServiceList` est le registre des instances `StreamingService` : celles qui sont intégrées, chacune créée avec un `serviceId` constant, et celles qu'un [plugin](./plugins) ajoute à l'exécution avec `register()`. Un id reste le même d'une exécution à l'autre, il peut donc être persisté. Les recherches passent par `NewPipe` :
 
 ```java
 NewPipe.getService(int serviceId)
@@ -21,7 +23,7 @@ Chaque `Extractor` récupère le downloader depuis `NewPipe.getDownloader()` dan
 
 ## `StreamingService` : la fabrique par service
 
-Un service est une `abstract class StreamingService`, construite avec `(int id, String name, List<MediaCapability>)`. L'id vient de `ServiceList`, jamais de l'intérieur de l'implémentation. Son `ServiceInfo` porte les capacités que le reste du code vérifie avant de proposer une fonctionnalité :
+Un service est une `abstract class StreamingService`, construite avec `(int id, String name, List<MediaCapability>)`. L'id vient de `ServiceList`, ou de l'hôte pour un plugin, jamais de l'intérieur de l'implémentation. Son `ServiceInfo` porte les capacités que le reste du code vérifie avant de proposer une fonctionnalité :
 
 ```java
 enum MediaCapability { AUDIO, VIDEO, LIVE, COMMENTS, BULLET_COMMENTS, SPONSORBLOCK }

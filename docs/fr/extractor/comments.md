@@ -6,6 +6,8 @@ Deux systèmes de commentaires coexistent : les commentaires classiques en fil, 
 
 Un `CommentsExtractor` est un `ListExtractor<CommentsInfoItem>` ; `CommentsInfo.getInfo(url)` le pilote comme n'importe quelle liste, avec `getMoreItems` pour la pagination. Il peut signaler que toute la section est désactivée via `isCommentsDisabled()`.
 
+Un service qui sait trier les commentaires renvoie les choix avec `getSortOrders()`, dans l'ordre d'affichage, et reçoit l'indice choisi par `setSortOrder(int)`. La liste est vide par défaut, et l'application n'affiche alors pas de bouton de tri.
+
 Un `CommentsInfoItem` est riche :
 
 ```java

@@ -72,6 +72,18 @@ début, durée et fin calculée. `YoutubeSabrFormatTimeline` associe une séquen
 sa plage temporelle et un temps demandé au premier segment dont la fin le
 dépasse.
 
+### Directs terminés
+
+Un direct terminé n'a ni boîte `sidx` ni `Cues`. La timeline se construit avec
+`YoutubeSabrFormatTimeline.fromLiveMetadata(session, format)`, qui renvoie `null` tant
+que la session ne connaît pas la fenêtre disponible. Elle commence à
+`getStartSequence()`, qui vaut rarement `1`, et donne la même durée à chaque séquence.
+
+Il n'y a pas non plus de segment d'initialisation à part : chaque segment commence par
+ses propres boîtes `ftyp` et `moov`. `SabrSelfInitializingSegment.initializationEnd(data)`
+trouve où elles finissent, pour que le client les garde une fois comme données
+d'initialisation et les retire des segments suivants.
+
 L'extracteur actuel ne contient plus les anciennes classes `SabrSegmentRequest`
 ou `YoutubeSabrStreamState`. La sélection des segments et la politique de plage
 bufferisée appartiennent à l'appelant qui construit `YoutubeSabrRequest`.

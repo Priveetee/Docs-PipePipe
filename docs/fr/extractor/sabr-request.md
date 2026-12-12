@@ -13,6 +13,13 @@ Deux fabriques publiques existent :
 - `YoutubeSabrRequest.playback(playerTimeMs, playbackRate, tracks)` déclare les
   pistes audio/vidéo actives et leur position dans le buffer.
 
+Les deux acceptent un `bufferByteBudget` en plus. C'est une indication, par piste,
+pour l'avance que prend le serveur : une petite valeur donne des lots plus petits,
+plus souvent. Ce n'est pas une limite stricte de la réponse, et `0` laisse la
+politique du serveur inchangée. PipePipe envoie `1`, pour recevoir les quelques
+segments suivants au lieu de minutes de média gardées en mémoire (voir
+[`SabrMediaBridge.java`](https://github.com/InfinityLoop1308/PipePipeClient/blob/bd446b967f91cc71d32bf66ddc1f436666144735/app/src/main/java/org/schabi/newpipe/player/datasource/SabrMediaBridge.java)).
+
 Chaque requête doit contenir au moins une piste. Elle ne peut pas contenir deux
 pistes audio, deux pistes vidéo, ni le même itag à la fois en audio et en vidéo.
 Une piste peut porter une `YoutubeSabrFormatTimeline` et le dernier numéro de
@@ -60,27 +67,35 @@ L'encodeur actuel écrit ces champs :
 | 40 | mode de piste (`1` audio seul, `2` vidéo seule, `0` les deux et omis) |
 | 46 | DRC activé si le format audio sélectionné est DRC |
 | 69 | id de piste audio sélectionnée, s'il existe |
+| 74 | indication d'avance audio, quand `bufferByteBudget` est positif |
+| 75 | indication d'avance vidéo, quand `bufferByteBudget` est positif |
 
 Les informations client dans `streamerContext` identifient MWEB (client id `2`),
 la version client et la localisation `en-US`/`US` utilisée par le helper.
 
 ## Plages bufferisées
 
-Pour une piste dont la timeline est parsée et dont `bufferedThrough > 0`, le
-helper écrit une plage contenant :
+Pour une piste qui a une timeline, et dès que `bufferedThrough` atteint la première
+séquence de cette timeline, le helper écrit une plage contenant :
 
 | Champ | Valeur |
 | --- | --- |
 | `formatId` | itag, last-modified et xtags |
-| `startTimeMs` | `0` |
-| `durationMs` | fin du dernier segment bufferisé |
-| `startSegmentIndex` / `endSegmentIndex` | `1` / le segment bufferisé borné |
+| `startTimeMs` | début de la première séquence, `0` pour une vidéo ordinaire |
+| `durationMs` | fin du dernier segment bufferisé, moins ce début |
+| `startSegmentIndex` / `endSegmentIndex` | première séquence de la timeline (`1` pour une vidéo ordinaire) / le segment bufferisé borné |
 | timescale de la time-range | `1000` |
 
 `YoutubeSabrFormatTimeline` est construite depuis les octets d'initialisation
 par le parseur d'index MP4 ou WebM. Elle associe numéros de séquence et temps de
 début/fin, puis associe un temps demandé au premier segment qui se termine après
 ce temps.
+
+Un direct terminé n'a pas cet index. Sa timeline vient des métadonnées live et peut
+commencer à n'importe quelle séquence, voir
+[Médias, segments et index](./sabr-media#directs-termines). Son temps de lecture est
+relevé à au moins 1 ms, car une requête au temps zéro ressemble à un cold start et ne
+sélectionne aucune piste.
 
 ## `streamerContext`
 

@@ -8,14 +8,16 @@ dans la couche applicative qui construit les `YoutubeSabrRequest`.
 
 `YoutubeSabrRequest.Track` peut porter deux éléments d'état gérés par l'appelant :
 
-- une `YoutubeSabrFormatTimeline`, parsée depuis les données d'initialisation ;
+- une `YoutubeSabrFormatTimeline`, parsée depuis les données d'initialisation, ou
+  construite depuis les métadonnées live d'un direct terminé ;
 - `bufferedThrough`, le dernier numéro de séquence contigu que l'appelant veut
   déclarer.
 
-Quand les deux sont présents et que `bufferedThrough > 0`,
-`YoutubeSabrRequestHelper` écrit une `bufferedRange` qui commence au temps zéro
-et se termine à la fin de la timeline de cette séquence. Les index de segments
-commencent à un et la timescale vaut `1000`. Sans timeline, aucune plage
+Quand les deux sont présents et que `bufferedThrough` a atteint la première séquence de
+la timeline, `YoutubeSabrRequestHelper` écrit une `bufferedRange` du début de cette
+première séquence à la fin de la dernière. Pour une vidéo ordinaire, c'est le temps zéro
+et l'index de segment un ; un direct terminé peut commencer plus loin. La timescale vaut
+`1000`. Sans timeline, aucune plage
 bufferisée n'est émise pour cette piste.
 
 C'est volontairement conservateur : l'appelant ne doit jamais déclarer une plage
@@ -29,7 +31,7 @@ Pour un seek, la couche applicative peut obtenir la séquence avec
 nouvelle `YoutubeSabrRequest.playback` avec le temps cible et des plages
 contiguës honnêtes. SABR ne fournit pas d'API de cache client dans l'extracteur.
 
-La recherche renvoie la séquence `1` pour les temps non positifs, la première
+La recherche renvoie la première séquence pour les temps avant le début, la première
 entrée dont la fin dépasse le temps demandé, ou une séquence après la dernière si
 le temps dépasse l'index. Les index MP4 et WebM sont parsés depuis les octets
 d'initialisation ; il faut attendre une timeline valide avant d'annoncer une

@@ -2,7 +2,9 @@
 
 Les segments SponsorBlock (sponsor, intro, outro, ...) sont extraits en même temps que le flux pour que le lecteur puisse les sauter ou les marquer. C'est une capacité à laquelle un service adhère, pas une partie de l'extraction de flux principale.
 
-![Récupération SponsorBlock](/diagrams/sponsorblock.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/sponsorblock.svg-->
+</div>
 
 ## Le modèle
 

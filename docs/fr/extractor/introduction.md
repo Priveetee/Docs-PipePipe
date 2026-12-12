@@ -7,7 +7,9 @@ et ses onglets, une playlist, une page de résultats ou un fil de commentaires.
 L'application lui fournit le téléchargeur réseau et transforme ces résultats
 en écrans, lectures et téléchargements.
 
-![Vue d'ensemble de l'extracteur](/diagrams/extractor-overview.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/extractor-overview.svg-->
+</div>
 
 Il a commencé comme un fork de l'extracteur de NewPipe, et le chemin de package (`org.schabi.newpipe.extractor`) en porte encore la trace. Cela mérite d'être dit une fois, puis mis de côté : les deux bases de code ont fortement divergé. Les services, les abstractions, le parsing et le comportement diffèrent suffisamment pour que la documentation, les issues et les patchs de NewPipe se transposent rarement proprement sur PipePipe. Considérez-la comme une base de code à part entière, pas comme un miroir de NewPipe.
 

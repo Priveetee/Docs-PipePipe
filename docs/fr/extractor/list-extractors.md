@@ -2,7 +2,9 @@
 
 La plupart des extracteurs renvoient une liste, et tous partagent une même base, `ListExtractor`, et une même forme de résultat, `ListInfo`. Cette page couvre les types de listes au-delà de la recherche et des commentaires.
 
-![Famille des extracteurs de listes](/diagrams/list-extractors.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/list-extractors.svg-->
+</div>
 
 ## `ListInfo` : le résultat de liste
 
@@ -23,7 +25,7 @@ Un `ChannelExtractor` est un `ListExtractor<StreamInfoItem>`. Ses champs obligat
 Un channel n'est pas une seule liste à plat. `getTabs()` renvoie une `List<ListLinkHandler>`, une par onglet, et chaque onglet est son propre `ChannelTabExtractor` (un `ListExtractor<InfoItem>`). Le nom de l'onglet est le premier filtre de contenu du handler, tiré des constantes `ChannelTabs` :
 
 ```java
-VIDEOS, TRACKS, SHORTS, LIVESTREAMS, CHANNELS, PLAYLISTS, PODCASTS, ALBUMS, SEARCH
+VIDEOS, TRACKS, SHORTS, LIVESTREAMS, CHANNELS, PLAYLISTS, PODCASTS, COURSES, ALBUMS, SEARCH
 ```
 
 Ainsi « les vidéos de ce channel » et « les playlists de ce channel » sont deux `ChannelTabExtractor` construits à partir de deux handlers et récupérés indépendamment.
@@ -49,4 +51,4 @@ kioskList.addKioskEntry(extractorFactory, listLinkHandlerFactory, id);
 kioskList.setDefaultKiosk(id);
 ```
 
-Chaque entrée associe une `KioskExtractorFactory` (qui construit l'extracteur pour une url + un identifiant de kiosque) à une factory de link-handler. C'est ainsi que YouTube expose Tendances, BiliBili ses Recommandés / Top-100, et les plugins PeerTube et media.ccc.de leurs Tendances / Récents / Local et leurs conférences, tous derrière un même `getKioskList()` uniforme.
+Chaque entrée associe une `KioskExtractorFactory` (qui construit l'extracteur pour une url + un identifiant de kiosque) à une factory de link-handler. C'est ainsi que YouTube expose Recommended Lives (directs recommandés), BiliBili ses Recommended / Top 100, et les plugins PeerTube et media.ccc.de leurs Tendances / Récents / Local et leurs conférences, tous derrière un même `getKioskList()` uniforme.

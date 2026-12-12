@@ -2,7 +2,9 @@
 
 L'extraction produit deux formes de données : un `Info` complet pour la chose unique que vous avez ouverte, et une liste de cartes `InfoItem` pour tout le reste. Les deux sont construites de la même manière tolérante aux erreurs.
 
-![Le modèle InfoItem](/diagrams/info-model.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/info-model.svg-->
+</div>
 
 ## `Info` : l'objet lourd
 
