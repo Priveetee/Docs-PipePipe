@@ -39,7 +39,7 @@ La répartition actuelle est la suivante :
   les médias.
 
 Dans PipePipeClient, `SabrSessionHelper` valide les métadonnées de l'extracteur
-et crée la session, `SabrMediaBridge` transforme les demandes de segments Media3
+et crée la session, `SabrMediaBridge` transforme les demandes de segments d'ExoPlayer
 en requêtes preparation/playback, et `SabrRequestCoordinator` sérialise les
 retries, le backoff et la récupération d'attestation. Les téléchargements
 réutilisent la même session via `SabrDownloader`, puis remuxent les fichiers

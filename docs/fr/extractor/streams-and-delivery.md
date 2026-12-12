@@ -59,6 +59,6 @@ tous les endpoints. La condition exacte est décrite dans
 
 L'extracteur expose les métadonnées du flux `SABR` et fournit aussi le driver
 `YoutubeSabrSession`, qui transforme les requêtes en segments terminés. La
-couche applicative conserve le pont Media3, la politique de buffer et le
+couche applicative conserve le pont ExoPlayer, la politique de buffer et le
 provider de jeton ; l'explication complète du protocole se trouve dans le [Guide
 SABR](/fr/developer-guide/introduction).

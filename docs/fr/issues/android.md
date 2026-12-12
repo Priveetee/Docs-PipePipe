@@ -170,7 +170,7 @@ dira si PipePipe a bien changé de décodeur.
 
 AV1 est désactivé dans les réglages d'origine. Si vous l'avez activé, PipePipe le
 choisit actuellement avant VP9, HEVC et AVC pour une même résolution. Le repli
-de Media3 ne peut pas passer automatiquement de la vidéo AV1 à la vidéo VP9
+d'ExoPlayer ne peut pas passer automatiquement de la vidéo AV1 à la vidéo VP9
 après un plantage en cours de lecture. Décochez AV01 pour que PipePipe choisisse
 un autre flux dès l'ouverture de la vidéo.
 
