@@ -1,27 +1,107 @@
 # Playlists, historique et abonnements
 
-## Playlists et file
+## « Quoi de neuf » ne se met pas à jour {#quoi-de-neuf-ne-se-met-pas-a-jour}
 
-Pour une playlist en ligne vide, incomplète ou impossible à charger, joignez URL, service, connexion, endpoint et résultat après réouverture. Pour une playlist locale, ajoutez le tri et l'action ayant modifié la liste.
+### Certaines chaînes ne sont pas chargées
 
-Une playlist en ligne est une donnée de service ; une playlist locale est une donnée PipePipe. Dites toujours laquelle. Pour la première, indiquez si chaque page/continuation échoue ou seulement les éléments plus loin dans la liste. Pour la seconde, donnez l'enchaînement précis d'édition/navigation et si un import ou un tri l'a précédé.
+1. Attendez la fin de la mise à jour : le compteur est dans la notification.
+2. Actualisez encore une fois. Une courte coupure suffit à sauter quelques chaînes.
+3. Si YouTube [limite votre réseau](./youtube-playback#youtube-limite-votre-reseau),
+   le flux s'arrête aussi.
 
-## Abonnements et feeds
+### PipePipe se ferme pendant la mise à jour
 
-Pour des éléments absents, un abonnement impossible ou un import interrompu, indiquez URL de chaîne, service, pays de contenu, connexion et si une ou toutes les chaînes sont touchées. Ne publiez pas un export complet d'abonnements privés.
+Actualiser des centaines de chaînes demande de la mémoire, et Android ferme l'app
+quand le téléphone n'en a plus. Cela arrive surtout sur les téléphones de 2 ou 3 Go.
 
-Indiquez si la page de chaîne elle-même montre l'élément manquant. Si oui, mais pas le feed d'abonnements, donnez URL/date de l'élément et l'effet d'une actualisation/réouverture. Si la chaîne échoue aussi, il s'agit vraisemblablement d'un autre chemin service/extraction.
+1. Mettez PipePipe à jour : les versions récentes utilisent moins de mémoire.
+2. Redémarrez le téléphone, puis laissez PipePipe s'ouvrir complètement avant
+   d'actualiser.
+3. Restez dans PipePipe jusqu'à la fin.
+4. Activez le **mode rapide**, décrit ci-dessous.
 
-::: info Métadonnées incomplètes parfois attendues
-L'issue résolue [#2521](https://github.com/InfinityLoop1308/PipePipe/issues/2521)
-montre que l'absence de durée dans un feed peut être normale avec le chemin de
-feed dédié/rapide : il revient plus vite mais peut omettre durée, statut live/à
-venir ou filtrage des Shorts. Identifiez d'abord le mode de feed et actualisez
-une fois avant de le signaler comme défaut visuel.
-:::
+### Mode rapide ou mode normal
+
+Le mode rapide se trouve dans **Paramètres > Avancé > Récupérer à partir du flux dédié
+lorsque disponible**.
+
+| | Mode normal | Mode rapide |
+| --- | --- | --- |
+| Vitesse | Plus lent | Beaucoup plus rapide |
+| Durée des vidéos | Affichée | Souvent absente |
+| Shorts et directs | Reconnus | Souvent non reconnus ; les filtres peuvent les manquer |
+
+S'il manque des durées, ou si des Shorts apparaissent alors que vous les masquez,
+désactivez le mode rapide et actualisez.
+
+![Réglages Flux](/screenshots/pipepipe-feed-5.5.0-api36.png)
+
+***Seuil de mise à jour du flux** est le temps pendant lequel une chaîne n'est pas
+vérifiée de nouveau. **Récupérer les onglets de chaînes** décide quels onglets sont
+consultés.*
+
+## Une chaîne n'affiche aucune vidéo
+
+1. Lisez le message en bas de l'écran, s'il y en a un.
+2. Fermez complètement PipePipe et rouvrez la chaîne. Cet échec est souvent
+   passager.
+3. Si seules quelques vidéos apparaissent, vos
+   [filtres](./content-controls#une-chaine-n-affiche-que-quelques-videos) masquent
+   peut-être les autres.
+
+## Il manque un onglet sur une chaîne
+
+Ouvrez **Paramètres > Apparence > Onglets de chaîne** et choisissez les onglets à
+afficher : Shorts, directs, playlists, cours et d'autres. **Cours** apparaît
+sur les chaînes YouTube qui en publient. Un onglet ne s'affiche que si la chaîne a
+quelque chose à y mettre.
+
+## Abonnements
+
+- **Certains ont disparu après une mise à jour.** Ils appartiennent sans doute à
+  SoundCloud, Bandcamp, PeerTube ou media.ccc.de. [Installez le
+  plugin](/fr/user-guide/plugins) : ils sont toujours là.
+- **L'import s'arrête avec des erreurs.** Les chaînes listées n'existent plus, ou
+  YouTube a refusé la demande. Les autres sont importées. Importez le même fichier
+  plus tard pour celles qui manquent.
+- **Bloquer une chaîne ne vous désabonne pas.** Voyez
+  [Filtres](./content-controls#bloquer-une-chaine).
+
+## Playlists
+
+PipePipe gère deux sortes de playlists :
+
+- une **playlist locale** est enregistrée sur votre appareil, et vous pouvez la
+  modifier ;
+- une **playlist en ligne** appartient à son service ; PipePipe ne fait que
+  l'afficher.
+
+**Le tri par date de mise en ligne n'existe pas.** YouTube indique seulement « il y a
+1 an », PipePipe ne peut donc pas trier correctement les vieilles vidéos. Vous pouvez
+trier par ordre d'origine, par durée ou par nom ; voyez
+[Trier une liste](/fr/user-guide/core-features#trier-une-liste).
+
+**Une playlist en ligne est incomplète.** Descendez jusqu'au bout pour charger la
+suite, ou activez **Paramètres > Avancé > Charger la liste de lecture complète**.
 
 ## Historique et positions
 
-Précisez si l'historique est actif, si les positions sont restaurées et si le problème survient après import. Positions de lecture et visibilité de l'historique sont des réglages distincts.
+- **Une vidéo recommence toujours au début.** Vérifiez **Reprendre la lecture** dans
+  **Paramètres > Historique et cache**, et que **Toujours commencer la lecture depuis le début** est désactivé dans
+  **Paramètres > Avancé**.
+- **Vous ne pouvez pas marquer toute une chaîne comme vue.** Cela n'existe pas dans
+  PipePipe.
+- **Pour retirer beaucoup d'entrées,** ouvrez l'historique, puis le menu **⋮** : vous
+  pouvez filtrer par date, sélectionner plusieurs éléments ou tout effacer.
 
-Pour un redémarrage inattendu, ajoutez s'il s'agit d'une position enregistrée, d'une transition de file ou du rechargement d'une playlist en ligne. Cela se ressemble côté lecteur, mais relève de sous-systèmes différents.
+## Signaler un problème de bibliothèque
+
+```text
+Version de PipePipe et appareil (avec sa mémoire) :
+Playlist locale ou en ligne ? Adresse de la chaîne ou de la playlist :
+Nombre d'abonnements :
+Mode rapide activé ou non :
+Ce que vous voyez, et le rapport d'erreur s'il y en a un :
+```
+
+Ne publiez pas la liste complète de vos abonnements.
