@@ -1,39 +1,81 @@
 # Downloads
 
-## Before reporting a download failure
+## Download a video or its sound
 
-Record the service and URL, selected format/resolution, download directory or document provider, available storage, login state, and whether the failure happens before download, during download, or while merging audio and video. State whether it is an audio-only, video-only, or merged audio+video download; those paths do not fail in the same place.
+1. Open the video and tap **Download**.
+2. Choose **Video**, **Audio** or the subtitles, then the quality.
+3. Check the file name and confirm.
 
-## Common distinctions
+The progress is in the side menu (**☰**), under **Downloads**.
 
-- A stream that plays but does not download can be a downloader or format issue.
-- An incomplete file needs its final size, selected format, and the point at which it stopped.
-- A storage-provider failure needs the Android version and whether the destination is internal storage, SD card, or a document provider.
-- An audio download without artwork or a thumbnail is a feature request, not a playback bug.
+![PipePipe Download settings](/screenshots/pipepipe-download-5.5.0-api36.png)
 
-![PipePipe Download settings on Android 16](/screenshots/pipepipe-download-5.5.0-api36.png)
+*The two folders at the top of **Settings > Download** decide where the finished
+files go.*
 
-*Reference capture: Android 16/API 36. The video/audio folder controls define final destinations; they do not show temporary internal working storage.*
+## Downloads run one after the other
 
-The configured directory is the **final** location. Temporary download work files may still use PipePipe's internal app storage and are removed on successful completion. Therefore “my SD card is selected” does not prove that temporary internal storage was sufficient. Report both free internal storage and free destination storage, plus whether the failure happens before the final file appears.
+This is on purpose. Several downloads at the same time made YouTube block the
+network of many users. The next one starts by itself when the current one ends.
 
-::: warning
-Do not enable a YouTube/SABR experimental option just to make downloads work. A video opened while such an option was enabled can retain cached stream information for a while after it is disabled. If you are diagnosing that state, disable the option, fully stop PipePipe, reopen the video fresh (or wait for cached metadata to expire), then test the download once. State exactly which build and setting you used.
-:::
+## The download is slow
 
-HLS/live-style downloads can have different limitations from ordinary progressive streams. Do not label a limitation as a “corrupt MP4” unless you have the selected format and the exact download-stage error.
+The speed depends mostly on what YouTube gives to your connection. Try again later,
+or on another network. If other apps download the **same video**, at the **same
+quality**, on the **same network**, much faster, report it with those three details.
 
-Do not retry by deleting the only useful partial file before recording its error.
+## "Post-processing failed", or it stops at the very end
 
-## Download report template
+YouTube and BiliBili send the picture and the sound separately. PipePipe joins them
+at the end of the download, and that step needs free space.
+
+1. Free some **internal storage**, at least twice the size of the video, even when
+   the files go to an SD card: PipePipe prepares them in the internal storage first.
+2. Delete the failed download from the list and start it again.
+3. Try another quality, for example 720p instead of 1080p.
+4. On BiliBili, some videos keep failing at this step. Watch them in the app, or try
+   another quality.
+
+## The download does not start, or the app closes
+
+1. Open **Settings > Download** and choose the video and audio folders again. Android
+   can withdraw the access after an update or a change of SD card.
+2. Update PipePipe, restart the phone, and try with another video.
+3. If it only fails for one video, report it with the error report.
+
+For an SD card, turn on **Use system folder picker (SAF)** on the same screen.
+
+## The video is in the wrong language
+
+Some YouTube videos have several soundtracks, made by an automatic translation.
+
+1. Choose your language in **Settings > Content > Preferred audio language**.
+   **Original** keeps the language of the author.
+2. If the file is still in another language, tap **Download > Audio**: the list
+   names each track, so you can choose the right one.
+
+## There is no audio-only choice
+
+When you are logged in to YouTube, the audio-only downloads are not available. Log
+out in **Settings > Account > YouTube**, then open the video again.
+
+## The download stops when you leave home
+
+**Interrupt on metered networks**, in **Settings > Download**, pauses the downloads
+when you leave the Wi-Fi. Turn it off to continue with mobile data.
+
+## A live stream that has ended
+
+It can be downloaded once YouTube has published the recording, which can take some
+time. Update PipePipe if the download is refused.
+
+## Report a download problem
 
 ```text
-Service and content URL:
-PipePipe version / Android version:
-Chosen audio/video format and resolution:
-Final destination (internal / SD card / document provider):
-Free internal storage / free destination storage:
-Failure stage (start / transfer / merge / move to final folder):
-Exact message and whether playback of the same item works:
-Login state and relevant experimental settings:
+Service and address of the video:
+Video or audio, quality and format:
+Destination: internal storage or SD card:
+Free space:
+When it fails (at the start, in the middle, at the very end):
+Does the same video play in the app?
 ```

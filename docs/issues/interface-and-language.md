@@ -1,17 +1,57 @@
 # Interface and language
 
-## Experimental interface
+## Video titles are in another language
 
-The experimental new UI can change behaviour and restarts PipePipe when toggled. For a UI problem, state whether it is enabled, the exact screen/tab, device orientation and size class, and the action immediately before the problem.
+YouTube decides this, not PipePipe.
 
-Retest once with the experimental UI unchanged. If you deliberately compare it on/off, restart after each toggle and give two separate results. Do not mix an interface regression with a network/extractor failure just because the screen was visible when it happened.
+- **In the search results,** YouTube chooses the language of the titles from the words
+  you typed. Searching in the language of the channel usually brings back the original
+  titles.
+- **On the page of a channel,** some titles may be in Zulu. PipePipe asks for that
+  language on purpose, because almost nobody translates into it, so YouTube gives the
+  original title. A few channels do publish a Zulu title.
+- **On the page of the video,** the title is always the original one.
 
-## Language, country, and localization
+A [keyword filter](./content-controls#a-keyword-does-not-hide-anything) only sees the
+title that YouTube sent.
 
-For unexpected languages, translated titles, or locale-specific parsing errors, include the app language, Android language, default content country, service, and the original URL. A Zulu/Chinese/other-language symptom may be data returned by a service rather than the interface language itself.
+## The sound is in another language
 
-Use this distinction: app labels in the wrong language; a service title/description in an unexpected language; a content-country selection not taking effect; or a date/number parsing error. The same screenshot is much more useful when paired with those five settings/values: PipePipe version, app language, Android language, default content country, service, and URL.
+Open **Settings > Content > Preferred audio language** and choose **Original**, or your
+language. The video must offer that track.
 
-## Share sheet, notifications, and navigation
+## The app itself is in the wrong language
 
-For missing share actions, notification controls, back behaviour, or a visual overlap, include Android version, the originating app/screen, and a screenshot when it does not expose private data. For external-link opening, name the source application and the Android intent/share action; this is also where the “Preferred open action” setting applies.
+Open **Settings > Content > App language**. **Default content country**, on the same
+screen, changes the recommendations and the search results, not the menus.
+
+## The name of the channel is missing on some results
+
+On YouTube, some Shorts arrive without the name of their channel. Open the video to see
+it, or [hide the Shorts](./content-controls#hide-shorts).
+
+## The experimental interface
+
+**Settings > Advanced > Use experimental new UI** is still being worked on. If the app
+closes, or if a button is missing, turn it off; PipePipe restarts with the usual
+interface.
+
+## An update changed or removed something
+
+- **Long-pressing Background or Popup** no longer adds to the queue: see
+  [Add a video to the queue](./player-modes#add-a-video-to-the-queue).
+- **SoundCloud, Bandcamp, PeerTube and media.ccc.de** are now
+  [plugins](/user-guide/plugins).
+- **A setting cannot be found.** Tap the magnifying glass at the top of **Settings**,
+  and type a word of its name.
+
+## Sharing and notifications
+
+- **PipePipe is not in the share menu.** Tap **More** at the end of the Android list.
+- **No notification, or no playback controls.** Open the Android settings, then **Apps
+  > PipePipe > Notifications**, and allow them.
+
+## Report a display problem
+
+Add a screenshot without private information, the Android version, the orientation of the
+screen, and whether the experimental interface is on.

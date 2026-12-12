@@ -1,59 +1,36 @@
 # Search and discovery
 
-Search is an extractor operation, not a playback operation. A playback fix or a
-WebView update should not be assumed to fix an empty search result.
+## A search gives nothing, or an error
 
-Search also has several distinct symptoms. Choose the description that matches:
+1. Try a short and common word. If it works, your first search was too precise.
+2. Tap **Retry**, or close PipePipe and open it again.
+3. Look at the message: YouTube can
+   [limit your network](./youtube-playback#youtube-limits-your-network) for searches as
+   well as for videos.
+4. Check the service shown at the top of the side menu. A search only covers that
+   service.
+5. Update PipePipe.
 
-- the request fails with an error;
-- results are empty for an ordinary public query;
-- results are present but an expected item is missing;
-- results are in an unexpected language/country;
-- only a filter, tab, or continuation is wrong.
+## Expected results are missing
 
-The last two can be service-result or localization problems, not failures to
-send the search request.
+- A [filter](./content-controls) may hide them: look at **Settings > Content Filter >
+  Apply filters to**.
+- A search filter may still be active: open the filter button of the search screen.
+- The results depend on **Settings > Content > Default content country**.
 
-## Before reporting
+## Titles in another language
 
-Test one simple, public query and record:
+YouTube chooses the language from the words you type; see [Interface and
+language](./interface-and-language#video-titles-are-in-another-language).
 
-- the service you searched (YouTube, BiliBili, NicoNico, or another service);
-- the exact query and one expected result;
-- the default content country;
-- the selected YouTube extraction endpoint when searching YouTube;
-- login state, experimental-new-UI state, and VPN/proxy state.
+## Report a search problem
 
-Attach the generated error report if PipePipe offers one. If the search works
-only sometimes, include the approximate time and whether results are empty,
-unrelated, or partially missing.
-
-For a missing expected item, include a direct public URL to that item and say
-whether opening the channel/page directly works. For an unexpected-language
-result, record the app language and Android language as well as content country.
-For a filter/tab problem, record the selected filter and whether it was changed
-before or after running the query.
-
-## One query, one comparison
-
-Do not test with a long private query or a changing trend page. Use a concise
-public phrase, copy it exactly into the report, and identify one expected public
-result. If you compare endpoint or network, change only one at a time and keep
-the service/query/country fixed.
-
-## Keep it separate
-
-Do not append a search complaint to a playback or WebView issue. The maintainer
-needs to inspect a different request and a different response path.
-
-## Search report template
+Give a search that anyone can repeat:
 
 ```text
-Service and exact query:
-Expected public result (URL if possible):
-Observed result (empty / missing / wrong / error):
-PipePipe version / Android version:
-Content country / app language / Android language:
-YouTube endpoint, login, experimental UI, VPN or proxy state:
-Time of the test and generated error report:
+Service and exact words searched:
+Result you expected (its address, if possible):
+What you get (nothing, something missing, an error):
+Content country and app language:
+PipePipe version:
 ```
