@@ -1,20 +1,49 @@
-# Android playback and integration
+# Picture, sound, and Android Auto
 
-## MediaCodec and video-surface failures
+## The picture stutters, freezes or stays black
 
-Does your video start and then freeze, or does PipePipe show an error? Open the
-report and search for `MediaCodec`. If it appears, the problem probably comes
-from your device's video decoder, not from your connection or YouTube
-extraction.
+The sound often continues normally. Your device has trouble decoding this video,
+or drawing it. Try these one at a time, and open the video again after each
+change:
 
-Do not change several settings at random. Match the text in your report to one
-row below, then try only the solution from that row.
+1. Update PipePipe. An earlier version played a choppy picture without sound, and
+   this is fixed.
+2. Lower the [quality during playback](/user-guide/settings-player#change-the-quality-while-a-video-plays),
+   for example to 720p.
+3. Open **Settings > Player > Enable advanced formats** and turn off **AV01**. If
+   it is not enough, turn off **HEVC**, then **VP9**.
+4. Open **Settings > Advanced > ExoPlayer settings** and turn on **Disable media
+   tunneling**.
+5. Restart the phone. Android can block its own video decoder until then.
 
-On a phone, swipe the table horizontally to see the test in the last column.
+If one of them changes nothing, put it back as it was before you try the next.
+
+### Only at high speed
+
+Above 2x, with a resolution higher than 720p, some devices cannot keep up. Lower
+the resolution, or turn off **AV01** and **VP9** as explained above.
+
+### There is no sound
+
+Check the volume of Android for media, then the mute button in the player.
+If only one video is silent, open the menu of the player and look at the audio
+track: another language may have been chosen.
+
+On BiliBili, turn off **HEVC** if the video does not start; see [Accounts and
+services](./accounts-and-services#bilibili-and-niconico).
+
+On a TV or a TV box, see [PipePipe on a TV](./tv).
+
+## You have an error report
+
+Open the report and look for `MediaCodec`. If the word is there, the problem
+comes from the video decoder of your device, not from your connection or from
+YouTube. Find in your report one of the texts below, and try only the solution of
+that row. On a phone, swipe the table to see the last column.
 
 | Evidence in the report | What it means | First test |
 | --- | --- | --- |
-| `video/av01` or a codec beginning with `av01` | The selected stream uses AV1. | Disable **AV01** under **Settings → Player → Enable advanced formats**, reopen the video, and try VP9 or AVC. |
+| `video/av01` or a codec beginning with `av01` | The selected stream uses AV1. | Disable **AV01** under **Settings > Player > Enable advanced formats**, reopen the video, and try VP9 or AVC. |
 | `video/x-vnd.on2.vp9` | The selected stream uses VP9. | Try AVC or a lower resolution. |
 | `video/avc` | The selected stream uses H.264/AVC. | Try a lower resolution, then the relevant MediaCodec workaround below if its marker appears in the stack trace. |
 | `format_supported=NO_EXCEEDS_CAPABILITIES` | The stream exceeds the capabilities Android reported for that decoder. | Select a lower resolution or a different codec. |
@@ -72,7 +101,7 @@ AV1 version.
 3. On the Settings screen, tap **Player**.
 
 <div class="screenshot-callout" role="img" aria-label="PipePipe Settings screen with Player highlighted">
-  <img src="/screenshots/pipepipe-settings-5.5.0-api36.png" alt="PipePipe Settings screen showing Player on Android 16">
+  <img src="/screenshots/pipepipe-settings-5.6.2-api36.png" alt="PipePipe Settings screen showing Player on Android 16">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
     <rect class="callout-box" x="12" y="295" width="1056" height="140" rx="28" />
     <path class="callout-arrow" d="M 900 540 L 980 440 M 930 470 L 980 440 L 968 500" />
@@ -136,42 +165,32 @@ Media3's decoder fallback, but that fallback only tries another decoder for the
 same format when decoder initialization fails. It does not replace an active
 AV1 stream with VP9 or AVC after a runtime decoder crash.
 
-### Use a MediaCodec workaround only when its marker matches
+### Two settings for rare cases
 
-In **Settings → Advanced → ExoPlayer settings**, try one relevant workaround at
-a time:
+In **Settings > Advanced > ExoPlayer settings**, two options work around defects
+of certain devices. Turn on one at a time, and only when your report contains the
+matching text in the table above.
 
-- **Disable MediaCodec asynchronous queueing** for compatibility problems that
-  may be caused by asynchronous queueing. This can reduce performance.
-- **Always use ExoPlayer's video output surface setting workaround** when the
-  failure occurs while Android changes the video output surface.
+- **Disable MediaCodec asynchronous queueing** can make playback less smooth.
+- **Always use ExoPlayer's video output surface setting workaround** is for
+  errors when the picture changes place: fullscreen, rotation, popup.
 
-Restart playback after each change and keep the report if it does not help.
-
-These switches trade compatibility for performance or use a different output
-path; they are not general quality/connection fixes. Record the original state,
-the one switch changed, a single tested URL/format, and the result. Reset the
-workaround if it did not help so later reports describe the normal state.
-
-If audio continues but video is black, flickers, or periodically stutters, give
-the selected codec/format and resolution. Advanced codecs or high resolution can
-expose decoder limitations that an ordinary lower-resolution stream does not.
-
-## Device-specific problems
-
-For an issue limited to one phone, ROM, tablet layout, TV mode, or Android
-version, include device model, Android/ROM version, display orientation, and
-whether it also occurs on another device. A device-specific report still needs
-the PipePipe version and reproducible steps; “works on my other phone” is a
-useful comparison, not the reproduction itself.
+Close the player and open the video again after each change. Turn the option off
+if it did not help.
 
 ## Android Auto
 
-Android Auto can hide applications installed outside Google Play. Enable Android
-Auto developer settings, allow unknown sources there, and reconnect the device.
-This affects app visibility in Android Auto; it does not grant network access or
-change YouTube playback behaviour.
+Android Auto hides the apps that do not come from Google Play.
 
-For Android Auto, say whether PipePipe is absent from the launcher, appears but
-will not open, or opens but cannot play. Include the Android Auto version, phone
-Android version, vehicle/head-unit context if relevant, and installation source.
+1. On your phone, open the Android Auto settings.
+2. Tap **Version** several times until the developer mode is offered, and accept.
+3. In the **⋮** menu, open **Developer settings** and turn on **Unknown
+   sources**.
+4. Reconnect the phone to the car.
+5. If PipePipe is still missing, check that **Settings > Advanced > Disable
+   Android Auto** is off in PipePipe.
+
+## Report a picture problem
+
+Give the model of the device, the Android version, the resolution, and attach the
+error report. Say if the same video plays at 480p: it helps a lot.
