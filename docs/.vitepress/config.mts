@@ -9,6 +9,19 @@ export default defineConfig({
 
     head: [["link", { rel: "icon", href: "/Docs-PipePipe/pipepipe.png" }]],
 
+    markdown: {
+        config(md) {
+            // French puts a space before ; : ! ? and inside « »: keep it on the same line.
+            md.core.ruler.push("french-spaces", ({ tokens, env }) => {
+                if (!env.relativePath?.startsWith("fr/")) return;
+                for (const token of tokens.flatMap((block) => block.children ?? [])) {
+                    if (token.type !== "text") continue;
+                    token.content = token.content.replace(/ (?=[;:!?»])|(?<=«) /g, " ");
+                }
+            });
+        },
+    },
+
     themeConfig: {
         logo: "/pipepipe.png",
         search: {
