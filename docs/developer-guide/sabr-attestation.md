@@ -29,7 +29,7 @@ One useful consequence of the lifetime is that a single attestation amortises ac
 The whole chain lives in the app, in [`LocalDomPoTokenProvider.kt`](https://github.com/InfinityLoop1308/PipePipeClient/blob/bd446b967f91cc71d32bf66ddc1f436666144735/app/src/main/java/org/schabi/newpipe/youtube/LocalDomPoTokenProvider.kt), because it needs a WebView:
 
 - **The challenge comes from the YouTube home page.** The same page says what the token must be bound to: the video (`CONTENT`), or the session (`SESSION`), which means the visitor data, or the Data Sync ID of a logged-in account.
-- **The same user agent is used everywhere**, in the WebView, for the challenge and for GenerateIT: the WebView's own one, without the `wv` mark. A different value at one step is enough for YouTube to keep asking for an attestation.
+- **One user agent is used from the home page to GenerateIT**: the WebView's own one, without the `wv` mark. The player request that follows sends the MWEB one. A different value at one of the first three steps is enough for YouTube to keep asking for an attestation.
 - **The minter is kept** until one minute before the end of its lifetime, and prepared when the app starts, so that a video does not wait for it.
 
 A token can still be refused. Every token of one minter is then refused too, so retrying with another one from the same place is useless. [`SabrAttestationRetryHandler.java`](https://github.com/InfinityLoop1308/PipePipeClient/blob/bd446b967f91cc71d32bf66ddc1f436666144735/app/src/main/java/org/schabi/newpipe/youtube/SabrAttestationRetryHandler.java) throws that minter away, resets the state of the session, and mints from a new one, at most three times in a row. The first media received gives the three attempts back.

@@ -58,5 +58,5 @@ every endpoint. See [SABR in the extractor](./sabr) for the exact condition.
 
 The extractor exposes the `SABR` stream metadata and also provides the
 `YoutubeSabrSession` driver used to turn requests into completed segments. The
-application still owns the Media3 bridge, buffering policy and token provider;
+application still owns the ExoPlayer bridge, buffering policy and token provider;
 the complete protocol explanation is in the [SABR Guide](/developer-guide/introduction).

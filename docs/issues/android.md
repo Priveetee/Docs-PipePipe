@@ -161,7 +161,7 @@ the failing decoder actually changed.
 
 AV1 is not enabled by default. If you enable it, PipePipe currently prefers AV1
 over VP9, HEVC, and AVC at the same resolution. PipePipe also enables
-Media3's decoder fallback, but that fallback only tries another decoder for the
+ExoPlayer's decoder fallback, but that fallback only tries another decoder for the
 same format when decoder initialization fails. It does not replace an active
 AV1 stream with VP9 or AVC after a runtime decoder crash.
 

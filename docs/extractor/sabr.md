@@ -39,7 +39,7 @@ The current division of labour is:
   media.
 
 In PipePipeClient, `SabrSessionHelper` validates the extractor metadata and
-creates the session, `SabrMediaBridge` translates Media3 segment demand into
+creates the session, `SabrMediaBridge` translates ExoPlayer segment demand into
 preparation/playback requests, and `SabrRequestCoordinator` serializes retries,
 backoff and attestation recovery. Downloads use the same extractor session from
 `SabrDownloader`, then remux the collected audio/video files. The local DOM
