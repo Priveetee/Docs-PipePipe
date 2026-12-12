@@ -10,7 +10,9 @@ Ce que le navigateur charge est un petit interpréteur stable. Cet interpréteur
 
 La vraie logique vit donc plusieurs couches en dessous de tout ce que vous pouvez lire.
 
-![Les couches de BotGuard](/diagrams/botguard-layers.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/botguard-layers.svg-->
+</div>
 
 L'interpréteur lit le bytecode chiffré, l'exécute dans sa propre VM, et la VM finit par produire un snapshot. Ce snapshot est ce que le client envoie à Google pour l'attestation. Il est lui-même chiffré avant de partir, donc même la sortie est opaque.
 

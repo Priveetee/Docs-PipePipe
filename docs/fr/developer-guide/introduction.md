@@ -19,14 +19,16 @@ documentent un cas de comptage de segments sur une vidéo très longue ; leurs
 pages indiquent leur état actuel. YouTube fait évoluer ce flux : cette page
 explique l'architecture et renvoie au code vivant pour les détails.
 
-Pour entrer dans le code, regardez [`SabrResponseDecoder.java`](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/main/extractor/src/main/java/org/schabi/newpipe/extractor/services/youtube/sabr/protocol/SabrResponseDecoder.java)
-et [`YoutubeSabrSession.java`](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/main/extractor/src/main/java/org/schabi/newpipe/extractor/services/youtube/sabr/YoutubeSabrSession.java)
-côté extracteur, puis [`SabrDashMediaSource.java`](https://github.com/InfinityLoop1308/PipePipeClient/blob/dev/app/src/main/java/org/schabi/newpipe/player/datasource/SabrDashMediaSource.java)
+Pour entrer dans le code, regardez [`SabrResponseDecoder.java`](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/60fbf00ea3e4bad4570b1788195008f73d46d0e6/extractor/src/main/java/org/schabi/newpipe/extractor/services/youtube/sabr/protocol/SabrResponseDecoder.java)
+et [`YoutubeSabrSession.java`](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/60fbf00ea3e4bad4570b1788195008f73d46d0e6/extractor/src/main/java/org/schabi/newpipe/extractor/services/youtube/sabr/YoutubeSabrSession.java)
+côté extracteur, puis [`SabrDashMediaSource.java`](https://github.com/InfinityLoop1308/PipePipeClient/blob/bd446b967f91cc71d32bf66ddc1f436666144735/app/src/main/java/org/schabi/newpipe/player/datasource/SabrDashMediaSource.java)
 côté client.
 
 L'ancienne approche était surtout sans état. On résolvait une URL ou un manifeste, puis on téléchargeait les octets. SABR fonctionne plutôt comme une conversation. Le client ouvre une session et continue de dialoguer avec le serveur, en envoyant son état de lecture courant et en recevant le média par petits morceaux, jusqu'à la fin de la lecture.
 
-![Pipeline SABR](/diagrams/sabr-pipeline.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/fr/sabr-pipeline.svg-->
+</div>
 
 Le schéma ci-dessus résume toute l'histoire en une image. Le client lit la configuration de streaming depuis la réponse du player, construit une requête et l'envoie. Le serveur répond avec un corps UMP qui transporte des parties typées, dont certaines sont du média et d'autres des instructions pour la requête suivante. Tant que le média continue d'arriver, le client assemble l'audio et la vidéo. Quand le serveur décide que le flux est protégé, il arrête d'envoyer du média jusqu'à ce que le client présente un Proof of Origin token valide.
 
