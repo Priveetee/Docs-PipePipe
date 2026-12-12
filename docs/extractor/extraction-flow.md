@@ -2,7 +2,9 @@
 
 Here is one request end to end: a YouTube watch URL turned into a `StreamInfo`. The skeleton is the same for every service and every content type. Only `onFetchPage` and the getters change.
 
-![Extraction flow](/diagrams/extraction-flow.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/extraction-flow.svg-->
+</div>
 
 ## From URL to extractor
 
@@ -20,39 +22,37 @@ getInfo(url)
 
 `getInfo(extractor)` calls `extractor.fetchPage()` once, which delegates to the concrete `onFetchPage(Downloader)`. This is where the I/O lives.
 
-Take `YoutubeStreamExtractor.onFetchPage` as the concrete case. It reads the `videoId` from `getId()` and fires several InnerTube requests in parallel through the downloader's async API (`CancellableCall`):
+Take `YoutubeStreamExtractor.onFetchPage` as the concrete case. It first calls `NewPipe.checkWebViewAvailable()`, which stops the extraction straight away when the app cannot create a WebView. Then it reads the `videoId` from `getId()` and fires several InnerTube requests in parallel through the downloader's async API (`CancellableCall`):
 
 - a **web** player response,
-- the selected app player response, **VisionOS** by default when signed out and **MWEB** when the account has cookies,
-- the **next** endpoint for metadata,
-- best-effort side calls (return-dislike, SponsorBlock, and an Android Reel response used only as a fallback for some failures).
+- the **next** endpoint for the metadata, which is required,
+- the player response of the selected endpoint: **VisionOS** by default when signed out, **MWEB** when the account has cookies, or **TV (Samsung)**,
+- an **Android Reel** response, only with VisionOS, used as a fallback for some failures,
+- the dislike count, only when the option is on; nothing waits for it.
 
-The selected endpoint is not hard-coded in this method. `NewPipe.getYoutubePlayerClient()` accepts
-`visionos`, `mweb`, or the internal `tv_downgraded` value. The Android client currently exposes
-VisionOS and MWEB in Advanced settings; the old Android-VR endpoint is not a current option.
-The anonymous default is **VisionOS**, a client YouTube is retiring, so the
-advice for a 0:59 `403` is covered in
-[Inside the YouTube service](./youtube-service#the-visionos-wind-down) and in the
+On a live stream with **TV (Samsung)**, one more MWEB request follows to get the HLS manifest.
+
+The endpoint comes from `NewPipe.getYoutubePlayerClient()`. Which values exist, and why VisionOS is on its way out, is covered in
+[Inside the YouTube service](./youtube-service#the-visionos-wind-down) and, for users, in the
 [playback guide](/issues/youtube-playback#playback-stops-around-1-minute-with-a-403).
 
 ```java
 public void onFetchPage(@Nonnull final Downloader downloader) {
+    NewPipe.checkWebViewAvailable();
     final String videoId = getId();
     ...
-    CancellableCall webPageCall = YoutubeParsingHelper.getWebPlayerResponse(...);
+    final CancellableCall webPageCall = YoutubeParsingHelper.getWebPlayerResponse(...);
+    final CancellableCall nextDataCall = getJsonPostResponseAsync(NEXT, body, ...);
     final CancellableCall jsonPlayerCall;
     switch (NewPipe.getYoutubePlayerClient()) {
-        case "visionos": case "tv_simply": case "tv_downgraded":
+        case "visionos":
+        case "tv_samsung":
             jsonPlayerCall = fetchConfiguredJsonPlayer(...);
-            break;
-        case "web":
-            jsonPlayerCall = fetchWebJsonPlayer(...);
             break;
         default:
             jsonPlayerCall = fetchMwebJsonPlayer(...);
             break;
     }
-    CancellableCall nextDataCall = getJsonPostResponseAsync(NEXT, body, ...);
     ...
 }
 ```
@@ -63,17 +63,19 @@ Why several clients at once: different InnerTube clients expose different stream
 
 ## Building the model
 
-Once the page is fetched, `getInfo` runs three passes. Each is wrapped so that a failure in one becomes a collected error on the `StreamInfo` rather than a total loss:
+Once the page is fetched, `getInfo` runs three passes. The first two must succeed; the last one collects its errors on the `StreamInfo`:
 
 ```java
-streamInfo = extractImportantData(extractor); // id, url, name, type, duration, age limit
+streamInfo = extractImportantData(extractor); // url, type, id, name, age limit
 extractStreams(streamInfo, extractor);        // audio / video / video-only / subtitles
-extractOptionalData(streamInfo, extractor);   // description, thumbnails, uploader, related
+extractOptionalData(streamInfo, extractor);   // duration, description, uploader, ...
 ```
 
-- **`extractImportantData`** builds the `StreamInfo` and is the one pass that must succeed. The YouTube path here also disambiguates age-restricted from country-blocked and throws `ContentNotAvailableException` with the real server message instead of a misleading one.
-- **`extractStreams`** pulls the playable formats. This is what the player ultimately consumes, and where the `DeliveryMethod` (progressive, DASH, HLS, SABR) is decided. That is the subject of [Streams and delivery](./streams-and-delivery).
+- **`extractImportantData`** builds the `StreamInfo` from the fields nothing works without. The YouTube path here also disambiguates age-restricted from country-blocked and throws `ContentNotAvailableException` with the real server message instead of a misleading one.
+- **`extractStreams`** pulls the playable formats, and fails when there is none at all. This is what the player ultimately consumes, and where the `DeliveryMethod` (progressive, DASH, HLS, SABR) is decided. That is the subject of [Streams and delivery](./streams-and-delivery).
 - **`extractOptionalData`** is best-effort. A missing description or thumbnail degrades one field, it does not fail the video.
+
+SponsorBlock is separate: `getInfo` starts its request in its own thread before `fetchPage()`, and waits at most three more seconds for it at the end. See [SponsorBlock](./sponsorblock).
 
 ## The same skeleton everywhere
 

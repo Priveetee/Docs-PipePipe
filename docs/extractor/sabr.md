@@ -10,8 +10,10 @@ between extraction, requests, decoding and media assembly.
 
 SABR streams are only built on the **MWEB** path.
 `ensureStreamsAreCached()` calls `buildSabrStreams()` when the selected endpoint
-is `mweb`, the item is neither a live nor a post-live stream, and the player
-response carries a SABR streaming URL. Every other combination extracts direct
+is `mweb`, the item is not a livestream in progress, and the player response
+carries a SABR streaming URL. A livestream that has ended therefore uses SABR
+too: the session carries the whole recording, without a manifest of thousands of
+segments. Every other combination extracts direct
 formats instead, which is why switching the endpoint to VisionOS does not work
 around a SABR problem: it leaves the SABR path and takes the older delivery
 route YouTube is winding down.
@@ -63,12 +65,12 @@ provider supplies the PO token; it is not a second SABR implementation.
 | Area | Current classes |
 | --- | --- |
 | Player response | `YoutubeStreamExtractor`, `YoutubeSabrInfo`, `YoutubeSabrInfo.Format` |
-| Session and requests | `YoutubeSabrSession`, `YoutubeSabrRequest`, `YoutubeSabrRequest.Track`, `YoutubeSabrRequestHelper` |
+| Session and requests | `YoutubeSabrSession`, `YoutubeSabrRequest`, `YoutubeSabrRequest.Track`, `YoutubeSabrRequestHelper`, `SabrInfoReloader` |
 | Response and UMP | `YoutubeSabrResponse`, `SabrResponseDecoder`, `SabrStreamingResponseReader`, `UmpReader`, `SabrProto` |
-| Media assembly | `SabrMediaSegment`, `SabrMediaSegmentCollector`, `SabrMediaHeader`, `SabrFormatInitializationMetadata` |
+| Media assembly | `SabrMediaSegment`, `SabrSelfInitializingSegment`, `SabrMediaSegmentCollector`, `SabrMediaHeader`, `SabrFormatInitializationMetadata` |
 | Timelines | `YoutubeSabrFormatTimeline`, `SabrSegmentIndex`, `SabrMp4SegmentIndexParser`, `SabrWebmSegmentIndexParser` |
 | Diagnostics | `YoutubeSabrSessionDiagnostics`, `YoutubeSabrSession.TraceSnapshot` |
-| Errors | `SabrProtocolException`, `SabrRecoverableException`, `SabrAttestationException` |
+| Errors | `SabrProtocolException`, `SabrRecoverableException`, `SabrAttestationException`, `SabrReloadException` |
 
 The class map intentionally lists only classes present in the current
 PipePipeExtractor source. Older documentation referred to probe, profile and

@@ -13,6 +13,13 @@ There are two public request factories:
 - `YoutubeSabrRequest.playback(playerTimeMs, playbackRate, tracks)` declares the
   active audio/video tracks and their buffered timeline positions.
 
+Both accept an extra `bufferByteBudget`. It is a hint for the server's read-ahead,
+per track: a small value brings smaller batches, more often. It is not a hard
+limit on the response, and `0` leaves the server's own policy unchanged.
+PipePipe sends `1`, so that the next few segments arrive instead of minutes of
+media kept in memory (see
+[`SabrMediaBridge.java`](https://github.com/InfinityLoop1308/PipePipeClient/blob/bd446b967f91cc71d32bf66ddc1f436666144735/app/src/main/java/org/schabi/newpipe/player/datasource/SabrMediaBridge.java)).
+
 Every request must contain at least one track. It cannot contain two audio tracks,
 two video tracks, or the same itag as both audio and video. A track may carry a
 `YoutubeSabrFormatTimeline` and the last buffered sequence number.
@@ -59,26 +66,34 @@ The current encoder writes the following fields:
 | 40 | enabled track mode (`1` audio-only, `2` video-only, `0` both and omitted) |
 | 46 | DRC enabled when the selected audio format is DRC |
 | 69 | selected audio track id, when present |
+| 74 | audio read-ahead hint, when `bufferByteBudget` is positive |
+| 75 | video read-ahead hint, when `bufferByteBudget` is positive |
 
 The nested client info in `streamerContext` identifies MWEB (client id `2`),
 the client version, and the `en-US`/`US` localization used by the helper.
 
 ## Buffered ranges
 
-For a track with a parsed timeline and `bufferedThrough > 0`, the helper writes a
-range containing:
+For a track with a timeline, and once `bufferedThrough` has reached the first
+sequence of that timeline, the helper writes a range containing:
 
 | Field | Value |
 | --- | --- |
 | `formatId` | itag, last-modified value and xtags |
-| `startTimeMs` | `0` |
-| `durationMs` | end time of the last buffered sequence |
-| `startSegmentIndex` / `endSegmentIndex` | `1` / the bounded buffered sequence |
+| `startTimeMs` | start of the first sequence, `0` for an ordinary video |
+| `durationMs` | end of the last buffered sequence, minus that start |
+| `startSegmentIndex` / `endSegmentIndex` | first sequence of the timeline (`1` for an ordinary video) / the bounded buffered sequence |
 | time-range timescale | `1000` |
 
 `YoutubeSabrFormatTimeline` is built from initialization bytes with the MP4 or
 WebM segment-index parser. It maps sequence numbers to start/end times and maps
 a requested time back to the first segment whose end is after that time.
+
+An ended livestream has no such index. Its timeline comes from the live metadata
+and can start at any sequence, see
+[Media, segments, and the index](./sabr-media#ended-livestreams). Its player time is
+raised to at least 1 ms, because a request at time zero looks like a cold start and
+does not select any track.
 
 ## `streamerContext`
 

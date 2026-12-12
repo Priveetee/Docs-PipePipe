@@ -2,13 +2,15 @@
 
 The extractor is built around one abstract factory per service. Everything else, URL handling, fetching, paging, model building, hangs off that factory in a fixed shape. Learn the shape once and every service reads the same way.
 
-![Extractor architecture](/diagrams/extractor-architecture.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/extractor-architecture.svg-->
+</div>
 
 ## Bootstrap: `NewPipe` and `ServiceList`
 
 Nothing works until the library is initialised. `NewPipe.init(Downloader d)` is called once at startup (overloads take a `Localization` and a `ContentCountry`). It stores the downloader and the default localization globally.
 
-`ServiceList` is the registry: a fixed array of `StreamingService` instances, each created with a constant `serviceId`. That id is assigned here and nowhere else, so it stays stable across runs and can be persisted. Lookups go through `NewPipe`:
+`ServiceList` is the registry of `StreamingService` instances: the built-in ones, each created with a constant `serviceId`, and the ones a [plugin](./plugins) adds at runtime through `register()`. An id stays the same across runs, so it can be persisted. Lookups go through `NewPipe`:
 
 ```java
 NewPipe.getService(int serviceId)
@@ -21,7 +23,7 @@ Every `Extractor` pulls the downloader from `NewPipe.getDownloader()` in its con
 
 ## `StreamingService`: the per-service factory
 
-A service is an `abstract class StreamingService`, constructed with `(int id, String name, List<MediaCapability>)`. The id comes from `ServiceList`, never from inside the implementation. Its `ServiceInfo` carries the capabilities the rest of the code checks before offering a feature:
+A service is an `abstract class StreamingService`, constructed with `(int id, String name, List<MediaCapability>)`. The id comes from `ServiceList`, or from the host for a plugin, never from inside the implementation. Its `ServiceInfo` carries the capabilities the rest of the code checks before offering a feature:
 
 ```java
 enum MediaCapability { AUDIO, VIDEO, LIVE, COMMENTS, BULLET_COMMENTS, SPONSORBLOCK }

@@ -22,7 +22,8 @@ immutable `YoutubeSabrInfo` object consumed by `YoutubeSabrSession`:
 
 `YoutubeSabrInfo` contains the video id, CPN, client version, visitor data,
 resolved SABR endpoint, ustreamer configuration, optional PO token, and the
-format list. A format keeps its parsed `ItagItem`, MIME type, codec-related
+format list, and tells with `isPostLive()` whether the video is a livestream that has
+ended. A format keeps its parsed `ItagItem`, MIME type, codec-related
 metadata, audio-track identity, DRC flag, initialization URL/range, and the
 approximate duration. The class deliberately exposes no HTTP or decoder state.
 

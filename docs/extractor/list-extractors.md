@@ -2,7 +2,9 @@
 
 Most extractors return a list, and they all share one base, `ListExtractor`, and one result shape, `ListInfo`. This page covers the list types beyond search and comments.
 
-![List extractor family](/diagrams/list-extractors.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/list-extractors.svg-->
+</div>
 
 ## `ListInfo`: the list result
 
@@ -23,7 +25,7 @@ A `ChannelExtractor` is a `ListExtractor<StreamInfoItem>`. Its required fields a
 A channel is not one flat list. `getTabs()` returns a `List<ListLinkHandler>`, one per tab, and each tab is its own `ChannelTabExtractor` (a `ListExtractor<InfoItem>`). The tab name is the handler's first content filter, drawn from the `ChannelTabs` constants:
 
 ```java
-VIDEOS, TRACKS, SHORTS, LIVESTREAMS, CHANNELS, PLAYLISTS, PODCASTS, ALBUMS, SEARCH
+VIDEOS, TRACKS, SHORTS, LIVESTREAMS, CHANNELS, PLAYLISTS, PODCASTS, COURSES, ALBUMS, SEARCH
 ```
 
 So "the videos of this channel" and "the playlists of this channel" are two `ChannelTabExtractor`s built from two handlers and fetched independently.
@@ -49,4 +51,4 @@ kioskList.addKioskEntry(extractorFactory, listLinkHandlerFactory, id);
 kioskList.setDefaultKiosk(id);
 ```
 
-Each entry pairs a `KioskExtractorFactory` (builds the extractor for a url + kiosk id) with a link-handler factory. That is how YouTube exposes Trending, BiliBili its Recommended / Top-100, and the PeerTube and media.ccc.de plugins their Trending / Recent / Local and conferences, all behind one uniform `getKioskList()`.
+Each entry pairs a `KioskExtractorFactory` (builds the extractor for a url + kiosk id) with a link-handler factory. That is how YouTube exposes Recommended Lives, BiliBili its Recommended / Top 100, and the PeerTube and media.ccc.de plugins their Trending / Recent / Local and conferences, all behind one uniform `getKioskList()`.

@@ -41,9 +41,10 @@ apply a server-initiated seek itself; the application decides how to rebuild a
 
 ### `RELOAD_PLAYER_RESPONSE` — id 46
 
-The decoder sets `reloadRequested`. `YoutubeSabrSession` surfaces this as a
-protocol error; fetching a new player response and creating a new
-`YoutubeSabrInfo` is an application-level recovery step.
+The decoder sets `reloadRequested` and keeps the reload token. `YoutubeSabrSession`
+gives that token to the installed `SabrInfoReloader` and continues with the fresh
+`YoutubeSabrInfo`, or throws `SabrReloadException`; see
+[The session driver](./sabr-session#bounded-recovery).
 
 ### `PLAYBACK_START_POLICY` — id 47
 
@@ -76,10 +77,12 @@ The session currently consumes:
 | 3 | live-head sequence number |
 | 4 | live-head time in milliseconds |
 | 8 | post-live DVR flag |
+| 12 / 13 | start of the seekable window, ticks / timescale |
+| 14 / 15 | end of the seekable window, ticks / timescale |
 
 Receiving the part marks the session live. The values are available through
-`isLive()`, `getLiveHeadSequenceNumber()`, `getLiveHeadTimeMs()` and
-`isPostLiveDvr()`.
+`isLive()`, `getLiveHeadSequenceNumber()`, `getLiveHeadTimeMs()`,
+`isPostLiveDvr()`, `getLiveSeekableStartTimeMs()` and `getLiveSeekableEndTimeMs()`.
 
 ## Format and media controls
 

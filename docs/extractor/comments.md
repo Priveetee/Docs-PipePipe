@@ -6,6 +6,8 @@ Two comment systems live side by side: ordinary threaded comments, and bullet co
 
 A `CommentsExtractor` is a `ListExtractor<CommentsInfoItem>`; `CommentsInfo.getInfo(url)` drives it like any list, with `getMoreItems` for pagination. It can report the whole section off via `isCommentsDisabled()`.
 
+A service that can sort comments returns the choices with `getSortOrders()`, in the order they are shown, and receives the index the viewer picked through `setSortOrder(int)`. The list is empty by default, and the app then shows no sort button.
+
 A `CommentsInfoItem` is rich:
 
 ```java

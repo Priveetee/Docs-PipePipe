@@ -72,6 +72,18 @@ time, duration and computed end time. `YoutubeSabrFormatTimeline` maps a sequenc
 to its time range and maps a requested time to the first segment ending after
 that time.
 
+### Ended livestreams
+
+An ended livestream has neither a `sidx` box nor `Cues`. The timeline is built with
+`YoutubeSabrFormatTimeline.fromLiveMetadata(session, format)`, which returns `null`
+until the session knows the seekable window. It starts at `getStartSequence()`, which
+is rarely `1`, and gives every sequence the same duration.
+
+There is no separate initialization segment either: each segment starts with its own
+`ftyp` and `moov` boxes. `SabrSelfInitializingSegment.initializationEnd(data)` finds
+where they end, so that the client keeps them once as initialization data and strips
+them from the following segments.
+
 The current extractor does not contain the former `SabrSegmentRequest` or
 `YoutubeSabrStreamState` classes. Segment selection and buffered-range policy
 are responsibilities of the caller that builds `YoutubeSabrRequest`.

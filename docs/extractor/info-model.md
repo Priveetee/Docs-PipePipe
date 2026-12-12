@@ -2,7 +2,9 @@
 
 Extraction produces two shapes of data: a full `Info` for the single thing you opened, and a list of `InfoItem` cards for everything else. Both are built the same error-tolerant way.
 
-![The InfoItem model](/diagrams/info-model.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/info-model.svg-->
+</div>
 
 ## `Info`: the heavy object
 

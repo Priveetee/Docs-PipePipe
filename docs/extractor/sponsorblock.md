@@ -2,7 +2,9 @@
 
 SponsorBlock segments (sponsor, intro, outro, ...) are extracted alongside the stream so the player can skip or mark them. It is a capability a service opts into, not part of core stream extraction.
 
-![SponsorBlock fetch](/diagrams/sponsorblock.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/sponsorblock.svg-->
+</div>
 
 ## The model
 

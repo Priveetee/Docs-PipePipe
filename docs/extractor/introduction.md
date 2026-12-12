@@ -6,7 +6,9 @@ structured results: a video with its streams, a channel with its tabs, a
 playlist, a page of results, or a comment thread. The app supplies the network
 downloader and turns those results into screens, playback, and downloads.
 
-![Extractor overview](/diagrams/extractor-overview.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/extractor-overview.svg-->
+</div>
 
 It started as a fork of NewPipe's extractor, and the package path (`org.schabi.newpipe.extractor`) still shows it. That is worth stating once and then setting aside: the two codebases have diverged heavily. Services, abstractions, parsing, and behavior differ enough that NewPipe's documentation, issues, and patches rarely map cleanly onto PipePipe. Treat this as its own codebase, not a NewPipe mirror.
 

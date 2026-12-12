@@ -2,7 +2,9 @@
 
 The extractor never opens a socket itself. Every network call goes through one abstraction, `Downloader`, which the host application implements. That keeps the extractor free of any HTTP library and lets the app own cookies, caching, user agents, and proxying.
 
-![The Downloader](/diagrams/downloader.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/downloader.svg-->
+</div>
 
 ## The contract
 
@@ -10,7 +12,7 @@ The extractor never opens a socket itself. Every network call goes through one a
 
 ```java
 public abstract Response execute(@Nonnull Request request)
-        throws IOException, ReCaptchaException;
+        throws IOException, AntiBotException;
 ```
 
 The convenience methods are the ones extractors actually call: `get(url[, headers][, localization])`, `head(url)`, `post(url, headers, data[, localization])`, `options(url, headers)`. Implement `execute` and they all work.

@@ -2,7 +2,9 @@
 
 YouTube is the largest and most volatile service, and the one most likely to send you into the code. This is the map.
 
-![Inside the YouTube service](/diagrams/youtube-service.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/youtube-service.svg-->
+</div>
 
 ## InnerTube clients
 
@@ -11,20 +13,20 @@ own internal RPC, by sending the context expected by an official client. A
 context contains a client name/version, platform or device details, locale, and
 the endpoint being called.
 
-The current player paths are selected in `YoutubeStreamExtractor`:
+The player paths are selected in `YoutubeStreamExtractor`:
 
 ```java
-fetchVisionOsJsonPlayer(...)       // anonymous VisionOS path
-fetchMwebJsonPlayer(...)           // MWEB player response; SABR for ordinary VOD
-fetchWebJsonPlayer(...)            // WEB response used by internal paths
-fetchConfiguredJsonPlayer(...)     // TVHTML5 fallbacks used internally
+fetchConfiguredJsonPlayer(...)     // VisionOS or TV (Samsung), signed out
+fetchMwebJsonPlayer(...)           // MWEB: SABR for videos and ended livestreams
+fetchMwebHlsManifest(...)          // MWEB live manifest for TV (Samsung)
+fetchAndroidReelMuxedFormats(...)  // fallback used only with VisionOS
 ```
 
-The Android app currently exposes **VisionOS** and **MWEB (SABR)** while signed
-out, and keeps signed-in sessions on **MWEB (SABR)**. The old Android VR picker
-option is no longer part of the current client. `web`, `tv_simply`, and
-`tv_downgraded` remain implementation/fallback names rather than user-facing
-choices; the TV downgraded path also has special live/HLS handling.
+| Endpoint in the app | Internal value | Signed out | Signed in | Ordinary video | Ended livestream | Livestream |
+| --- | --- | --- | --- | --- | --- | --- |
+| **VisionOS** | `visionos` | Default | No | Direct URLs | HLS | HLS |
+| **MWEB (SABR)** | `mweb` | Yes | Only choice | SABR | SABR | HLS |
+| **TV (Samsung)** | `tv_samsung` | Yes | No | Direct URLs | HLS | HLS, through MWEB |
 
 ### The VisionOS wind-down
 
@@ -38,19 +40,15 @@ response still parses and still lists formats; a later media chunk comes back as
 HTTP 403. In user reports that appears as `Source error`,
 `ERROR_CODE_IO_BAD_HTTP_STATUS`, and usually a stop around 0:59.
 
-Maintainer answers since September 2026 recommend the same move: switch
-**Settings → Advanced → YouTube extraction endpoint** to **MWEB (SABR)**
-([#2931](https://github.com/InfinityLoop1308/PipePipe/issues/2931),
-[#2935](https://github.com/InfinityLoop1308/PipePipe/issues/2935),
-[#2992](https://github.com/InfinityLoop1308/PipePipe/issues/2992)). MWEB is also
-the only path that builds SABR streams, so it is the one that keeps receiving
-work. It is not a free fix: MWEB needs `googleapis.com` and `google.com`
-reachable for the proof-of-origin token, so a DNS filter breaks it in a
-different way.
+The way out is **Settings > Advanced > YouTube extraction endpoint**, set to
+**MWEB (SABR)**. MWEB is also the only path that builds SABR streams, so it is
+the one that keeps receiving work. It is not a free fix: MWEB needs
+`googleapis.com` and `google.com` reachable for the proof-of-origin token, so a
+DNS filter breaks it in a different way.
 
 One detail worth knowing in the code: `NewPipe.setYoutubePlayerClient()` accepts
-only `mweb`, `visionos`, and the internal `tv_downgraded`. Any other value,
-including a leftover preference from an older build, falls back to `visionos`.
+only `mweb`, `visionos`, and `tv_samsung`. Any other value, including a leftover
+preference from an older build, falls back to `visionos`.
 
 Client ids and versions live in `ClientsConstants` and the request helpers.
 Requests POST to `youtubei/v1/<endpoint>` (`player`, `next`, `browse`, `search`)
@@ -108,9 +106,9 @@ Some YouTube formats do not arrive as a ready manifest, so the `dashmanifestcrea
 The newest delivery path is **SABR**, YouTube's session protocol, and it has its
 own package (`services/youtube/sabr`, including `YoutubeSabrSession`,
 `YoutubeSabrRequest`, `YoutubeSabrRequestHelper`, `YoutubeSabrResponse`,
-`SabrResponseDecoder`, and `UmpReader`). In the current extractor, MWEB uses the
-SABR stream builder for ordinary non-live videos when the player response
-contains SABR data; live and post-live paths can use HLS or other direct formats.
+`SabrResponseDecoder`, and `UmpReader`). MWEB uses it for
+ordinary videos and for ended livestreams, when the player response contains a
+SABR streaming URL; a livestream in progress uses HLS.
 The stream extractor exposes SABR formats and the session driver returns
 completed media segments. The dedicated [SABR Guide](/developer-guide/introduction)
 covers that protocol end to end.
