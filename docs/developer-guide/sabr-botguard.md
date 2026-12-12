@@ -10,7 +10,9 @@ What the browser loads is a small, stable interpreter. That interpreter does not
 
 So the real logic lives several layers down from anything you can read.
 
-![BotGuard layers](/diagrams/botguard-layers.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/botguard-layers.svg-->
+</div>
 
 The interpreter reads the encrypted bytecode, runs it inside its own VM, and the VM eventually produces a snapshot. That snapshot is what the client sends to Google for attestation. It is itself encrypted before it leaves, so even the output is opaque.
 

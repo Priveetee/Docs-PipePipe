@@ -6,9 +6,11 @@ To return protected media, SABR needs a Proof of Origin token in the request con
 
 Getting a token is a chain of steps. The client fetches a challenge, runs it, sends the result to Google, gets an integrity token back, and mints a token bound to the specific video.
 
-![Attestation flow](/diagrams/attestation-flow.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/attestation-flow.svg-->
+</div>
 
-It starts when the client fetches an attestation challenge from YouTube. That challenge runs inside BotGuard, the VM described in [Inside BotGuard](./sabr-botguard), which measures the environment and produces a snapshot. The snapshot goes to a Google endpoint called GenerateIT, which checks it and returns an integrity token. From that integrity token the client mints a Proof of Origin token for the video it wants to play, and places it in the SABR request context.
+It starts when the client fetches an attestation challenge from YouTube. That challenge runs inside BotGuard, the VM described in [Inside BotGuard](./sabr-botguard), which measures the environment and produces a snapshot. The snapshot goes to a Google endpoint called GenerateIT, which checks it and returns an integrity token. From that integrity token the client mints a Proof of Origin token and places it in the player request and in the SABR request context.
 
 ## What the server returns
 
@@ -18,7 +20,19 @@ A valid snapshot gives back a token together with a lifetime, around twelve hour
 
 One useful consequence of the lifetime is that a single attestation amortises across many videos. You do not need to run the whole challenge for every video. The expensive part runs once, and from it the client can mint per video tokens for as long as the integrity token is valid.
 
-![Token lifecycle](/diagrams/token-lifecycle.png)
+<div class="tt-diagram" tabindex="0">
+<!--@include: @/diagrams/en/token-lifecycle.svg-->
+</div>
+
+## How PipePipe does it
+
+The whole chain lives in the app, in [`LocalDomPoTokenProvider.kt`](https://github.com/InfinityLoop1308/PipePipeClient/blob/bd446b967f91cc71d32bf66ddc1f436666144735/app/src/main/java/org/schabi/newpipe/youtube/LocalDomPoTokenProvider.kt), because it needs a WebView:
+
+- **The challenge comes from the YouTube home page.** The same page says what the token must be bound to: the video (`CONTENT`), or the session (`SESSION`), which means the visitor data, or the Data Sync ID of a logged-in account.
+- **The same user agent is used everywhere**, in the WebView, for the challenge and for GenerateIT: the WebView's own one, without the `wv` mark. A different value at one step is enough for YouTube to keep asking for an attestation.
+- **The minter is kept** until one minute before the end of its lifetime, and prepared when the app starts, so that a video does not wait for it.
+
+A token can still be refused. Every token of one minter is then refused too, so retrying with another one from the same place is useless. [`SabrAttestationRetryHandler.java`](https://github.com/InfinityLoop1308/PipePipeClient/blob/bd446b967f91cc71d32bf66ddc1f436666144735/app/src/main/java/org/schabi/newpipe/youtube/SabrAttestationRetryHandler.java) throws that minter away, resets the state of the session, and mints from a new one, at most three times in a row. The first media received gives the three attempts back.
 
 ## Why this cannot be done offline
 
