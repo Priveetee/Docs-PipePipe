@@ -1,27 +1,102 @@
 # Listas, historial y suscripciones
 
-## Listas y cola
+## "Novedades" no se actualiza
 
-Para una lista en línea vacía, incompleta o que no carga, incluye URL, servicio, sesión, endpoint y resultado al reabrir. Para lista local, añade orden y acción que cambió la lista.
+### Algunos canales no se cargan
 
-Una lista en línea es dato del servicio; una lista local es dato de PipePipe. Di siempre cuál. Para la primera, indica si falla cada página/continuación o solo faltan elementos posteriores. Para la segunda, ofrece la secuencia exacta de edición/navegación y si la precedió importación u ordenación.
+1. Espera a que termine la actualización: el contador está en la notificación.
+2. Actualiza una vez más. Un corte breve basta para saltarse algunos canales.
+3. Si YouTube [limita tu red](./youtube-playback#youtube-limita-tu-red), el feed
+   también se detiene.
 
-## Suscripciones y feeds
+### PipePipe se cierra durante la actualización
 
-Para elementos ausentes, suscripción fallida o importación interrumpida, indica URL del canal, servicio, país de contenido, sesión y si afecta a uno o todos los canales. No publiques una exportación completa de suscripciones privadas.
+Actualizar cientos de canales necesita memoria, y Android cierra la aplicación cuando
+el teléfono se queda sin ella. Ocurre sobre todo en teléfonos de 2 o 3 GB.
 
-Indica si la propia página de canal muestra el elemento ausente. Si sí, pero el feed de suscripciones no, da URL/fecha del elemento y qué ocurre al actualizar/reabrir. Si el canal también falla, probablemente sea otra ruta de servicio/extracción.
+1. Actualiza PipePipe: las versiones recientes usan menos memoria.
+2. Reinicia el teléfono y deja que PipePipe se abra por completo antes de actualizar.
+3. Quédate en PipePipe hasta el final.
+4. Activa el **modo rápido**, descrito abajo.
 
-::: info Metadatos de feed incompletos que pueden ser esperados
-La issue cerrada [#2521](https://github.com/InfinityLoop1308/PipePipe/issues/2521)
-muestra que falta de duración puede ser normal con el camino de feed dedicado/rápido:
-vuelve antes pero puede omitir duración, estado en directo/próximo o filtrado de
-Shorts. Identifica primero el modo de feed y actualiza una vez antes de informarlo
-como defecto visual.
-:::
+### Modo rápido o modo normal
+
+El modo rápido está en **Configuraciones > Avanzado > Obtener de feed dedicado cuando esté
+disponible**.
+
+| | Modo normal | Modo rápido |
+| --- | --- | --- |
+| Velocidad | Más lento | Mucho más rápido |
+| Duración de los vídeos | Se muestra | A menudo falta |
+| Shorts y directos | Reconocidos | A menudo no reconocidos; los filtros pueden pasarlos por alto |
+
+Si faltan duraciones, o si aparecen Shorts aunque los ocultes, desactiva el modo rápido
+y actualiza.
+
+![Ajustes de Feed](/screenshots/pipepipe-feed-5.5.0-api36.png)
+
+***Umbral de actualización del feed** es el tiempo durante el que un canal no se vuelve
+a comprobar. **Obtener pestañas del canal** decide qué pestañas se consultan.*
+
+## Un canal no muestra ningún vídeo
+
+1. Lee el mensaje de la parte inferior de la pantalla, si lo hay.
+2. Cierra PipePipe por completo y abre el canal de nuevo. Este fallo suele ser
+   pasajero.
+3. Si solo aparecen unos pocos vídeos, puede que tus
+   [filtros](./content-controls#un-canal-solo-muestra-unos-pocos-videos) oculten los
+   demás.
+
+## Falta una pestaña en un canal
+
+Abre **Configuraciones > Apariencia > Pestañas del canal** y elige las que quieres mostrar:
+Shorts, directos, listas, cursos y otras. **Cursos** aparece en los canales de
+YouTube que los publican. Una pestaña solo se muestra si el canal tiene algo que poner
+en ella.
+
+## Suscripciones
+
+- **Algunas desaparecieron tras una actualización.** Seguramente son de SoundCloud,
+  Bandcamp, PeerTube o media.ccc.de. [Instala el plugin](/es/user-guide/plugins):
+  siguen ahí.
+- **La importación se detiene con errores.** Los canales de la lista ya no existen, o
+  YouTube rechazó la petición. Los demás se importan. Importa el mismo archivo más
+  tarde para los que faltan.
+- **Bloquear un canal no cancela la suscripción.** Consulta
+  [Filtros](./content-controls#bloquear-un-canal).
+
+## Listas
+
+PipePipe maneja dos tipos de listas:
+
+- una **lista local** está guardada en tu dispositivo, y puedes modificarla;
+- una **lista en línea** pertenece a su servicio; PipePipe solo la muestra.
+
+**No existe la ordenación por fecha de subida.** YouTube solo dice "hace 1 año", así
+que PipePipe no puede ordenar bien los vídeos antiguos. Puedes ordenar por el orden
+original, la duración o el nombre; consulta
+[Ordenar una lista](/es/user-guide/core-features#ordenar-una-lista).
+
+**Una lista en línea está incompleta.** Desplázate hasta el final para cargar el resto,
+o activa **Configuraciones > Avanzado > Cargar lista de reproducción completa**.
 
 ## Historial y posiciones
 
-Indica si el historial está activo, si las posiciones se restauran y si el problema ocurre tras importar. Posiciones de reproducción y visibilidad de historial son ajustes distintos.
+- **Un vídeo empieza siempre desde el principio.** Comprueba **Reanudar reproducción** en
+  **Configuraciones > Historial y caché**, y que **Siempre empieza a reproducir desde el principio** está desactivado en **Configuraciones >
+  Avanzado**.
+- **No puedes marcar un canal entero como visto.** Esto no existe en PipePipe.
+- **Para quitar muchas entradas,** abre el historial y luego el menú **⋮**: puedes
+  filtrar por fecha, seleccionar varios elementos o borrarlo todo.
 
-Para un reinicio inesperado, añade si es posición guardada, transición de cola o recarga de una lista en línea. Parecen iguales desde el reproductor, pero pertenecen a subsistemas distintos.
+## Informar de un problema de la biblioteca
+
+```text
+Versión de PipePipe y dispositivo (con su memoria):
+¿Lista local o en línea? Dirección del canal o de la lista:
+Número de suscripciones:
+Modo rápido activado o no:
+Lo que ves, y el informe de error si lo hay:
+```
+
+No publiques tu lista completa de suscripciones.
