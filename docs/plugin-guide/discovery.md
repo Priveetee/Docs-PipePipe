@@ -14,10 +14,28 @@ useful than a search box that requires knowing a broadcaster's name.
 | Can I hear a whole album? | Playlist results | Tracks in the site's intended order. |
 | What should I watch next? | Related items | Other recordings, excluding alternate links to the current one. |
 
-If the site has no search endpoint, you can offer a kiosk or rely entirely on
-shared links. PipePipe still shows Search, so provide a default **All** filter
-and return an empty page without making a request. The [minimal plugin](./minimum#can-i-leave-out-search-and-browsing)
-explains how to handle the two template placeholders.
+## Build a kiosk from a search {#kiosks}
+
+A kiosk can be a search with the choices made in advance. Someone who opens
+**Latest concerts** wants to browse immediately, without entering a keyword.
+You can often offer that list even if the site has no dedicated homepage API.
+
+| Entry point | Query | Filter | Order |
+| --- | --- | --- | --- |
+| Search for Alice | `Alice` | Recordings | Relevance |
+| Latest concerts | No keyword | Recordings | Newest first |
+| Live now | No keyword | Currently live | Most viewers first |
+
+These examples assume the site's search accepts those combinations. If it
+requires a keyword, a fixed query such as `jazz` sorted by date could power
+**Latest jazz concerts**. Use a title that describes what the query actually
+returns.
+
+Register the list in `KioskList`. The kiosk and search extractors can share the
+request, result mapping and pagination. The kiosk supplies its own fixed choices
+on every page, so a listener searching for Alice elsewhere won't change what
+appears next in **Latest concerts**. Both lists should open the same recording
+URL for the same performance.
 
 ## Keep names separate from links
 

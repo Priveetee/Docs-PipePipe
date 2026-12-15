@@ -1,8 +1,11 @@
 # A minimal plugin
 
-**Goal:** someone finds a recording on the website, chooses **Share → PipePipe**
-in their browser and presses Play. The website can handle all browsing. One
-working source is enough, even if the site offers ten qualities.
+**Goal:** open PipePipe, search for an artist, pick a recording and press Play.
+For most services, that is a useful first release. One kind of result and one
+playable source per recording are enough.
+
+It is easiest to start with a shared link. Once that recording plays, search
+just needs to return links that open the same way.
 
 ## Register one service
 
@@ -37,29 +40,44 @@ and empty lists for stream types you do not supply. For example, a combined
 MP4 can go in `getVideoStreams()` with no separate audio or video-only entries.
 The app can play it without a channel page, comments, subtitles or playlists.
 
-## Can I leave out search and browsing?
+## Make recordings searchable
 
-Yes. Keep the template's empty `KioskList` if you have no lists to show. Leave
-unsupported channel, playlist and comment link factories unset as in the
-template. You do not need a website search endpoint.
+Start with one search box and one list of recordings. For example, a search
+for **Alice** might return *Alice at the Hall* and *Alice Live in Berlin*.
+The listener can discover both concerts without knowing their titles or URLs.
 
-**Search still has an entry in the app.** API 1.3 has no switch to hide it.
-The [search screen](https://github.com/InfinityLoop1308/PipePipeClient/blob/HEAD/app/src/main/java/org/schabi/newpipe/fragments/list/search/SearchFragment.java)
-asks for a default filter when it opens, before anyone submits a query. Replace
-the two search placeholders in the template if people will select your service:
+The template has two search placeholders to replace:
 
-- `getSearchQHFactory()` should supply a query handler with one default **All**
-  filter at ID `0` and a valid URL for the query. No sort options are needed.
-- `getSearchExtractor()` can return `InfoItemsPage.emptyPage()` for its results,
-  with no next page and no network request. The app then shows an empty result
-  instead of an exception. Suggestions can stay disabled.
+- `getSearchQHFactory()` describes the query. Provide one default **All** filter
+  at ID `0`, which the app asks for when Search opens. The query can use the
+  site's default order.
+- `getSearchExtractor()` uses the listener's words to fetch matching recordings.
+  Give each result a title, stream type and canonical page URL. For *Alice at
+  the Hall*, return `https://example.org/watch/42` so tapping it opens the
+  recording you already support. A thumbnail, artist and duration help listeners
+  tell similar performances apart.
 
-Describe the plugin as **playback from shared links** so people know where to
-start. If the site has a short catalogue, filtering those titles locally is
-another option.
+Get the playable source when the listener opens a result. This keeps a search
+for twenty concerts from making twenty extra requests. If the site splits
+results into pages, carry the query and cursor into the next page.
+
+You can leave suggestions, advanced filters, channel results and playlists for
+later. Keep the template's empty `KioskList` until you want a browseable list.
+
+### What if the site has no search endpoint?
+
+For a small catalogue, match the query against titles and artists locally.
+If the site only exposes a rolling list, offer that list as a **Latest** kiosk
+so people can still discover recordings. Describe the scope of any local search,
+for example “Search recent concerts”.
+
+If neither kind of search is possible, the app still shows Search. Keep the
+default filter and have the search extractor return `InfoItemsPage.emptyPage()`
+without making a request. That avoids an exception, but gives users no way to
+find items by keyword. Tell them where they can browse instead.
 
 ## Use it
 
 [Build and install the plugin](./testing#build-the-first-package), restart
-PipePipe and share a recording from the browser. If it opens and plays, you
-have a usable plugin. Publishing it in a public repository is optional.
+PipePipe and select the service. Search for an artist and open a recording from
+the results. If it plays, you have the basic experience most people need.

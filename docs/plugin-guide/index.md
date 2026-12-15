@@ -1,7 +1,8 @@
 # Developing a PipePipe plugin
 
-A plugin adds one service to PipePipe. That can be as simple as letting someone
-open a link from a website in the PipePipe player.
+A plugin adds one service to PipePipe. For most sites, start with **search and
+playback**. Someone who has never visited the site should be able to find a
+recording in PipePipe and play it without leaving the app.
 
 With AI coding tools now widely available, this guide focuses on what PipePipe
 can do, which features your site needs and how the app uses the data you provide.
@@ -10,19 +11,20 @@ and the [extractor reference](/extractor/adding-a-service). This guide covers pl
 
 ## How much do you want to support?
 
-Imagine a listener opens a shared link to a concert recording. If all they want
-is to listen with the screen off, [a minimal playback plugin](./minimum) may be
-all you need. They can keep finding concerts on the website.
+Imagine a listener searches for an artist, spots a concert they haven't heard
+and taps it to listen. [A minimal plugin](./minimum) can do that with one search
+category and one playable source per recording.
 
-If they also want to find a particular performance in PipePipe, add search.
-If they want to follow an artist and see next week's concert in their feed, add
-channels. Each feature answers a different need. You can pick just one.
+What if the listener has no artist in mind? A **Latest concerts** kiosk can
+show recent recordings using [the same search API](./discovery#kiosks).
+If they want to follow an artist and see next week's concert in their feed,
+add channels.
 
 | What would you like to do? | Where to start |
 | --- | --- |
-| Open a shared link and play it | [A minimal plugin](./minimum) |
+| Find a recording and play it | [A minimal plugin](./minimum) |
 | Resume a recording, choose quality or jump to a song | [Links and playback](./playback) |
-| Browse recent releases, search or play an album in order | [Search, lists and playlists](./discovery) |
+| Browse recent releases, filter results or play an album in order | [Search, lists and playlists](./discovery) |
 | Follow a creator and see new uploads | [Channels and subscriptions](./subscriptions) |
 | Use a site that requires a login or lets people choose a server | [Settings and accounts](./settings) |
 | Install your build or share it with others | [Build, install and release](./testing) |
