@@ -122,11 +122,12 @@ export const en = defineConfig({
                     text: "Plugin Guide",
                     items: [
                         { text: "Plan a service", link: "/plugin-guide/" },
+                        { text: "A minimal plugin", link: "/plugin-guide/minimum" },
                         { text: "Links, playback and resume", link: "/plugin-guide/playback" },
                         { text: "Search, lists and playlists", link: "/plugin-guide/discovery" },
                         { text: "Channels and subscriptions", link: "/plugin-guide/subscriptions" },
                         { text: "Settings, accounts and errors", link: "/plugin-guide/settings" },
-                        { text: "Test and release", link: "/plugin-guide/testing" },
+                        { text: "Build, install and release", link: "/plugin-guide/testing" },
                     ],
                 },
                 {

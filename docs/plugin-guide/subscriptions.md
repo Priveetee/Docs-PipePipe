@@ -1,61 +1,39 @@
 # Channels and subscriptions
 
-A listener can browse an artist's recordings on the channel page, subscribe and
-still see nothing in the feed. Open the channel and refresh subscriptions as two
-separate tests. They do not necessarily request the same lists.
+Add a channel when people want to follow a creator or browse their work. PipePipe
+stores the subscription locally. The plugin supplies a stable channel link and
+the creator's recent items.
 
 ## What does a refresh read?
 
-The [client's feed loader](https://github.com/InfinityLoop1308/PipePipeClient/blob/HEAD/app/src/main/java/org/schabi/newpipe/local/feed/service/FeedLoadManager.kt)
-starts with the URL saved for each subscription.
+When PipePipe refreshes subscriptions through a channel, it opens the saved
+channel URL and reads the **main list**. If the initial list is empty and has a
+continuation, it requests the next page. The [feed loader](https://github.com/InfinityLoop1308/PipePipeClient/blob/HEAD/app/src/main/java/org/schabi/newpipe/local/feed/service/FeedLoadManager.kt)
+does not visit every channel tab looking for uploads.
 
-1. **Dedicated feed.** If the user has enabled this mode and the service offers
-   a `FeedExtractor`, PipePipe uses its items. A lightweight feed can save a
-   full channel request for every subscription. Check which kinds of release it
-   includes before relying on it.
-2. **Channel path.** Otherwise PipePipe loads the channel's main list. If the
-   initial list is empty but has a continuation, it requests the next page.
-   It does not crawl every tab for uploads.
-3. **Live check on the channel path.** When enabled, PipePipe looks for a tab
-   whose first content filter is `ChannelTabs.LIVESTREAMS`. It combines those
-   stream items with the main list and removes duplicates by URL. A tab with
-   the visible title “Live” alone is insufficient.
+Suppose an artist's main page contains a biography, with recent concerts under
+**Recordings** and tours under **Playlists**. Browsing the channel works, yet
+subscribers may see no new recordings. Put recent concerts in the main list as
+well. The tab can still offer the full archive.
 
-For example, suppose the concert archive puts the artist biography on the main
-page, the newest concerts under **Recordings** and tours under **Playlists**.
-Everything looks right when browsing. On the channel path the feed sees no
-recordings. Put recent recordings in the channel's main list as well. A dedicated
-feed alone would only help people using that mode.
+## How do live broadcasts appear?
 
-## What counts as an update?
+When users enable the live check, PipePipe also looks for a tab whose first
+content filter is `ChannelTabs.LIVESTREAMS`. Naming a tab “Live” only changes
+what people see. The filter identifies it to the app. PipePipe combines its
+stream items with the main list and removes duplicates by URL.
 
-Use the same canonical channel link in author links and search results. A display
-name can change. An artist switching from a stage name to a real name should not
-cause a second subscription. Keep older saved links working when the site moves.
+If a broadcaster is offline, keep their channel available. People may still
+want to subscribe or browse past broadcasts. A replay should link to that
+particular recording, even after the broadcaster starts another show.
 
-Return recent items first and supply a real publication date, including the
-correct offset, when the site provides one. Using the refresh time for an unknown
-date makes old concerts appear new. A scheduled event can be hidden by the user's
-filter for future items. The loader also excludes round-the-clock replay streams
-marked as such. Do not mark a normal replay as a looping broadcast.
+## Which links and dates matter?
 
-## Test with a real subscription
-
-| Action | Expected result | If it fails, inspect |
-| --- | --- | --- |
-| Tap the artist in a search result, then in the player. | Both lead to the same subscription. | Channel link and instance. |
-| Subscribe to an artist with recent recordings and refresh. | Recent recordings appear with sensible dates. | Main list, dates and feed mode. |
-| Arrange a new upload on a test channel and refresh twice. | The upload appears once. | Stable URL across refreshes. |
-| Check a live broadcaster, then an offline one. | Live items have the correct status; the offline channel still opens. | Live tab identity, live check setting and offline metadata. |
-| Switch feed modes if a dedicated feed is supported. | The expected release types are available in each. | Compare feed items with the main list directly. |
-
-## Do I need subscription import?
-
-No. Local subscriptions work independently of an importer. `SubscriptionExtractor`
-is for bringing an existing list of follows into PipePipe, for example from a
-site export. `FeedExtractor` supplies updates for channels the user already
-follows. Neither action follows or unfollows the creator on the website.
-
-See [subscriptions and feeds](/extractor/subscriptions-and-feeds) for the extractor
-interfaces and the [built-in plugins](https://github.com/InfinityLoop1308/PipePipe-builtin-plugins)
-for examples of channel layouts.
+- **Channel URL:** use the same link from search results and recording details.
+  A change of display name should leave existing subscriptions usable.
+- **Recording URL:** use the same canonical link wherever the concert appears.
+  A different share parameter on each refresh can make one recording look like
+  several.
+- **Publication date:** list recent items first and include the correct time
+  zone. Leave an unknown date unknown. Using the refresh time makes old concerts
+  appear new. Scheduled events can be hidden by the user's filter for future items.

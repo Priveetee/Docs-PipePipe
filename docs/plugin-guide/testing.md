@@ -1,7 +1,7 @@
-# Test and release a plugin
+# Build, install and release a plugin
 
-Use a **debug build of PipePipe** and the standard Android emulator to test a
-package on your computer. The emulator can reach a local repository without a
+Use a **debug build of PipePipe** and the standard Android emulator to install a
+package from your computer. The emulator can reach a local repository without a
 public release. A regular PipePipe build requires an HTTPS repository.
 
 ## Build the first package
@@ -34,7 +34,7 @@ builds: the indexing task includes every `.ppp` in that directory.
    the service menu and select it. See the [installation screenshots](/user-guide/plugins).
 4. For the next build, increase `versionCode`, rerun `./gradlew :tools:index`
    in another terminal and refresh the repository. Install the update and restart.
-   Verify the installed version before retesting.
+   Verify the installed version after the restart.
 
 If the browser gets the index but PipePipe rejects its address, check the build
 variant. The HTTP exception is in the [debug client](https://github.com/InfinityLoop1308/PipePipeClient/blob/HEAD/app/src/main/java/org/schabi/newpipe/settings/PluginSettingsFragment.kt).
@@ -54,9 +54,9 @@ There are three different version checks to keep in mind:
 - **Android runtime.** JDK 25 builds the project. Android runs it. A method
   overload present on the desktop can be missing on Android 7 (API 24), the
   template's minimum. [URL encoding in Twitch search](https://github.com/MohrJonas/TwitchPipePipePlugin/issues/3)
-  was one such case. Test both the oldest supported emulator and a recent device.
+  was one such case.
 
-## Reproduce a failure
+## If something goes wrong
 
 Record the client build, Android API level, installed plugin version, account
 mode and the smallest action that fails. Use Android Studio's Logcat with the
@@ -69,19 +69,15 @@ look for the first cause and the first frame belonging to the plugin. API 1.3's
 | A link works from search but not from Share | Compare the original URL and the [canonical link](./playback#which-url-should-i-return). |
 | Playback fails only on the second visit | Reopen after the [media URL expires](./playback#why-does-it-only-work-the-first-time). |
 | Progress is visible but playback restarts | Check the [detail duration](./playback#resume) on a long replay. |
-| Only one search category fails | Compare the [query and continuation](./discovery#test-the-second-and-last-pages) with the unfiltered search. |
-| Channel works but the feed is empty | Compare the [main list and dedicated feed](./subscriptions#what-does-a-refresh-read). |
+| Only one search category fails | Compare the [query and continuation](./discovery#keep-the-same-search-across-pages) with the unfiltered search. |
+| Channel works but the feed is empty | Compare the [main list and channel tabs](./subscriptions#what-does-a-refresh-read). |
 | Works on a desktop or newer phone only | Check the first missing class or method against the oldest Android version. |
 
-## Rehearse an upgrade
+## Sharing the plugin is optional
 
-In version one, subscribe to a channel, save a recording to a local playlist,
-watch part of it and change a plugin setting. Update in place. Reopen the saved
-recording, resume, refresh subscriptions and check the setting. A fresh install
-cannot exercise those paths. Keep `pluginId`, signing key and saved links stable.
-Increase `versionCode` on each release; `versionName` is the label users see.
-
-## How will users get the update?
+For personal use you can stop after installation. For an update, keep the same
+`pluginId`, signing key and saved links. Increase `versionCode` on each release;
+`versionName` is the label users see.
 
 **Your own repository.** Host the index and packages over HTTPS. Users add the
 URL of `index.json`. If `package` is relative, keep the package at the matching

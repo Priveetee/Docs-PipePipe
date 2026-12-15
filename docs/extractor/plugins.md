@@ -1,6 +1,6 @@
 # Plugins
 
-For feature choices, client behaviour and local testing, start with the [Plugin Guide](/plugin-guide/).
+For feature choices, client behaviour and local installation, start with the [Plugin Guide](/plugin-guide/).
 
 A service no longer has to live in the extractor. A **plugin** is a separate package
 that adds one `StreamingService` to the app at runtime. SoundCloud, PeerTube,
@@ -74,8 +74,8 @@ Every package carries a manifest, validated by
 | `description` | no | Shown to users. |
 | `icon` | no | Square single-colour PNG or WebP, at most 512 px; the app tints it. |
 | `issueUrl` | no | `https` page where users report bugs of this plugin, at most 512 characters. The app links to it from the plugin and from its error reports. |
-| `settings` | no | `string`, `boolean` and, since API 1.2, `select` and `multiselect`. |
-| `login` | no | Cookie login or, since API 1.2, manual token input and selectable [account functions](/plugin-guide/settings#which-features-need-an-account). |
+| `settings` | no | `string`, `boolean`, `select` and `multiselect`. |
+| `login` | no | Cookie login or manual token input, with optional [account functions](/plugin-guide/settings#which-features-need-an-account). |
 | `theme` | no | `light` and `dark` primary colours applied while the service is selected. |
 
 ## Packages and repositories

@@ -6,12 +6,26 @@ URLs by then. PipePipe needs one stable link for the recording.
 
 ## Which URL should I return?
 
-| Example | Purpose |
-| --- | --- |
-| `https://m.example.org/v/42?share=xyz&t=90` | Incoming link. Recognise the mobile form and keep the requested start time separately. |
-| `https://example.org/watch/42` | Canonical page. Return this from search, channels, playlists and details. |
-| `42` | Site identifier. Use it to look up metadata. |
-| `https://cdn.example.org/file.mp4?expires=…` | Temporary media location. Obtain it when opening the recording. |
+The **incoming URL** is the link PipePipe receives, for example when a listener
+chooses PipePipe in the browser's Share menu. It may be a mobile link, a short
+link or a link to a particular moment. The plugin decides what it points to.
+
+Take `https://m.example.org/v/42?share=xyz&t=90`. Here `42` identifies the
+concert, `share=xyz` tells the site where the visitor came from and `t=90`
+asks to start at the second song. These values have different jobs:
+
+- **Keep the original link for this visit.** Read the start time from it and
+  report `90` seconds through `getTimeStamp()` if you support timed links.
+- **Return one canonical page URL** such as `https://example.org/watch/42` for
+  the recording. Use it in lists and details. A link to the second song and a
+  link to the first should refer to the same concert in history.
+- **Resolve the media address when opening the recording.** A URL like
+  `https://cdn.example.org/file.mp4?expires=…` belongs to the playable source.
+  It might have expired by the next visit.
+
+On another site the recording ID might be a query parameter, as in
+`/watch?v=42`. Keep the parts that identify the recording before discarding
+tracking parameters.
 
 The [stream table](https://github.com/InfinityLoop1308/PipePipeClient/blob/HEAD/app/src/main/java/org/schabi/newpipe/database/stream/model/StreamEntity.kt)
 uses **service ID and URL** as its unique key. Two URLs can produce two records
@@ -23,11 +37,7 @@ PipePipe checks stream links before channels and playlists. On a live site where
 `/alice` is both the broadcaster's page and the current live room, decide where a
 shared link should lead. Give the other destination a distinct, recognisable link.
 A replay needs its own permanent link: opening last week's concert should never
-start tonight's show. See [link handling](/extractor/link-handling).
-
-**Try it:** use **Share → PipePipe** in a browser, then find the same recording
-in the app. Check that history shows one entry and that the author's name opens
-the channel, even when the broadcaster is offline.
+start tonight's show.
 
 ## Why does resume start at zero? {#resume}
 
@@ -48,14 +58,6 @@ page. That method defaults to `0`. Supply the recording length in **seconds** in
 both places, including for replays and clips. A live broadcast without a fixed
 end can legitimately have length zero.
 
-::: tip Reproduce the Twitch case
-Enable **History → Resume playback** and disable **Advanced → Always start from
-beginning** in Settings. Play several minutes of a long replay, leave and open it
-from history. Press Play. If the marker survived but playback starts over, check
-the detail duration before adding any storage. If history contains two copies,
-check the URLs first. [Original report and diagnosis](https://github.com/InfinityLoop1308/PipePipeExtractor/issues/130#issuecomment-6995695792).
-:::
-
 ## Which qualities should I expose?
 
 A live broadcast and a recording can both use HLS. Choose the content type from
@@ -75,20 +77,41 @@ can only choose among the alternatives it receives. If your plugin picks a singl
 adaptive manifest may also offer variants internally without exposing a separate
 menu entry for each one.
 
-See [streams and delivery](/extractor/streams-and-delivery) for the representations
-and [stream metadata](/extractor/stream-metadata) for subtitles and chapters.
+### Files and manifests
+
+With a progressive file the player reads the media directly from a URL. A
+separate file for each quality can become a separate choice. With HLS or DASH
+the player first reads a manifest describing tracks or segments. For a master
+HLS playlist use `getHlsUrl()`; for a DASH manifest use `getDashMpdUrl()`.
+Returning the first media segment as a file would play only a few seconds.
+
+### Subtitles
+
+PipePipe reads `getSubtitlesDefault()` for the available subtitle tracks. Supply
+each track's language, actual format (for example WebVTT) and source. Mark
+machine-generated captions as such. If the site offers English captions and
+English auto-captions, keeping them separate lets listeners choose. Text already
+burned into the picture cannot be turned off as a subtitle track.
+
+### Chapters
+
+For one long recording, `getStreamSegments()` supplies chapter titles and start
+times in **seconds from the beginning**. A set list of *Opening* at `00:00`,
+*Overture* at `01:30` and *Encore* at `1:02:00` becomes `0`, `90` and `3720`.
+Selecting a chapter seeks within the same recording. Use a playlist instead
+when the songs are separate playable items.
 
 ## Why does it only work the first time?
 
 The client can reuse extracted information. The service default for
 `getInfoCacheExpirationMillis()` is one hour. If media links last ten minutes,
-choose a shorter lifetime with room for playback to start. Reopen the page after
-the original link expires. A successful immediate retry does not test this case.
+choose a shorter lifetime with room for playback to start. This controls when PipePipe requests fresh details.
+`Stream.setCacheable()` controls whether the player can cache the media bytes.
 
-Distinguish the cache of extracted information from caching media bytes.
-`Stream.setCacheable()` controls the latter. Also check which operation fails:
-loading artwork, opening the manifest and reading media are separate requests.
-See the [service hooks](/extractor/plugins#what-a-service-can-declare).
+Artwork, manifests and media are separate requests. A site might require a
+`Referer` for its images but none for playback. Use `getImageRequestHeaders(url)`
+for artwork, `getManifestRequestHeaders()` for manifests and the stream's
+request headers for media.
 
 ## Downloads {#downloads}
 
@@ -96,7 +119,6 @@ The [download dialogue](https://github.com/InfinityLoop1308/PipePipeClient/blob/
 builds its choices from the streams and subtitles it can use. A playing manifest
 alone does not establish that a downloadable file or audio track is available.
 
-For each format you advertise, download a short recording, go offline and play
-it near the end. Check sound as well as picture. For music, test audio download
-separately from background playback. For subtitles, select a second language
-and verify that the saved file contains that language.
+For example, the audio download list excludes HLS audio supplied as inline
+playlist text. An HLS audio stream with a URL can appear there. This is why
+background playback alone does not guarantee an audio download option.
