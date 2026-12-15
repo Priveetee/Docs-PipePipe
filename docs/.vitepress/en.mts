@@ -8,6 +8,7 @@ export const en = defineConfig({
         nav: [
             { text: "Home", link: "/" },
             { text: "User Guide", link: "/user-guide/introduction" },
+            { text: "Plugin Guide", link: "/plugin-guide/" },
             { text: "Extractor", link: "/extractor/introduction" },
             { text: "SABR Guide", link: "/developer-guide/introduction" },
             { text: "Troubleshooting", link: "/issues/" },
@@ -113,6 +114,26 @@ export const en = defineConfig({
                         { text: "Interface and language", link: "/issues/interface-and-language" },
                         { text: "Picture, sound, and Android Auto", link: "/issues/android" },
                         { text: "PipePipe on a TV", link: "/issues/tv" },
+                    ],
+                },
+            ],
+            "/plugin-guide/": [
+                {
+                    text: "Plugin Guide",
+                    items: [
+                        { text: "Plan a service", link: "/plugin-guide/" },
+                        { text: "Links, playback and resume", link: "/plugin-guide/playback" },
+                        { text: "Search, lists and playlists", link: "/plugin-guide/discovery" },
+                        { text: "Channels and subscriptions", link: "/plugin-guide/subscriptions" },
+                        { text: "Settings, accounts and errors", link: "/plugin-guide/settings" },
+                        { text: "Test and release", link: "/plugin-guide/testing" },
+                    ],
+                },
+                {
+                    text: "Reference",
+                    items: [
+                        { text: "Plugin API and manifest", link: "/extractor/plugins" },
+                        { text: "Adding a service", link: "/extractor/adding-a-service" },
                     ],
                 },
             ],

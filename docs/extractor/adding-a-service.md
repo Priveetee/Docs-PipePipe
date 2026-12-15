@@ -50,13 +50,13 @@ Declare your `MediaCapability` set (`AUDIO`, `VIDEO`, `LIVE`, `COMMENTS`, ...) s
 
 ## 3. Link handlers
 
-For each content type, a factory implementing `getId`, `getUrl`, `onAcceptUrl` (and the filtered `getUrl` for lists). Remember `getId` must be stable: it is the persisted identity.
+For each content type, a factory implementing `getId`, `getUrl`, `onAcceptUrl` (and the filtered `getUrl` for lists). Keep the ID and [canonical URL](/plugin-guide/playback#which-url-should-i-return) stable: the app stores streams by service ID and URL.
 
 ## 4. Extractors
 
 Each extends the matching base and does its I/O in `onFetchPage(Downloader)`. The abstract methods you must fill, per base:
 
-- **`StreamExtractor`**: `getName`, `getThumbnailUrl`, `getUploaderUrl`, `getUploaderName`, `getAudioStreams`, `getVideoStreams`, `getVideoOnlyStreams`, `getStreamType`. Most of the rest (description, length, counts, subtitles) has a safe default you override as the data is available.
+- **`StreamExtractor`**: `getName`, `getThumbnailUrl`, `getUploaderUrl`, `getUploaderName`, `getAudioStreams`, `getVideoStreams`, `getVideoOnlyStreams`, `getStreamType`. Supply the [duration for resume](/plugin-guide/playback#resume) on recordings even though `getLength()` has a default.
 - **`ChannelExtractor`**: `getAvatarUrl`, `getSubscriberCount`, `getDescription` (plus `getInitialPage` / `getPage` from `ListExtractor`).
 - **`PlaylistExtractor`**: `getUploaderUrl`, `getUploaderName`, `getUploaderAvatarUrl`, `isUploaderVerified`, `getStreamCount`.
 - **`SearchExtractor`**: `getInitialPageInternal`, `getPageInternal`.
