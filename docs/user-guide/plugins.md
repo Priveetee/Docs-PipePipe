@@ -98,5 +98,4 @@ For a problem with one plugin only, report it to the author of that plugin: the
 error screen offers **Report to plugin author**. For the four services above,
 report it to PipePipe.
 
-Do you want to write a plugin? See [Plugins](/extractor/plugins) in the extractor
-documentation.
+Want to add a service? Start with the [Plugin Guide](/plugin-guide/).
