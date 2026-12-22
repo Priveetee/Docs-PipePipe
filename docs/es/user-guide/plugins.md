@@ -97,5 +97,4 @@ suscripciones y tu historial de ese servicio. Reinicia PipePipe después.
 Si el problema afecta a un solo plugin, informa a su autor: la pantalla de error
 ofrece **Reportar al autor del plugin**. Para los cuatro servicios de arriba, informa a PipePipe.
 
-¿Quieres escribir un plugin? Consulta [Plugins](/es/extractor/plugins) en la
-documentación del extractor.
+¿Quieres añadir un servicio? Empieza por la [guía de plugins](/es/plugin-guide/).

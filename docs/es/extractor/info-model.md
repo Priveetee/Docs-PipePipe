@@ -48,7 +48,7 @@ con subinterfaces tipadas (`StreamInfoItemExtractor`, `ChannelInfoItemExtractor`
 Un colector convierte extractores en elementos, de forma tolerante:
 
 ```java
-collector.commit(extractor);   // extract(): addItem() on success, addError() on ParsingException / FoundAdException
+collector.commit(extractor);   // extract(): addItem() on success, addError() on ParsingException
 List<I> getItems();  List<Throwable> getErrors();
 ```
 

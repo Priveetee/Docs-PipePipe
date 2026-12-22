@@ -50,13 +50,13 @@ Declara tu conjunto de `MediaCapability` (`AUDIO`, `VIDEO`, `LIVE`, `COMMENTS`, 
 
 ## 3. Manejadores de enlaces
 
-Para cada tipo de contenido, una factoría que implemente `getId`, `getUrl`, `onAcceptUrl` (y el `getUrl` filtrado para listas). Recuerda que `getId` debe ser estable: es la identidad persistida.
+Para cada tipo de contenido, una factoría que implemente `getId`, `getUrl`, `onAcceptUrl` (y el `getUrl` filtrado para listas). Mantén estables el id y la [URL canónica](/es/plugin-guide/playback#which-url-should-i-return): la app guarda los flujos por id de servicio y URL.
 
 ## 4. Extractores
 
 Cada uno extiende la base correspondiente y hace su E/S en `onFetchPage(Downloader)`. Los métodos abstractos que debes rellenar, por base:
 
-- **`StreamExtractor`**: `getName`, `getThumbnailUrl`, `getUploaderUrl`, `getUploaderName`, `getAudioStreams`, `getVideoStreams`, `getVideoOnlyStreams`, `getStreamType`. La mayor parte del resto (descripción, duración, recuentos, subtítulos) tiene un valor por defecto seguro que sobrescribes según los datos estén disponibles.
+- **`StreamExtractor`**: `getName`, `getThumbnailUrl`, `getUploaderUrl`, `getUploaderName`, `getAudioStreams`, `getVideoStreams`, `getVideoOnlyStreams`, `getStreamType`. Da la [duración necesaria para reanudar](/es/plugin-guide/playback#resume) en las grabaciones, aunque `getLength()` tenga un valor por defecto.
 - **`ChannelExtractor`**: `getAvatarUrl`, `getSubscriberCount`, `getDescription` (más `getInitialPage` / `getPage` de `ListExtractor`).
 - **`PlaylistExtractor`**: `getUploaderUrl`, `getUploaderName`, `getUploaderAvatarUrl`, `isUploaderVerified`, `getStreamCount`.
 - **`SearchExtractor`**: `getInitialPageInternal`, `getPageInternal`.

@@ -4,7 +4,7 @@ El extractor integra tres servicios: YouTube, que tiene [su propia página](./yo
 
 ## BiliBili (id 5)
 
-Vídeo, comentarios, bullet comments y SponsorBlock, el servicio más complejo. Las URLs de flujo vienen del JSON de `api.bilibili.com`, pero la mayoría de las llamadas deben ir **firmadas con WBI**: obtiene una tabla de permutación rotativa de `/x/web-interface/nav`, construye una clave mixin y sella las peticiones con `w_rid` + `wts`. También fabrica un conjunto de cookies/tickets (`buvid3/4`, `b_lsid`, `bili_ticket`, ...). Los bullet comments (danmaku) llegan de dos formas: un volcado binario comprimido con zlib para el VOD, y un stream WebSocket `DANMU_MSG` para el directo. El contenido premium usa un endpoint PGC aparte. Los flujos adaptativos (DASH) llevan rangos de bytes por flujo (init + index), parseados desde el `SegmentBase` `Initialization` / `indexRange` en las pistas de audio y vídeo, así que cada una se reproduce como su propia representación DASH. Las colecciones y series de un uploader se abren como listas normales, y un vídeo que pertenece a una colección la muestra entre sus elementos relacionados. Cuenta con que las partes de firma y de la tabla necesitarán mantenimiento.
+Vídeo, comentarios y bullet comments, el servicio más complejo. Las URLs de flujo vienen del JSON de `api.bilibili.com`, pero la mayoría de las llamadas deben ir **firmadas con WBI**: obtiene una tabla de permutación rotativa de `/x/web-interface/nav`, construye una clave mixin y sella las peticiones con `w_rid` + `wts`. También fabrica un conjunto de cookies/tickets (`buvid3/4`, `b_lsid`, `bili_ticket`, ...). Los bullet comments (danmaku) llegan de dos formas: un volcado binario comprimido con zlib para el VOD, y un stream WebSocket `DANMU_MSG` para el directo. El contenido premium usa un endpoint PGC aparte. Los flujos adaptativos (DASH) llevan rangos de bytes por flujo (init + index), parseados desde el `SegmentBase` `Initialization` / `indexRange` en las pistas de audio y vídeo, así que cada una se reproduce como su propia representación DASH. Las colecciones y series de un uploader se abren como listas normales, y un vídeo que pertenece a una colección la muestra entre sus elementos relacionados. Cuenta con que las partes de firma y de la tabla necesitarán mantenimiento.
 
 ## NicoNico (id 6)
 
@@ -39,5 +39,5 @@ Audio y vídeo, sin comentarios. Una API JSON pública y limpia (`api.media.ccc.
 | media.ccc.de | 2 | plugin | audio, vídeo | API JSON pública | centrado en conferencias, sin comentarios |
 | PeerTube | 3 | plugin | vídeo, comentarios | JSON por instancia | federado, instancia = base de la API |
 | Bandcamp | 4 | plugin | audio, comentarios | scraping HTML + JSON | bloque `data-tralbum`, programa Radio |
-| BiliBili | 5 | extractor | vídeo, comentarios, danmaku, SponsorBlock | JSON de api.bilibili.com | firma WBI + cookie/ticket |
+| BiliBili | 5 | extractor | vídeo, comentarios, danmaku | JSON de api.bilibili.com | firma WBI + cookie/ticket |
 | NicoNico | 6 | extractor | vídeo, danmaku | HTML + nvapi | restricción de login, POST access-rights HLS |

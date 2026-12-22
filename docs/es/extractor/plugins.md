@@ -1,5 +1,7 @@
 # Plugins
 
+Para elegir las funciones, entender el comportamiento de la app e instalar tu plugin en local, empieza por la [guía de plugins](/es/plugin-guide/).
+
 Un servicio ya no tiene que vivir en el extractor. Un **plugin** es un paquete
 aparte que añade un `StreamingService` a la app en tiempo de ejecución. SoundCloud,
 PeerTube, media.ccc.de y Bandcamp salieron así del extractor; se publican como los
@@ -14,12 +16,12 @@ activarlos y solo conviene instalar plugins de autores de confianza.
 ## El contrato {#el-contrato}
 
 Un plugin implementa una sola interfaz,
-[`PipePipePlugin`](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/60fbf00ea3e4bad4570b1788195008f73d46d0e6/extractor/src/main/java/org/schabi/newpipe/extractor/plugin/PipePipePlugin.java):
+[`PipePipePlugin`](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/HEAD/extractor/src/main/java/org/schabi/newpipe/extractor/plugin/PipePipePlugin.java):
 
 ```java
 public interface PipePipePlugin {
     int API_VERSION_MAJOR = 1;
-    int API_VERSION_MINOR = 1;
+    int API_VERSION_MINOR = 3;
 
     @Nonnull
     StreamingService createService(int serviceId, @Nonnull PluginContext context);
@@ -38,7 +40,7 @@ detrás de los mismos métodos de `StreamingService` que uno integrado, consulta
 
 ## Identificadores de servicio {#identificadores-de-servicio}
 
-[`ServiceList`](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/60fbf00ea3e4bad4570b1788195008f73d46d0e6/extractor/src/main/java/org/schabi/newpipe/extractor/ServiceList.java)
+[`ServiceList`](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/HEAD/extractor/src/main/java/org/schabi/newpipe/extractor/ServiceList.java)
 guarda los servicios integrados, YouTube (0), BiliBili (5) y NicoNico (6), y acepta
 servicios registrados en tiempo de ejecución con `register()`. Los ids 1 a 4 siguen
 reservados para los antiguos servicios integrados: sus plugins declaran
@@ -61,22 +63,22 @@ indica al usuario qué plugins necesitan esos datos.
 ## `plugin.json` {#plugin-json}
 
 Cada paquete lleva un manifiesto, validado por
-[`PluginManifest`](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/60fbf00ea3e4bad4570b1788195008f73d46d0e6/extractor/src/main/java/org/schabi/newpipe/extractor/plugin/PluginManifest.java):
+[`PluginManifest`](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/HEAD/extractor/src/main/java/org/schabi/newpipe/extractor/plugin/PluginManifest.java):
 
 | Campo | Obligatorio | Significado |
 | --- | --- | --- |
 | `pluginId` | sí | Id en dominio inverso. No lo cambies nunca después de publicar. |
 | `name` | sí | Debe coincidir con el nombre del `StreamingService`. |
 | `versionCode`, `versionName` | sí | Aumenta `versionCode` en cada publicación. |
-| `apiVersion` | sí | `major.minor` de la API de plugins. El host carga la misma versión mayor con una menor que no supere la suya; la API actual es `1.1`. |
+| `apiVersion` | sí | `major.minor` de la API de plugins. El host carga la misma versión mayor con una menor que no supere la suya; esta guía cubre la `1.3`. |
 | `author` | sí | Se muestra en la lista de plugins. |
 | `entryClass` | sí | Clase que implementa `PipePipePlugin`. |
 | `legacyServiceId` | no | Solo para los antiguos servicios integrados. |
 | `description` | no | Se muestra a los usuarios. |
 | `icon` | no | PNG o WebP cuadrado y de un solo color, 512 px como máximo; la app lo tiñe. |
 | `issueUrl` | no | Página `https` donde los usuarios informan de los fallos del plugin, 512 caracteres como máximo. La app enlaza a ella desde el plugin y desde sus informes de error. |
-| `settings` | no | Ajustes `string` o `boolean` que la app muestra para el plugin. |
-| `login` | no | Inicio de sesión por cookie: una página `https` abierta en una WebView, la cookie que se espera y la clave de preferencia que la guarda. |
+| `settings` | no | Ajustes que la app muestra para el plugin: `string`, `boolean`, `select` y `multiselect`. |
+| `login` | no | Inicio de sesión por cookie o introducción manual de un token, con [usos de la cuenta](/es/plugin-guide/settings#which-features-need-an-account) opcionales. |
 | `theme` | no | Colores primarios `light` y `dark` aplicados mientras el servicio está seleccionado. |
 
 ## Paquetes y repositorios {#paquetes-y-repositorios}
@@ -138,8 +140,8 @@ paquete:
 
 El paquete solo contiene tu propio código. El extractor, nanojson, jsoup,
 commons-lang3 y spotbugs-annotations los aporta la app en tiempo de ejecución;
-cualquier otra biblioteca debe ir incluida sin chocar con las clases de la app, o
-sustituirse por código propio.
+la plantilla no empaqueta otras bibliotecas. Consulta la
+[compatibilidad en ejecución](/es/plugin-guide/testing#separate-build-problems-from-device-problems).
 
 Para publicar, aloja el `.ppp` en una URL `https` estable y abre una pull request en
 awesome-pipepipe-plugins con la entrada del índice y un enlace al código fuente. No
@@ -149,7 +151,7 @@ preguntas van a la
 
 ## Referencias {#referencias}
 
-- [Paquete de la API de plugins](https://github.com/InfinityLoop1308/PipePipeExtractor/tree/60fbf00ea3e4bad4570b1788195008f73d46d0e6/extractor/src/main/java/org/schabi/newpipe/extractor/plugin)
-- [Formato de los paquetes y verificación](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/60fbf00ea3e4bad4570b1788195008f73d46d0e6/extractor/src/main/java/org/schabi/newpipe/extractor/plugin/PluginPackage.java)
+- [Paquete de la API de plugins](https://github.com/InfinityLoop1308/PipePipeExtractor/tree/HEAD/extractor/src/main/java/org/schabi/newpipe/extractor/plugin)
+- [Formato de los paquetes y verificación](https://github.com/InfinityLoop1308/PipePipeExtractor/blob/HEAD/extractor/src/main/java/org/schabi/newpipe/extractor/plugin/PluginPackage.java)
 - [Gestor de plugins en la app](https://github.com/InfinityLoop1308/PipePipeClient/blob/bd446b967f91cc71d32bf66ddc1f436666144735/app/src/main/java/org/schabi/newpipe/plugin/PluginManager.kt)
 - [Plugins integrados](https://github.com/InfinityLoop1308/PipePipe-builtin-plugins/tree/08aa41586b21064a807db2cedd9125c4ff35501f)

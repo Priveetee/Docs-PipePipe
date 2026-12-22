@@ -71,8 +71,8 @@ extractStreams(streamInfo, extractor);        // audio / video / video-only / su
 extractOptionalData(streamInfo, extractor);   // duration, description, uploader, ...
 ```
 
-- **`extractImportantData`** construye el `StreamInfo` a partir de los campos imprescindibles. El camino de YouTube aquí también distingue entre contenido restringido por edad y bloqueado por país, y lanza `ContentNotAvailableException` con el mensaje real del servidor en lugar de uno engañoso.
-- **`extractStreams`** saca los formatos reproducibles, y falla si no hay ninguno. Esto es lo que el reproductor consume al final, y donde se decide el `DeliveryMethod` (progressive, DASH, HLS, SABR). Ese es el tema de [Flujos y delivery](./streams-and-delivery).
+- **`extractImportantData`** construye el `StreamInfo` a partir de los campos imprescindibles. En todos los servicios salvo YouTube, dejar uno fuera lanza una `ExtractionException`.
+- **`extractStreams`** saca los formatos reproducibles, y falla si no hay ninguno, con el primer error encontrado por el camino. Esto es lo que el reproductor consume al final, y donde se decide el `DeliveryMethod` (progressive, DASH, HLS, SABR). Ese es el tema de [Flujos y delivery](./streams-and-delivery).
 - **`extractOptionalData`** es en el mejor de los casos. Una descripción o una miniatura que falte degrada un campo, no hace fallar el vídeo.
 
 SponsorBlock va aparte: `getInfo` lanza su petición en su propio hilo antes de `fetchPage()`, y la espera como mucho tres segundos más al final. Consulta [SponsorBlock](./sponsorblock).
