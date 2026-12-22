@@ -96,6 +96,7 @@
 | **为 YouTube 启用 RSS feed** | 更快的“最近更新”：[快速模式](/zh/issues/library-and-feeds#fast-mode-or-normal-mode) |
 | **接收来自其他 PipePipe 设备的投屏** | 让另一台设备上的 PipePipe 把视频发送到这里：[投屏](./casting) |
 | **退出登录时保留网页会话** | 退出登录时保留网页的登录状态：[账户](/zh/issues/accounts-and-services) |
+| **允许在错误面板中报告所有类型的错误** | 每次出错都显示**报告**按钮：[报告问题](/zh/issues/reporting#the-report-button-is-missing) |
 
 ## 更多页面 {#more-screens}
 

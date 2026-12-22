@@ -60,21 +60,21 @@ YouTube 有时会认为来自你网络连接的请求像是机器人发出的。
 
 最快的测试：关闭 Wi-Fi，用移动数据播放同一个视频。如果能播放，说明过滤发生在你的 Wi-Fi 网络上。否则，请查看错误报告。
 
-在错误页面上，点按**报告**：
+遇到网络错误时，PipePipe 会隐藏报告。打开**设置 > 高级**，拉到最底部，开启**允许在错误面板中报告所有类型的错误**，然后再次打开视频。在错误页面上，点按**报告**：
 
 <div class="screenshot-callout" role="img" aria-label="PipePipe 网络错误页面，突出显示“报告”按钮">
-  <img src="/screenshots/pipepipe-network-error-5.5.0-api36.png" alt="带有“报告”和“重试”按钮的 PipePipe 网络错误页面">
+  <img src="/screenshots/pipepipe-network-error-5.7.1-api36.png" alt="带有“重试”和“报告”按钮的 PipePipe 网络错误页面">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="400" y="1100" width="280" height="165" rx="28" />
-    <path class="callout-arrow" d="M 830 1020 C 790 1060, 740 1110, 690 1150" />
-    <circle class="callout-number" cx="850" cy="1000" r="42" /><text x="850" y="1000">1</text>
+    <rect class="callout-box" x="400" y="1256" width="280" height="140" rx="28" />
+    <path class="callout-arrow" d="M 830 1200 C 790 1230, 750 1270, 700 1305" />
+    <circle class="callout-number" cx="850" cy="1180" r="42" /><text x="850" y="1180">1</text>
   </svg>
 </div>
 
 在下一页点按分享图标，把文本复制到笔记中：
 
 <div class="screenshot-callout" role="img" aria-label="PipePipe 错误报告页面，突出显示分享按钮">
-  <img src="/screenshots/pipepipe-error-report-5.5.0-api36.png" alt="带有分享按钮的 PipePipe 错误报告页面">
+  <img src="/screenshots/pipepipe-error-report-5.7.1-api36.png" alt="带有分享按钮的 PipePipe 错误报告页面">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
     <rect class="callout-box" x="940" y="140" width="135" height="145" rx="24" />
     <path class="callout-arrow" d="M 815 600 C 870 480, 940 360, 990 290" />

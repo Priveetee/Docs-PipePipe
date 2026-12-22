@@ -4,23 +4,45 @@
 
 ## 动笔之前 {#before-you-write}
 
-1. 更新 PipePipe，然后再试一次。
-2. 查看[故障排查列表](./)：你的提示消息可能已经有答案。
-3. 用提示消息的原文搜索 [issue](https://github.com/InfinityLoop1308/PipePipe/issues)，包括已打开和已关闭的。如果是同一个问题，请把你的信息补充到那里。
+1. 确认你用的是官方版 PipePipe，包名是 `InfinityLoop1309.NewPipeEnhanced`。本项目无法修复[以其他名称发布的非官方版](/zh/user-guide/official-app)：它们的问题请联系各自的发布者。
+2. 更新 PipePipe，然后再试一次。
+3. 查看[故障排查列表](./)：你的提示消息可能已经有答案。
+4. 用提示消息的原文搜索 [issue](https://github.com/InfinityLoop1308/PipePipe/issues)，包括已打开和已关闭的。如果是同一个问题，请把你的信息补充到那里。
 
 如果问题只涉及某一个插件，请报告给该插件的作者；请看[插件](/zh/user-guide/plugins#when-something-goes-wrong)。
 
 ## 附上错误报告 {#attach-the-error-report}
 
-出现问题时，PipePipe 会显示**报告**按钮。请在重试之前点按它。
+出现问题时，PipePipe 通常会显示**报告**按钮。请在重试之前点按它。下一页包含版本、服务、视频地址、端点和错误详情。
 
-![带有“报告”按钮的 PipePipe 错误页面](/screenshots/pipepipe-network-error-5.5.0-api36.png)
+<div class="screenshot-callout" role="img" aria-label="PipePipe 错误报告，突出显示分享图标和 Package 一行">
+  <img src="/screenshots/pipepipe-error-report-5.7.1-api36.png" alt="PipePipe 生成的错误报告">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="940" y="140" width="135" height="145" rx="24" />
+    <circle class="callout-number" cx="890" cy="212" r="42" /><text x="890" y="212">1</text>
+    <rect class="callout-box thin" x="26" y="1159" width="1028" height="54" rx="16" />
+    <circle class="callout-number" cx="980" cy="1095" r="42" /><text x="980" y="1095">2</text>
+  </svg>
+</div>
 
-下一页包含版本、服务、视频地址、端点和错误详情。用顶部的分享图标复制它。
-
-![PipePipe 生成的错误报告](/screenshots/pipepipe-error-report-5.5.0-api36.png)
+***1** 用来复制或发送报告。**2** 必须以 `InfinityLoop1309.NewPipeEnhanced` 开头；如果是其他名称，你用的就是[非官方版](/zh/user-guide/official-app)。*
 
 发布之前请先通读一遍，删除隐私内容：不想公开的地址、账户名称、IP 地址。切勿公开 Cookie、密码或备份。
+
+### 没有“报告”按钮 {#the-report-button-is-missing}
+
+如果 PipePipe 已经知道原因，就会隐藏这个按钮：没有网络、视频是私享或付费内容、需要登录。请先按照屏幕上的提示操作。如果仍有人请你提供报告：
+
+1. 打开**设置 > 高级**，拉到最底部，开启**允许在错误面板中报告所有类型的错误**。
+2. 再次打开视频。现在每次出错都会显示这个按钮。
+
+<div class="screenshot-callout" role="img" aria-label="高级设置底部，突出显示允许报告所有类型错误的选项">
+  <img src="/screenshots/pipepipe-advanced-errors-5.7.1-api36.png" alt="PipePipe 高级设置中的错误部分">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="12" y="2160" width="1056" height="150" rx="28" />
+    <circle class="callout-number" cx="860" cy="2160" r="42" /><text x="860" y="2160">1</text>
+  </svg>
+</div>
 
 ## 写下步骤 {#write-the-steps}
 

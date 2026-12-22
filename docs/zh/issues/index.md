@@ -8,9 +8,10 @@
 
 ## 首先尝试 {#first-steps}
 
-1. 更新 PipePipe。把你的版本与 [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases) 对照：已修复的问题只需要更新即可。
-2. 完全关闭 PipePipe，重新打开后再试。
-3. 在下面的列表中找到你的问题。
+1. 确认你用的是官方版 PipePipe。它免费、没有广告，也不在 Google Play 上架；如有疑问，请[检查你的应用](/zh/user-guide/official-app#check-your-app)。
+2. 更新 PipePipe。把你的版本与 [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases) 对照：已修复的问题只需要更新即可。
+3. 完全关闭 PipePipe，重新打开后再试。
+4. 在下面的列表中找到你的问题。
 
 ## 找到你的问题 {#find-your-problem}
 
@@ -35,6 +36,7 @@
 | 标题是其他语言，缺少某个按钮 | [界面与语言](./interface-and-language) |
 | 搜索结果错误或为空 | [搜索](./search) |
 | 提示“未安装应用”，更新或导入失败 | [安装、更新与备份](./setup) |
+| 应用里有广告、名称不是 PipePipe、应用来自 Google Play | [这是官方版 PipePipe 吗？](/zh/user-guide/official-app) |
 
 ## 没有找到 {#you-did-not-find-it}
 
