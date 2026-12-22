@@ -8,6 +8,7 @@ export const fr = defineConfig({
         nav: [
             { text: "Accueil", link: "/fr/" },
             { text: "Guide Utilisateur", link: "/fr/user-guide/introduction" },
+            { text: "Plugins", link: "/fr/plugin-guide/" },
             { text: "Extracteur", link: "/fr/extractor/introduction" },
             {
                 text: "Guide SABR",
@@ -116,6 +117,27 @@ export const fr = defineConfig({
                         { text: "Interface et langue", link: "/fr/issues/interface-and-language" },
                         { text: "Image, son et Android Auto", link: "/fr/issues/android" },
                         { text: "PipePipe sur une TV", link: "/fr/issues/tv" },
+                    ],
+                },
+            ],
+            "/fr/plugin-guide/": [
+                {
+                    text: "Guide des plugins",
+                    items: [
+                        { text: "Choisir les fonctions", link: "/fr/plugin-guide/" },
+                        { text: "Un plugin minimal", link: "/fr/plugin-guide/minimum" },
+                        { text: "Liens, lecture et reprise", link: "/fr/plugin-guide/playback" },
+                        { text: "Recherche, listes et playlists", link: "/fr/plugin-guide/discovery" },
+                        { text: "Chaînes et abonnements", link: "/fr/plugin-guide/subscriptions" },
+                        { text: "Réglages, comptes et erreurs", link: "/fr/plugin-guide/settings" },
+                        { text: "Construire, installer, publier", link: "/fr/plugin-guide/testing" },
+                    ],
+                },
+                {
+                    text: "Référence",
+                    items: [
+                        { text: "API des plugins et manifeste", link: "/fr/extractor/plugins" },
+                        { text: "Ajouter un service", link: "/fr/extractor/adding-a-service" },
                     ],
                 },
             ],
