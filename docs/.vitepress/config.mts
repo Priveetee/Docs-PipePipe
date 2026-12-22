@@ -4,6 +4,17 @@ import { fr } from "./fr.mts";
 import { es } from "./es.mts";
 import { zh, zhSearch } from "./zh.mts";
 
+// Chinese has no spaces between words: index it by pairs of characters.
+// VitePress sends this function to the browser as text, so it must stand alone.
+function tokenize(text: string): string[] {
+    return text.split(/[\n\r\p{Z}\p{P}]+/u).flatMap((word) =>
+        (word.match(/\p{Script=Han}+|\P{Script=Han}+/gu) ?? [word]).flatMap((run) => {
+            const pairs = Array.from(run.matchAll(/(?=(\p{Script=Han}{2}))/gu), (pair) => pair[1]);
+            return pairs.length ? pairs : [run];
+        }),
+    );
+}
+
 export default defineConfig({
     title: "PipePipe Wiki",
     base: "/Docs-PipePipe/",
@@ -29,6 +40,7 @@ export default defineConfig({
             provider: "local",
             options: {
                 locales: { zh: zhSearch },
+                miniSearch: { options: { tokenize } },
             },
         },
         socialLinks: [

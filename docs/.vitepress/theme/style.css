@@ -46,6 +46,11 @@
     fill: currentColor;
 }
 
+/* Many devices only have a regular Chinese font: let the browser draw the bold.
+   Chromium only does it from 700, and VitePress asks for 600. */
+body:lang(zh) { font-synthesis: style weight; }
+.vp-doc:lang(zh) :is(strong, h1, h2, h3, h4) { font-weight: 700; }
+
 /* Diagrams are SVG files included in the page, so their colours follow the theme. */
 @font-face {
     font-family: Virgil;
