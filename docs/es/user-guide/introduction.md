@@ -11,6 +11,8 @@ tus datos antes de probar una.
 
 PipePipe y NewPipe son proyectos distintos, con versiones, issues y decisiones de implementación propias. Por eso una solución, nota de versión o respuesta de soporte de NewPipe no tiene por qué aplicarse a PipePipe. Al informar de un problema, indica siempre la versión de PipePipe y el endpoint de extracción elegido.
 
+PipePipe es gratis, no tiene anuncios y no está en Google Play. Las aplicaciones que reutilizan allí su código con otro nombre no vienen del proyecto: [¿Es el PipePipe auténtico?](./official-app) explica cómo distinguirlas.
+
 ## Qué ofrece PipePipe
 
 - suscripciones, historial, listas y copias de seguridad locales;

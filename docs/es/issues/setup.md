@@ -49,18 +49,30 @@ estable cuando incluya la corrección.
 ### La actualización entra en conflicto con la aplicación instalada
 
 Android solo acepta una actualización firmada con la misma clave que la
-aplicación instalada. Un APK de otra fuente, o modificado por alguien, se
-rechaza.
+aplicación instalada, y rechaza una versión más antigua que la tuya. GitHub,
+F-Droid e IzzyOnDroid publican PipePipe con la misma firma, así que puedes pasar
+de uno a otro. Un archivo modificado por alguien se rechaza.
 
-1. Descarga la actualización desde la fuente de tu instalación.
-2. Si se sigue rechazando, [exporta tus datos](/es/user-guide/backup-and-restore)
-   y comprueba que el archivo está ahí.
-3. Desinstala PipePipe, instala el archivo nuevo e importa tus datos.
+1. Compara los dos números de versión. F-Droid e IzzyOnDroid van a veces un poco
+   por detrás de GitHub.
+2. Descarga el archivo otra vez desde [una de las fuentes
+   oficiales](/es/user-guide/installation#donde-conseguirlo).
+3. ¿Se sigue rechazando? Puede que el PipePipe de tu teléfono no sea el oficial:
+   [compara su firma](/es/user-guide/official-app#_4-la-firma).
+4. En ese caso, [exporta tus datos](/es/user-guide/backup-and-restore) y comprueba
+   que el archivo está ahí. Después desinstala la aplicación, instala el archivo
+   oficial e importa tus datos.
 
 ::: warning Desinstalar lo borra todo
 Las suscripciones, el historial y las listas desaparecen con la aplicación. No
 desinstales nunca sin tener antes una exportación.
 :::
+
+### Dos aplicaciones parecidas después de la instalación
+
+Instalaste PipePipe y la aplicación anterior sigue ahí, con otro nombre: era una copia.
+Para Android son dos aplicaciones distintas, y una nunca actualiza a la otra. Consulta
+[Instalaste una copia](/es/user-guide/official-app#instalaste-una-copia).
 
 ### PipePipe se cierra nada más abrirse
 

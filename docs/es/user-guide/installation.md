@@ -1,7 +1,13 @@
 # Instalación y actualizaciones
 
-PipePipe no está en Google Play. Lo instalas desde una de las fuentes de abajo y
-después mantienes la misma fuente para las actualizaciones.
+PipePipe no está en Google Play. Lo instalas desde una de las fuentes de abajo, y
+lo más sencillo es mantener después la misma fuente para las actualizaciones.
+
+::: warning Una aplicación de Google Play no es PipePipe
+Algunas aplicaciones reutilizan PipePipe con otro nombre, a veces con anuncios. No tienen
+ninguna relación con el proyecto. [¿Es el PipePipe auténtico?](./official-app) te ayuda a
+reconocerlas y a dejar una sin perder tus suscripciones.
+:::
 
 ## Antes de empezar
 
@@ -38,7 +44,18 @@ probar otro.
 2. Elige la versión más reciente que **no** lleve la marca **Pre-release**.
 3. En **Assets**, toca el archivo que corresponde a tu dispositivo.
 4. Abre el archivo descargado. Android puede pedirte que permitas a tu navegador
-   instalar aplicaciones: acepta, vuelve atrás y confirma.
+   instalar aplicaciones: toca **Ajustes**, activa **Autorizar de esta fuente** y
+   confirma.
+
+<div class="screenshot-callout" role="img" aria-label="Archivos de una versión de PipePipe en GitHub, con el archivo arm64-v8a resaltado">
+  <img src="/screenshots/pipepipe-github-assets-5.7.1-api36.png" alt="Lista de los archivos de PipePipe en GitHub">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="70" y="1530" width="940" height="260" rx="28" />
+    <circle class="callout-number" cx="960" cy="1530" r="42" /><text x="960" y="1530">1</text>
+  </svg>
+</div>
+
+***1**: el archivo que sirve para casi todos los teléfonos y tabletas.*
 
 Es la fuente que recibe primero las versiones nuevas.
 
@@ -61,6 +78,10 @@ llegar allí un poco más tarde que a GitHub.
 Actualiza desde la fuente que usaste para la instalación. Tus suscripciones, tu
 historial y tus ajustes se conservan; no hace falta desinstalar antes.
 
+GitHub, F-Droid e IzzyOnDroid publican PipePipe con la misma firma, así que también
+puedes cambiar de fuente sin desinstalar. Android solo se niega a volver a una versión
+más antigua que la tuya: espera entonces a que la nueva fuente se ponga al día.
+
 PipePipe puede avisarte cuando hay una versión nueva. Abre **Configuraciones >
 Actualizaciones**: el primer interruptor muestra una notificación cuando la hay,
 y **Buscar actualizaciones** la busca en ese momento. Solo te avisa, no instala
@@ -72,20 +93,23 @@ haz antes una [copia de seguridad](./backup-and-restore).
 
 ## Verificar el APK
 
-Esta comprobación opcional confirma que el archivo viene realmente de PipePipe.
-Obtainium acepta la primera forma como clave de firma permitida; AppVerifier
-muestra y compara la segunda.
+Esta comprobación opcional confirma que el archivo viene realmente de PipePipe. La firma
+es la misma para todas las fuentes y todas las versiones.
 
-**SHA-256 (hex):**
+**Con AppVerifier.** Copia estas dos líneas, toca **Verify APK File** y elige el archivo;
+después toca **Verify from clipboard**. La respuesta debe ser **SUCCESS**. La página
+[¿Es el PipePipe auténtico?](./official-app#_4-la-firma) lo muestra con imágenes, y hace lo
+mismo con una aplicación ya instalada.
 
-```
-dec73429ce2563275f5ed19825e44652b32b363a46f38bdff9ad6dcde4842d88
-```
-
-**SHA-256 (con dos puntos):**
-
-```
+```text
+InfinityLoop1309.NewPipeEnhanced
 DE:C7:34:29:CE:25:63:27:5F:5E:D1:98:25:E4:46:52:B3:2B:36:3A:46:F3:8B:DF:F9:AD:6D:CD:E4:84:2D:88
+```
+
+**Con Obtainium.** Acepta el SHA-256 sin dos puntos como clave de firma permitida:
+
+```text
+dec73429ce2563275f5ed19825e44652b32b363a46f38bdff9ad6dcde4842d88
 ```
 
 ¿Se rechaza la instalación? Consulta [Configuración, actualizaciones

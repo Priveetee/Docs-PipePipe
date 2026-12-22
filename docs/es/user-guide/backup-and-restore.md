@@ -95,6 +95,9 @@ suscripciones:
 3. Conserva la exportación completa de PipePipe como copia de recuperación hasta
    que todo esté en su sitio.
 
+¿Dejas una aplicación que copia PipePipe? Los pasos están en
+[Instalaste una copia](./official-app#instalaste-una-copia).
+
 **Borrar suscripciones**, justo debajo, elimina todos los
 canales que sigues. No se puede deshacer; exporta primero.
 
