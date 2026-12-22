@@ -53,6 +53,14 @@
     font-display: swap;
 }
 
+/* Only the characters of the Chinese diagrams, see diagrams/subset-font.sh. */
+@font-face {
+    font-family: Xiaolai;
+    src: url("/fonts/Xiaolai.woff2") format("woff2");
+    font-display: swap;
+    unicode-range: U+3000-30FF, U+3400-9FFF, U+FF00-FFEF;
+}
+
 :root {
     --dg-paper: #ffffff;
     --dg-ink: #1e1e1e;
@@ -104,7 +112,7 @@
 .tt-diagram svg,
 .tt-diagram-zoom svg {
     background: var(--dg-paper);
-    font-family: Virgil, "Segoe Print", "Comic Sans MS", sans-serif;
+    font-family: Virgil, Xiaolai, "Segoe Print", "Comic Sans MS", sans-serif;
 }
 
 :where(.tt-diagram, .tt-diagram-zoom) text { fill: var(--dg-ink); }

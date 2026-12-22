@@ -6,7 +6,7 @@ export const gen = rough.generator();
 const WIDTHS = JSON.parse(readFileSync(new URL("./virgil-widths.json", import.meta.url), "utf8"));
 const LUCIDE = new URL("../node_modules/lucide-static/icons/", import.meta.url);
 
-export const LANGS = ["en", "fr", "es"];
+export const LANGS = ["en", "fr", "es", "zh"];
 export const WIDTH = 760;
 /** Narrowest width the page gives a diagram, see .tt-diagram svg in the theme. */
 export const DISPLAY_WIDTH = 672;
@@ -16,23 +16,43 @@ export const HEAD = 20;
 export const BODY = 17;
 export const LINE = 1.25;
 
+const CJK = /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/;
+const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
+
 export const textWidth = (text, size) =>
-    [...text].reduce((sum, ch) => sum + (WIDTHS[ch] ?? 0.65) * size, 0);
+    [...text].reduce((sum, ch) => sum + (WIDTHS[ch] ?? (CJK.test(ch) ? 1 : 0.65)) * size, 0);
+
+/** Pieces a line can break between: words, and for Chinese the words found by the segmenter. */
+function pieces(text) {
+    if (!CJK.test(text)) return text.split(/(?= )/);
+    const out = [];
+    for (const { segment } of segmenter.segment(text)) {
+        const last = out.at(-1)?.at(-1);
+        const glued =
+            last &&
+            (/^[，。、：；！？）”…]/.test(segment) ||
+                /[（“]/.test(last) ||
+                (last !== " " && !CJK.test(last) && !CJK.test(segment[0]) && segment[0] !== " "));
+        if (glued) out[out.length - 1] += segment;
+        else out.push(segment);
+    }
+    return out;
+}
 
 export function wrap(text, size, max) {
     return text.split("\n").flatMap((paragraph) => {
         const lines = [];
         let line = "";
-        for (const word of paragraph.split(" ")) {
-            const next = line ? `${line} ${word}` : word;
-            if (line && textWidth(next, size) > max) {
-                lines.push(line);
-                line = word;
+        for (const piece of pieces(paragraph)) {
+            const next = line + piece;
+            if (line && textWidth(next.trimEnd(), size) > max) {
+                lines.push(line.trimEnd());
+                line = piece.trimStart();
             } else {
                 line = next;
             }
         }
-        return [...lines, line];
+        return [...lines, line.trimEnd()];
     });
 }
 

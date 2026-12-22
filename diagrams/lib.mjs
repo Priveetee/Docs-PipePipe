@@ -4,7 +4,7 @@ export { LANGS } from "./canvas.mjs";
 
 /**
  * A hand-drawn diagram laid out from top to bottom. Every string is either the same in all
- * languages or an [en, fr, es] array. Box heights follow the text of each language.
+ * languages or an [en, fr, es, zh] array. Box heights follow the text of each language.
  */
 export class Diagram extends Canvas {
     layout(item, w) {
