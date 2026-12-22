@@ -1,6 +1,10 @@
 # 安装与更新
 
-PipePipe 不在 Google Play 上架。你可以从下面任意一个来源安装，之后的更新也使用同一个来源。
+PipePipe 不在 Google Play 上架。你可以从下面任意一个来源安装，之后最简单的做法是继续用同一个来源更新。
+
+::: warning 来自 Google Play 的应用不是 PipePipe
+有些应用换了名字重新打包 PipePipe，有的还加了广告。它们与本项目没有任何关系。[这是官方版 PipePipe 吗？](./official-app)会教你如何辨认，以及如何在不丢失订阅的情况下换回官方版。
+:::
 
 ## 开始之前 {#before-you-start}
 
@@ -29,7 +33,17 @@ PipePipe 不在 Google Play 上架。你可以从下面任意一个来源安装�
 1. 在手机上打开 [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases)。
 2. 选择**没有**标记 **Pre-release** 的最新版本。
 3. 在 **Assets** 下，点按适合你设备的文件。
-4. 打开下载好的文件。Android 可能会要求你允许浏览器安装应用：同意后返回并确认。
+4. 打开下载好的文件。Android 可能会要求你允许浏览器安装应用：点按**设置**，开启**允许从此来源安装应用**，然后确认。
+
+<div class="screenshot-callout" role="img" aria-label="GitHub 上 PipePipe 某个版本的文件列表，突出显示 arm64-v8a 文件">
+  <img src="/screenshots/pipepipe-github-assets-5.7.1-api36.png" alt="GitHub 上的 PipePipe 文件列表">
+  <svg viewBox="0 0 1080 2400" aria-hidden="true">
+    <rect class="callout-box" x="70" y="1530" width="940" height="260" rx="28" />
+    <circle class="callout-number" cx="960" cy="1530" r="42" /><text x="960" y="1530">1</text>
+  </svg>
+</div>
+
+***1**：适合几乎所有手机和平板的文件。*
 
 新版本最先在这里发布。
 
@@ -45,24 +59,27 @@ PipePipe 不在 Google Play 上架。你可以从下面任意一个来源安装�
 
 请从安装时使用的来源更新。订阅、历史和设置都会保留，不需要先卸载。
 
+GitHub、F-Droid 和 IzzyOnDroid 发布的 PipePipe 使用相同的签名，所以你也可以直接更换来源，不必卸载。Android 只是不允许退回到比现在更旧的版本：这时请等新来源跟上版本再更新。
+
 有新版本时，PipePipe 可以通知你。打开**设置 > 更新**：第一个开关会在有新版本时显示通知，**检查更新**则会立即检查。它只负责提醒，不会自动安装任何东西。
 
 同一页面上的**显示预发行版本**还会提示测试版本。除非你想试用某个修复，否则请保持关闭；开启之前，请先做好[备份](./backup-and-restore)。
 
 ## 验证 APK {#verify-the-apk}
 
-这项检查是可选的，用来确认文件确实来自 PipePipe。Obtainium 接受第一种形式，作为允许的签名密钥；AppVerifier 显示并比对第二种形式。
+这项检查是可选的，用来确认文件确实来自 PipePipe。所有来源、所有版本的签名都相同。
 
-**SHA-256（十六进制）：**
+**使用 AppVerifier。** 复制下面两行，点按 **Verify APK File** 并选择文件，然后点按 **Verify from clipboard**。结果必须是 **SUCCESS**。[这是官方版 PipePipe 吗？](./official-app#_4-the-signature)配有图片说明，也介绍了如何检查已经安装的应用。
 
-```
-dec73429ce2563275f5ed19825e44652b32b363a46f38bdff9ad6dcde4842d88
-```
-
-**SHA-256（以冒号分隔）：**
-
-```
+```text
+InfinityLoop1309.NewPipeEnhanced
 DE:C7:34:29:CE:25:63:27:5F:5E:D1:98:25:E4:46:52:B3:2B:36:3A:46:F3:8B:DF:F9:AD:6D:CD:E4:84:2D:88
+```
+
+**使用 Obtainium。** 它接受不带冒号的 SHA-256，作为允许的签名密钥：
+
+```text
+dec73429ce2563275f5ed19825e44652b32b363a46f38bdff9ad6dcde4842d88
 ```
 
 安装被拒绝？请看[安装、更新与备份](/zh/issues/setup#installation-problems)。

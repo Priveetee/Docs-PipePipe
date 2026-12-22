@@ -8,6 +8,8 @@ PipePipe 是一款独立的 Android 视频客户端，源自 NewPipe 一脉。�
 
 PipePipe 和 NewPipe 是两个不同的项目，版本、问题跟踪和实现方式都各自独立。因此，NewPipe 的变通办法、版本说明或支持答复不一定适用于 PipePipe。报告问题时，请始终写明 PipePipe 的版本和所选的提取端点。
 
+PipePipe 免费、没有广告，也不在 Google Play 上架。那些在 Google Play 上换了名字、使用其代码的应用并非来自本项目：[这是官方版 PipePipe 吗？](./official-app)说明了如何区分。
+
 ## PipePipe 提供什么 {#what-pipepipe-offers}
 
 - 本地的订阅、历史、播放列表和备份；

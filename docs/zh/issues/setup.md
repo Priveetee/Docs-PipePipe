@@ -34,15 +34,20 @@
 
 ### 更新与已安装的应用冲突 {#the-update-conflicts-with-the-installed-app}
 
-Android 只接受与已安装应用使用相同密钥签名的更新。来自其他来源的 APK，或被人修改过的 APK，都会被拒绝。
+Android 只接受与已安装应用使用相同密钥签名的更新，也不接受比现在更旧的版本。GitHub、F-Droid 和 IzzyOnDroid 发布的 PipePipe 使用相同的签名，所以可以互相更换。被人修改过的文件会被拒绝。
 
-1. 从你安装时使用的来源下载更新。
-2. 如果仍被拒绝，请[导出你的数据](/zh/user-guide/backup-and-restore)，并确认文件确实存在。
-3. 卸载 PipePipe，安装新文件，然后导入数据。
+1. 对照两个版本号。F-Droid 和 IzzyOnDroid 有时比 GitHub 稍慢。
+2. 从[任意一个官方来源](/zh/user-guide/installation#where-to-get-it)重新下载文件。
+3. 仍被拒绝？你手机上的 PipePipe 可能不是官方版：请[对照它的签名](/zh/user-guide/official-app#_4-the-signature)。
+4. 如果确实不是，请[导出你的数据](/zh/user-guide/backup-and-restore)，并确认文件确实存在。然后卸载该应用，安装官方文件，再导入数据。
 
 ::: warning 卸载会删除一切
 订阅、历史和播放列表会随应用一起消失。没有导出数据之前，切勿卸载。
 :::
+
+### 安装之后出现两个相似的应用 {#two-similar-apps-after-the-installation}
+
+你安装了 PipePipe，但旧的应用还在，名称也不同：那是非官方版。对 Android 来说，它们是两个不同的应用，互相不会更新。请看[你安装了非官方版](/zh/user-guide/official-app#you-installed-a-copy)。
 
 ### PipePipe 一打开就关闭 {#pipepipe-closes-as-soon-as-it-opens}
 
