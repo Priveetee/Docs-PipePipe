@@ -138,6 +138,7 @@ debajo siguen en gris hasta que lo hagas.*
 | **Habilitar feed RSS para YouTube** | Unas "Novedades" más rápidas: [Modo rápido](/es/issues/library-and-feeds#modo-rapido-o-modo-normal) |
 | **Recibir transmisiones de otros dispositivos PipePipe** | Permite que otro PipePipe envíe un vídeo aquí: [Enviar a otro dispositivo](./casting) |
 | **Mantener sesión web al cerrar sesión** | Conserva la sesión de la página web cuando cierras sesión: [Cuentas](/es/issues/accounts-and-services) |
+| **Permitir informar de todos los errores desde el panel de errores** | Muestra el botón **Reportar** en cada error: [Informar un problema](/es/issues/reporting#no-aparece-el-boton-reportar) |
 
 ## Otras pantallas
 

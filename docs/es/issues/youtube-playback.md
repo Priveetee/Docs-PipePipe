@@ -77,21 +77,23 @@ inmediato, mientras los demás servicios funcionan.
 La prueba rápida: desactiva el Wi-Fi y abre el mismo vídeo con los datos móviles. Si
 se reproduce, el filtro está en tu red Wi-Fi. Si no, mira el informe de error.
 
-En la pantalla de error, toca **Reportar** (**Report**):
+PipePipe oculta el informe en un error de red. Ve al final de **Configuraciones >
+Avanzado**, activa **Permitir informar de todos los errores desde el panel de errores** y
+abre el vídeo otra vez. En la pantalla de error, toca **Reportar** (**Report**):
 
 <div class="screenshot-callout" role="img" aria-label="Botón Report resaltado en la pantalla Network error de PipePipe">
-  <img src="/screenshots/pipepipe-network-error-5.5.0-api36.png" alt="Pantalla Network error de PipePipe con los botones Report y Retry">
+  <img src="/screenshots/pipepipe-network-error-5.7.1-api36.png" alt="Pantalla Network error de PipePipe con los botones Retry y Report">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="400" y="1100" width="280" height="165" rx="28" />
-    <path class="callout-arrow" d="M 830 1020 C 790 1060, 740 1110, 690 1150" />
-    <circle class="callout-number" cx="850" cy="1000" r="42" /><text x="850" y="1000">1</text>
+    <rect class="callout-box" x="400" y="1256" width="280" height="140" rx="28" />
+    <path class="callout-arrow" d="M 830 1200 C 790 1230, 750 1270, 700 1305" />
+    <circle class="callout-number" cx="850" cy="1180" r="42" /><text x="850" y="1180">1</text>
   </svg>
 </div>
 
 En la página siguiente, toca el icono de compartir y copia el texto en una nota:
 
 <div class="screenshot-callout" role="img" aria-label="Botón de compartir resaltado en la pantalla Error report de PipePipe">
-  <img src="/screenshots/pipepipe-error-report-5.5.0-api36.png" alt="Pantalla Error report de PipePipe con el botón de compartir">
+  <img src="/screenshots/pipepipe-error-report-5.7.1-api36.png" alt="Pantalla Error report de PipePipe con el botón de compartir">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
     <rect class="callout-box" x="940" y="140" width="135" height="145" rx="24" />
     <path class="callout-arrow" d="M 815 600 C 870 480, 940 360, 990 290" />

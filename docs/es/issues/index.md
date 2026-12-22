@@ -9,11 +9,14 @@ los pasos que debes seguir en la aplicación.
 
 ## Primeros pasos
 
-1. Actualiza PipePipe. Compara tu versión con
+1. Comprueba que tienes el PipePipe oficial. Es gratis, no tiene anuncios y no está en
+   Google Play; [comprueba el tuyo](/es/user-guide/official-app#comprueba-tu-aplicacion) si
+   tienes dudas.
+2. Actualízalo. Compara tu versión con
    [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases): un problema ya
    corregido solo necesita una actualización.
-2. Cierra PipePipe por completo, ábrelo de nuevo y vuelve a probar.
-3. Busca tu problema en la lista de abajo.
+3. Cierra PipePipe por completo, ábrelo de nuevo y vuelve a probar.
+4. Busca tu problema en la lista de abajo.
 
 ## Encuentra tu problema
 
@@ -38,6 +41,7 @@ los pasos que debes seguir en la aplicación.
 | Títulos en otro idioma, falta un botón | [Interfaz e idioma](./interface-and-language) |
 | Una búsqueda vacía o incorrecta | [Búsqueda](./search) |
 | "Aplicación no instalada", falla una actualización o una importación | [Configuración, actualizaciones y copias](./setup) |
+| Anuncios en la aplicación, otro nombre que PipePipe, una aplicación de Google Play | [¿Es el PipePipe auténtico?](/es/user-guide/official-app) |
 
 ## No lo has encontrado
 
