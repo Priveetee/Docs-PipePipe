@@ -30,6 +30,10 @@ export const es = defineConfig({
                             text: "Instalación",
                             link: "/es/user-guide/installation",
                         },
+                        {
+                            text: "App oficial y copias",
+                            link: "/es/user-guide/official-app",
+                        },
                     ],
                 },
                 {
