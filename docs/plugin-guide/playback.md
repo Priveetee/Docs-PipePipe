@@ -68,7 +68,7 @@ what the user is playing. Choose the delivery method from how the site serves it
 | A file with picture and sound | A combined video stream, with its actual format and resolution. |
 | Separate picture and sound | Video-only streams plus compatible audio streams. Marking the picture as combined can leave the viewer with silence. |
 | Audio in multiple languages | Distinct tracks, with language and track identity when available. Two tracks can have the same bitrate. |
-| HLS or DASH | The appropriate manifest or stream representation. Check seeking on recordings and the live edge on broadcasts. |
+| HLS or DASH | For a recording, a stream whose content is the manifest. For a live broadcast, the manifest URL. See [Files and manifests](#manifests). Check seeking on recordings and the live edge on broadcasts. |
 
 Expose the available choices before adding a plugin setting for resolution. The
 [client's quality selector](https://github.com/InfinityLoop1308/PipePipeClient/blob/HEAD/app/src/main/java/org/schabi/newpipe/util/VideoStreamSelector.java)
@@ -77,13 +77,36 @@ can only choose among the alternatives it receives. If your plugin picks a singl
 adaptive manifest may also offer variants internally without exposing a separate
 menu entry for each one.
 
-### Files and manifests
+### Files and manifests {#manifests}
 
 With a progressive file the player reads the media directly from a URL. A
 separate file for each quality can become a separate choice. With HLS or DASH
-the player first reads a manifest describing tracks or segments. For a master
-HLS playlist use `getHlsUrl()`; for a DASH manifest use `getDashMpdUrl()`.
-Returning the first media segment as a file would play only a few seconds.
+the player first reads a manifest describing tracks or segments. Returning the
+first media segment as a file would play only a few seconds.
+
+Where the manifest goes depends on what is playing:
+
+| What is playing | Where to put the manifest |
+| --- | --- |
+| A live broadcast | `getHlsUrl()` for a master HLS playlist, `getDashMpdUrl()` for a DASH manifest. |
+| A recording, a replay or a clip | A stream in `getVideoStreams()`, or in `getAudioStreams()` for audio alone. |
+
+For a recording, give the stream the manifest URL and its delivery method:
+
+```java
+new VideoStream.Builder()
+        .setId("hls")
+        .setContent(manifestUrl, true)
+        .setDeliveryMethod(DeliveryMethod.HLS)   // or DeliveryMethod.DASH
+        .setIsVideoOnly(false)
+        .setResolution("")                       // empty when the manifest holds several
+        .build();
+```
+
+The [player](https://github.com/InfinityLoop1308/PipePipeClient/blob/994c63ddd3596e713557ba0db6caec796c705f24/app/src/main/java/org/schabi/newpipe/player/resolver/MediaSourceBuilder.kt#L121-L133) reads
+`getHlsUrl()` and `getDashMpdUrl()` only when the stream type is live. A recording
+that supplies nothing else opens its page normally, then stops at once on a black
+screen.
 
 ### Subtitles
 

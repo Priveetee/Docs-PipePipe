@@ -33,7 +33,7 @@ The two parts that matter for playback are `getStreamLHFactory()` and
 | --- | --- |
 | Link recognition | Accept the site's recording links, extract `42` and turn it back into a stable page URL. Decline unrelated URLs. |
 | Details | A title, the correct stream type and the applicable age limit. The default is unrestricted. For a recording, give its length in seconds so [resume](./playback#resume) works. |
-| Media | One playable source, such as an MP4 with picture and sound, an audio track for a podcast, or an HLS or DASH manifest. A video-only track by itself does not qualify. |
+| Media | One playable source, such as an MP4 with picture and sound, an audio track for a podcast, or an HLS or DASH manifest [in the right place](./playback#manifests). A video-only track by itself does not qualify. |
 
 Use the documented empty values for unavailable artwork and author details,
 and empty lists for stream types you do not supply. For example, a combined

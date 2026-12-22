@@ -28,7 +28,7 @@ builds: the indexing task includes every `.ppp` in that directory.
 1. In the emulator's browser, open `http://10.0.2.2:8000/index.json`. You should
    receive the index. `10.0.2.2` is the emulator's alias for the development
    computer's loopback interface. `localhost` would point back at the emulator.
-2. In the debug app, enable **Settings → Plugins → Allow plugins**. Choose
+2. In the debug app, enable **Settings > Plugins > Allow plugins**. Choose
    **Add repository** and enter the same URL including `index.json`.
 3. Find the service under **Available**, install it and restart PipePipe. Open
    the service menu and select it. See the [installation screenshots](/user-guide/plugins).
@@ -68,6 +68,7 @@ look for the first cause and the first frame belonging to the plugin. API 1.3's
 | --- | --- |
 | A link works from search but not from Share | Compare the original URL and the [canonical link](./playback#which-url-should-i-return). |
 | Playback fails only on the second visit | Reopen after the [media URL expires](./playback#why-does-it-only-work-the-first-time). |
+| The page opens, but a recording stops at once on a black screen | Check [where the manifest goes](./playback#manifests). |
 | Progress is visible but playback restarts | Check the [detail duration](./playback#resume) on a long replay. |
 | Only one search category fails | Compare the [query and continuation](./discovery#keep-the-same-search-across-pages) with the unfiltered search. |
 | Channel works but the feed is empty | Compare the [main list and channel tabs](./subscriptions#what-does-a-refresh-read). |
