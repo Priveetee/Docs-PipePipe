@@ -30,7 +30,7 @@ The app chooses the flow from the declared `ContentSource`: a file picker for `I
 
 Loading a full channel is heavy: avatar, banner, tabs, counts, first page. For just "what's new", some services expose a lighter feed. `FeedExtractor` is a `ListExtractor<StreamInfoItem>` with no extra required methods; `FeedInfo.getInfo(service, url)` drives it and throws if the service has none.
 
-`StreamingService.getFeedExtractor(url)` returns null by default. YouTube overrides it (`YoutubeFeedExtractor`) to read the channel **RSS feed**, far cheaper than a full channel extraction, which is what the app uses to refresh the subscription feed.
+`StreamingService.getFeedExtractor(url)` returns null by default. YouTube overrides it (`YoutubeFeedExtractor`) to read the channel **RSS feed**, far cheaper than a full channel extraction. The app uses it to refresh the subscription feed when the user turns on [the fast mode](/issues/library-and-feeds#fast-mode-or-normal-mode).
 
 ```java
 @Override

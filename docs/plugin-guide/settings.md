@@ -67,4 +67,5 @@ plugin. Choose the most specific reason the site actually supplies.
 
 A catch for `ParsingException` does not cover content restrictions
 or unavailability. A missing WebView is an environment problem. Keep these cases
-separate when deciding whether another attempt could help.
+separate when deciding whether another attempt could help. The full hierarchy is in
+[Errors and exceptions](/extractor/errors).

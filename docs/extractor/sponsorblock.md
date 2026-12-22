@@ -32,7 +32,7 @@ service.setSponsorBlockApiSettings(settings);   // apiUrl + per-category include
 service.getSponsorBlockApiSettings();
 ```
 
-The settings carry which categories the user wants (`includeSponsorCategory`, `includeIntroCategory`, ...). Only YouTube and BiliBili have an API: `sponsor.ajay.app` for YouTube, `bsbsb.top` for BiliBili.
+The settings carry which categories the user wants (`includeSponsorCategory`, `includeIntroCategory`, ...). Only YouTube has an API, `sponsor.ajay.app`.
 
 ## How segments are fetched
 

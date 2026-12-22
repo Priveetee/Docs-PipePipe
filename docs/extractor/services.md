@@ -4,7 +4,7 @@ The extractor builds in three services: YouTube, which has [its own page](./yout
 
 ## BiliBili (id 5)
 
-Video, comments, bullet comments, and SponsorBlock, the most involved service. Stream URLs come from `api.bilibili.com` JSON, but most calls must be **WBI-signed**: it pulls a rotating permutation table from `/x/web-interface/nav`, builds a mixin key, and stamps requests with `w_rid` + `wts`. It also fabricates a cookie/ticket set (`buvid3/4`, `b_lsid`, `bili_ticket`, ...). Bullet comments (danmaku) arrive two ways: a zlib-compressed binary dump for VOD, and a WebSocket `DANMU_MSG` stream for live. Premium content uses a separate PGC endpoint. Adaptive (DASH) streams carry per-stream byte ranges (init + index), parsed from the `SegmentBase` `Initialization` / `indexRange` onto the audio and video tracks, so each plays as its own DASH representation. Uploader collections and series open as ordinary playlists, and a video that belongs to a collection lists it among its related items. Expect the signing and table bits to need maintenance.
+Video, comments, and bullet comments, the most involved service. Stream URLs come from `api.bilibili.com` JSON, but most calls must be **WBI-signed**: it pulls a rotating permutation table from `/x/web-interface/nav`, builds a mixin key, and stamps requests with `w_rid` + `wts`. It also fabricates a cookie/ticket set (`buvid3/4`, `b_lsid`, `bili_ticket`, ...). Bullet comments (danmaku) arrive two ways: a zlib-compressed binary dump for VOD, and a WebSocket `DANMU_MSG` stream for live. Premium content uses a separate PGC endpoint. Adaptive (DASH) streams carry per-stream byte ranges (init + index), parsed from the `SegmentBase` `Initialization` / `indexRange` onto the audio and video tracks, so each plays as its own DASH representation. Uploader collections and series open as ordinary playlists, and a video that belongs to a collection lists it among its related items. Expect the signing and table bits to need maintenance.
 
 ## NicoNico (id 6)
 
@@ -39,5 +39,5 @@ Audio and video, no comments. A clean public JSON API (`api.media.ccc.de/public/
 | media.ccc.de | 2 | plugin | audio, video | public JSON API | conference-centric, no comments |
 | PeerTube | 3 | plugin | video, comments | per-instance JSON | federated, instance = API base |
 | Bandcamp | 4 | plugin | audio, comments | HTML scrape + JSON | `data-tralbum` blob, Radio show |
-| BiliBili | 5 | extractor | video, comments, danmaku, SponsorBlock | api.bilibili.com JSON | WBI signing + cookie/ticket |
+| BiliBili | 5 | extractor | video, comments, danmaku | api.bilibili.com JSON | WBI signing + cookie/ticket |
 | NicoNico | 6 | extractor | video, danmaku | HTML + nvapi | login gate, HLS access-rights POST |
