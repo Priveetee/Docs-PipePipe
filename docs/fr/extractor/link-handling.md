@@ -53,13 +53,12 @@ Filter getAvailableSortFilter();
 Pattern.compile("^([a-zA-Z0-9_-]{11})")
 ```
 
-`getId` gère toute la ménagerie des formes d'URL YouTube, `watch?v=`, `youtu.be/`, `/embed/`, `/shorts/`, `/live/`, le schéma `vnd.youtube:`, les miroirs invidious et piped, les redirections `attribution_link`, et lève une `FoundAdException` pour les liens publicitaires doubleclick. `onAcceptUrl` se résume à « est-ce que `getId` réussit » :
+`getId` gère toute la ménagerie des formes d'URL YouTube, `watch?v=`, `youtu.be/`, `/embed/`, `/shorts/`, `/live/`, le schéma `vnd.youtube:`, les miroirs invidious et piped, les redirections `attribution_link`, et lève une `ParsingException` pour tout le reste. `onAcceptUrl` se résume à « est-ce que `getId` réussit » :
 
 ```java
-public boolean onAcceptUrl(String url) throws FoundAdException {
+public boolean onAcceptUrl(String url) {
     try { getId(url); return true; }
-    catch (FoundAdException fe) { throw fe; }
-    catch (ParsingException e)  { return false; }
+    catch (ParsingException e) { return false; }
 }
 ```
 

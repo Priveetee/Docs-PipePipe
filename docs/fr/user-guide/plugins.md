@@ -100,5 +100,4 @@ Pour un problème qui ne touche qu'un plugin, signalez-le à l'auteur de ce
 plugin : l'écran d'erreur propose **Signaler à l'auteur du plugin**. Pour les quatre services cités plus haut,
 signalez-le à PipePipe.
 
-Vous voulez écrire un plugin ? Voyez [Plugins](/fr/extractor/plugins) dans la
-documentation de l'extracteur.
+Vous voulez ajouter un service ? Commencez par le [guide des plugins](/fr/plugin-guide/).
