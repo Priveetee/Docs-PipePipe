@@ -142,6 +142,7 @@ dessous restent grisées tant qu'il n'est pas activé.*
 | **Activer le flux RSS pour YouTube** | Un « Quoi de neuf » plus rapide : [Mode rapide](/fr/issues/library-and-feeds#mode-rapide-ou-mode-normal) |
 | **Recevoir des diffusions d'autres appareils PipePipe** | Permet à un autre PipePipe d'envoyer une vidéo ici : [Diffusion](./casting) |
 | **Conserver la session web lors de la déconnexion** | Garde la connexion de la page web quand vous vous déconnectez : [Comptes](/fr/issues/accounts-and-services) |
+| **Autoriser le signalement de toutes les erreurs depuis le panneau d'erreurs** | Affiche le bouton **Signaler** à chaque erreur : [Signaler un problème](/fr/issues/reporting#le-bouton-signaler-n-apparait-pas) |
 
 ## Autres écrans
 

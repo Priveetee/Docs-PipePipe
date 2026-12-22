@@ -78,21 +78,24 @@ Le test rapide : coupez le Wi-Fi et lancez la même vidéo avec les données mob
 Si elle se lance, le filtre est sur votre réseau Wi-Fi. Sinon, regardez le rapport
 d'erreur.
 
-Sur l'écran d'erreur, touchez **Signaler** (**Report**) :
+PipePipe cache le rapport pour une erreur réseau. Allez tout en bas de **Paramètres >
+Avancé**, activez **Autoriser le signalement de toutes les erreurs depuis le panneau
+d'erreurs**, puis ouvrez la vidéo de nouveau. Sur l'écran d'erreur, touchez **Signaler**
+(**Report**) :
 
 <div class="screenshot-callout" role="img" aria-label="Bouton Report surligné sur l'écran Network error de PipePipe">
-  <img src="/screenshots/pipepipe-network-error-5.5.0-api36.png" alt="Écran Network error de PipePipe avec les boutons Report et Retry">
+  <img src="/screenshots/pipepipe-network-error-5.7.1-api36.png" alt="Écran Network error de PipePipe avec les boutons Retry et Report">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="400" y="1100" width="280" height="165" rx="28" />
-    <path class="callout-arrow" d="M 830 1020 C 790 1060, 740 1110, 690 1150" />
-    <circle class="callout-number" cx="850" cy="1000" r="42" /><text x="850" y="1000">1</text>
+    <rect class="callout-box" x="400" y="1256" width="280" height="140" rx="28" />
+    <path class="callout-arrow" d="M 830 1200 C 790 1230, 750 1270, 700 1305" />
+    <circle class="callout-number" cx="850" cy="1180" r="42" /><text x="850" y="1180">1</text>
   </svg>
 </div>
 
 Sur la page suivante, touchez l'icône de partage et copiez le texte dans une note :
 
 <div class="screenshot-callout" role="img" aria-label="Bouton de partage surligné sur l'écran Error report de PipePipe">
-  <img src="/screenshots/pipepipe-error-report-5.5.0-api36.png" alt="Écran Error report de PipePipe avec le bouton de partage">
+  <img src="/screenshots/pipepipe-error-report-5.7.1-api36.png" alt="Écran Error report de PipePipe avec le bouton de partage">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
     <rect class="callout-box" x="940" y="140" width="135" height="145" rx="24" />
     <path class="callout-arrow" d="M 815 600 C 870 480, 940 360, 990 290" />
