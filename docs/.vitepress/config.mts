@@ -2,6 +2,7 @@ import { defineConfig } from "vitepress";
 import { en } from "./en.mts";
 import { fr } from "./fr.mts";
 import { es } from "./es.mts";
+import { zh, zhSearch } from "./zh.mts";
 
 export default defineConfig({
     title: "PipePipe Wiki",
@@ -26,6 +27,9 @@ export default defineConfig({
         logo: "/pipepipe.png",
         search: {
             provider: "local",
+            options: {
+                locales: { zh: zhSearch },
+            },
         },
         socialLinks: [
             {
@@ -49,6 +53,11 @@ export default defineConfig({
             label: "Español",
             link: "/es/",
             ...es,
+        },
+        zh: {
+            label: "简体中文",
+            link: "/zh/",
+            ...zh,
         },
     },
 });

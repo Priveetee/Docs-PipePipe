@@ -1,5 +1,5 @@
 [files]
-extend-exclude = ["docs/fr/", "docs/es/", "docs/diagrams/fr/", "docs/diagrams/es/", "diagrams/src/"]
+extend-exclude = ["docs/fr/", "docs/es/", "docs/zh/", "docs/diagrams/fr/", "docs/diagrams/es/", "docs/diagrams/zh/", "diagrams/src/"]
 
 [default.extend-words]
 SABR = "SABR"
