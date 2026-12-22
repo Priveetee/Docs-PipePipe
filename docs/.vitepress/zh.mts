@@ -21,6 +21,10 @@ export const zh = defineConfig({
                     items: [
                         { text: "简介", link: "/zh/user-guide/introduction" },
                         { text: "安装与更新", link: "/zh/user-guide/installation" },
+                        {
+                            text: "官方版与非官方版",
+                            link: "/zh/user-guide/official-app",
+                        },
                     ],
                 },
                 {
