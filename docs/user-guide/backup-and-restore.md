@@ -91,6 +91,9 @@ instead:
 3. Keep the full PipePipe export as your recovery copy until everything is in
    place.
 
+Leaving an app that copies PipePipe? The steps are in
+[You installed a copy](./official-app#you-installed-a-copy).
+
 **Clear subscriptions**, just below, removes every channel you follow. There is
 no undo, so export first.
 

@@ -44,18 +44,31 @@ come back to the stable version when it includes the fix.
 
 ### The update conflicts with the installed app
 
-Android only accepts an update signed with the same key as the installed app. An
-APK from another source, or one that somebody modified, is refused.
+Android only accepts an update signed with the same key as the installed app, and it
+refuses a version older than yours. GitHub, F-Droid and IzzyOnDroid all publish
+PipePipe with the same signature, so you can go from one to another. A file that
+somebody modified is refused.
 
-1. Download the update from the source you installed from.
-2. If it is still refused, [export your data](/user-guide/backup-and-restore),
-   and check that the file is really there.
-3. Uninstall PipePipe, install the new file, then import your data.
+1. Compare the two version numbers. F-Droid and IzzyOnDroid are sometimes a little
+   behind GitHub.
+2. Download the file again from [one of the official
+   sources](/user-guide/installation#where-to-get-it).
+3. Still refused? The PipePipe on your phone may not be the official one: [compare its
+   signature](/user-guide/official-app#_4-the-signature).
+4. In that case, [export your data](/user-guide/backup-and-restore), and check that the
+   file is really there. Then uninstall the app, install the official file, and import
+   your data.
 
 ::: warning Uninstalling deletes everything
 Subscriptions, history and playlists disappear with the app. Never uninstall
 before you have an export.
 :::
+
+### Two similar apps after the installation
+
+You installed PipePipe and the old app is still there, under another name: it was a
+copy. For Android, they are two different apps, and one never updates the other. See
+[You installed a copy](/user-guide/official-app#you-installed-a-copy).
 
 ### PipePipe closes as soon as it opens
 

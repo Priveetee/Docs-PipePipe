@@ -16,6 +16,10 @@ and implementation choices. A NewPipe workaround, release note, or support answe
 may therefore not apply to PipePipe. When reporting a problem, always name the
 PipePipe version and the selected extraction endpoint.
 
+PipePipe is free, has no ads and is not on Google Play. The apps that reuse its code
+there under another name do not come from the project:
+[Is it the real PipePipe?](./official-app) explains how to tell them apart.
+
 ## What PipePipe offers
 
 - local subscriptions, history, playlists, and backups;
