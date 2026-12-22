@@ -192,6 +192,20 @@ text.dg-t-flow { fill: var(--dg-flow); }
     width: 100%;
 }
 
+/* Two captures to compare: side by side when there is room, one below the other on a phone. */
+.vp-doc .screenshot-pair {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.vp-doc .screenshot-pair > .screenshot-callout {
+    flex: 0 1 300px;
+    margin: 0;
+}
+
 /* A portrait phone capture would otherwise fill the whole column. */
 .vp-doc p > img[src*="/screenshots/"] {
     display: block;
@@ -224,6 +238,9 @@ text.dg-t-flow { fill: var(--dg-flow); }
     vector-effect: non-scaling-stroke;
 }
 
+/* For a single line of text, or a small capture: the neighbours stay readable. */
+.screenshot-callout .callout-box.thin { stroke-width: 5; }
+
 .screenshot-callout .callout-arrow {
     fill: none;
     stroke: #0284c7;
@@ -239,6 +256,8 @@ text.dg-t-flow { fill: var(--dg-flow); }
     stroke-width: 8;
     vector-effect: non-scaling-stroke;
 }
+
+.screenshot-pair .callout-number { stroke-width: 4; }
 
 .screenshot-callout text {
     fill: #fff;
