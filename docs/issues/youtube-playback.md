@@ -24,7 +24,7 @@ Find your message in this diagram first. Each case has its own section below.
 | A countdown before the video | [A countdown appears](#a-countdown-appears-before-the-video) |
 | Playback stops around 0:59 | [Playback stops with a 403](#playback-stops-around-1-minute-with-a-403) |
 | "Could not get any stream" on every video | [YouTube changed its encryption](#could-not-get-any-stream-on-every-video) |
-| "WebView error. Please try again." | [WebView](./webview) |
+| "Android WebView failed to initialize" or "Android WebView is required" | [WebView](./webview) |
 
 ## YouTube limits your network
 

@@ -59,10 +59,8 @@ before you have an export.
 
 ### PipePipe closes as soon as it opens
 
-If you had turned on **Settings > Advanced > Use experimental new UI**, that
-interface is still being worked on. Turn it off if you can still reach the
-settings. Otherwise update PipePipe, then report the problem with the error
-report.
+Update PipePipe without uninstalling it. If it still closes, report the problem with the
+error report.
 
 ## Import problems
 

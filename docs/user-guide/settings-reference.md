@@ -53,7 +53,7 @@ audio language. The list of PeerTube instances is there too, once the
 **Feed** controls how "What's New" is updated; see
 [Playlists, history, and subscriptions](/issues/library-and-feeds#what-s-new-does-not-update).
 
-![Feed settings](/screenshots/pipepipe-feed-5.5.0-api36.png)
+![Feed settings](/screenshots/pipepipe-feed-5.7.1-api36.png)
 
 ## Local data and filtering
 
@@ -132,8 +132,7 @@ stay greyed out until you do.*
 | --- | --- |
 | **YouTube extraction endpoint** | How PipePipe asks YouTube for a video: [which one to choose](/issues/youtube-playback#choose-the-extraction-endpoint) |
 | **ExoPlayer settings** | Stuttering, black picture, time kept in memory: [Picture and sound](/issues/android), [Buffering](./settings-player#buffer-after-starting-or-seeking) |
-| **Fetch from dedicated feed when available** | A faster "What's New": [Fast mode](/issues/library-and-feeds#fast-mode-or-normal-mode) |
-| **Use experimental new UI** | An interface still being worked on: [Experimental interface](/issues/interface-and-language#the-experimental-interface) |
+| **Enable RSS feed for YouTube** | A faster "What's New": [Fast mode](/issues/library-and-feeds#fast-mode-or-normal-mode) |
 | **Receive casts from other PipePipe devices** | Lets another PipePipe send a video here: [Casting](./casting) |
 | **Keep web session on logout** | Keeps the login of the web page when you log out: [Accounts](/issues/accounts-and-services) |
 

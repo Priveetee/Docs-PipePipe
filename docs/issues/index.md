@@ -25,7 +25,7 @@ the steps to follow in the app.
 | The video stops around 0:59 | [Playback stops with a 403](./youtube-playback#playback-stops-around-1-minute-with-a-403) |
 | "Could not get any stream" everywhere | [YouTube changed its encryption](./youtube-playback#could-not-get-any-stream-on-every-video) |
 | Only one video fails | [One video fails](./youtube-playback#one-video-or-a-few-fail-while-other-videos-play) |
-| "WebView error" or "WebView unavailable" | [WebView](./webview) |
+| "Android WebView failed to initialize", "Android WebView is required", "WebView error" | [WebView](./webview) |
 | The picture stutters, freezes or is black | [Picture, sound, and Android Auto](./android) |
 | The quality is lower than expected | [Which resolution you get](/user-guide/settings-player#which-resolution-you-get) |
 | A problem on a TV or a TV box | [PipePipe on a TV](./tv) |

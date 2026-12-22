@@ -21,22 +21,24 @@ runs out of it. It mostly happens on phones with 2 or 3 GB.
 
 ### Fast mode or normal mode
 
-The fast mode is in **Settings > Advanced > Fetch from dedicated feed when
-available**.
+The fast mode only exists for YouTube. It is **Settings > Advanced > Enable RSS feed for
+YouTube**, off by default.
 
 | | Normal mode | Fast mode |
 | --- | --- | --- |
 | Speed | Slower | Much faster |
-| Duration of the videos | Shown | Often missing |
-| Shorts and live streams | Recognised | Often not recognised, so the filters can miss them |
+| Duration of the videos | Shown | Missing |
+| Shorts | Not loaded | Loaded |
+| Live streams | Not loaded, unless you ask for them | Loaded, but shown as ordinary videos |
 
-If durations are missing, or if Shorts appear although you hide them, turn the fast
-mode off and refresh.
+To see live streams in the normal mode, turn on **Check for livestreams when updating the
+feed**, on the same screen. The update then takes twice as long, and YouTube may block you
+sooner.
 
-![Feed settings](/screenshots/pipepipe-feed-5.5.0-api36.png)
+![Feed settings](/screenshots/pipepipe-feed-5.7.1-api36.png)
 
-***Feed update threshold** is the time during which a channel is not checked again.
-**Fetch channel tabs** decides which tabs are checked.*
+*In **Settings > Feed**, **Feed update threshold** is the time during which a channel is
+not checked again.*
 
 ## A channel shows no video
 

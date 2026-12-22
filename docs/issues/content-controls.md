@@ -23,10 +23,9 @@ the word you blocked may not be in it.
 
 ## Hide Shorts
 
-Turn on **Settings > Content Filter > Filter short videos**. It works on YouTube. In
-the subscription feed, Shorts can still get through with the
-[fast mode](./library-and-feeds#fast-mode-or-normal-mode), which does not recognise
-them.
+Turn on **Settings > Content Filter > Filter short videos**. It works on YouTube. The
+subscription feed only loads Shorts in the
+[fast mode](./library-and-feeds#fast-mode-or-normal-mode).
 
 ## Blocking a channel
 
@@ -54,7 +53,8 @@ A filter cannot apply to a single channel only: the entries are the same everywh
 - **Some comments are missing.** Look at the second part of **Settings > Content
   Filter**: blocked keywords, blocked usernames, and **Minimum likes**, which must be
   `0` to show everything.
-- **"Filtered X comments" appears.** Your filters hid all the comments of the page.
+- **"All loaded items were hidden by your filters" appears.** Your filters hid every comment
+  of the page.
 - **No comments at all.** The author may have turned them off. Check the page in a
   browser.
 

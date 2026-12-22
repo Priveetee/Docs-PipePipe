@@ -30,12 +30,6 @@ screen, changes the recommendations and the search results, not the menus.
 On YouTube, some Shorts arrive without the name of their channel. Open the video to see
 it, or [hide the Shorts](./content-controls#hide-shorts).
 
-## The experimental interface
-
-**Settings > Advanced > Use experimental new UI** is still being worked on. If the app
-closes, or if a button is missing, turn it off; PipePipe restarts with the usual
-interface.
-
 ## An update changed or removed something
 
 - **Long-pressing Background or Popup** no longer adds to the queue: see
@@ -53,5 +47,5 @@ interface.
 
 ## Report a display problem
 
-Add a screenshot without private information, the Android version, the orientation of the
-screen, and whether the experimental interface is on.
+Add a screenshot without private information, the Android version, and the orientation
+of the screen.
