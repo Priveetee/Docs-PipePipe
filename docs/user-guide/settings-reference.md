@@ -135,6 +135,7 @@ stay greyed out until you do.*
 | **Enable RSS feed for YouTube** | A faster "What's New": [Fast mode](/issues/library-and-feeds#fast-mode-or-normal-mode) |
 | **Receive casts from other PipePipe devices** | Lets another PipePipe send a video here: [Casting](./casting) |
 | **Keep web session on logout** | Keeps the login of the web page when you log out: [Accounts](/issues/accounts-and-services) |
+| **Allow reporting all errors from the error panel** | Shows the **Report** button on every error: [Reporting a problem](/issues/reporting#the-report-button-is-missing) |
 
 ## More screens
 

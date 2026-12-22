@@ -75,21 +75,23 @@ services work.
 The quick test: turn Wi-Fi off and play the same video with mobile data. If it
 plays, the filter is on your Wi-Fi network. Otherwise, look at the error report.
 
-On the error screen, tap **Report**:
+PipePipe hides the report for a network error. Go to the end of **Settings >
+Advanced**, turn on **Allow reporting all errors from the error panel**, then open the
+video again. On the error screen, tap **Report**:
 
 <div class="screenshot-callout" role="img" aria-label="Report button highlighted on the PipePipe Network error screen">
-  <img src="/screenshots/pipepipe-network-error-5.5.0-api36.png" alt="PipePipe Network error screen with Report and Retry buttons">
+  <img src="/screenshots/pipepipe-network-error-5.7.1-api36.png" alt="PipePipe Network error screen with Retry and Report buttons">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
-    <rect class="callout-box" x="400" y="1100" width="280" height="165" rx="28" />
-    <path class="callout-arrow" d="M 830 1020 C 790 1060, 740 1110, 690 1150" />
-    <circle class="callout-number" cx="850" cy="1000" r="42" /><text x="850" y="1000">1</text>
+    <rect class="callout-box" x="400" y="1256" width="280" height="140" rx="28" />
+    <path class="callout-arrow" d="M 830 1200 C 790 1230, 750 1270, 700 1305" />
+    <circle class="callout-number" cx="850" cy="1180" r="42" /><text x="850" y="1180">1</text>
   </svg>
 </div>
 
 On the next page, tap the share icon and copy the text into a note:
 
 <div class="screenshot-callout" role="img" aria-label="Share button highlighted on the PipePipe Error report screen">
-  <img src="/screenshots/pipepipe-error-report-5.5.0-api36.png" alt="PipePipe Error report screen with the share button">
+  <img src="/screenshots/pipepipe-error-report-5.7.1-api36.png" alt="PipePipe Error report screen with the share button">
   <svg viewBox="0 0 1080 2400" aria-hidden="true">
     <rect class="callout-box" x="940" y="140" width="135" height="145" rx="24" />
     <path class="callout-arrow" d="M 815 600 C 870 480, 940 360, 990 290" />

@@ -9,11 +9,14 @@ the steps to follow in the app.
 
 ## First steps
 
-1. Update PipePipe. Compare your version with
+1. Make sure that you have the official PipePipe. It is free, has no ads and is not on
+   Google Play; [check yours](/user-guide/official-app#check-your-app) if you have a
+   doubt.
+2. Update it. Compare your version with
    [GitHub Releases](https://github.com/InfinityLoop1308/PipePipe/releases): a fixed
    problem only needs an update.
-2. Close PipePipe completely, open it again and retry.
-3. Find your problem in the list below.
+3. Close PipePipe completely, open it again and retry.
+4. Find your problem in the list below.
 
 ## Find your problem
 
@@ -38,6 +41,7 @@ the steps to follow in the app.
 | Titles in another language, a missing button | [Interface and language](./interface-and-language) |
 | Wrong or empty search results | [Search](./search) |
 | "App not installed", an update or an import fails | [Setup, updates, and backups](./setup) |
+| Ads in the app, another name than PipePipe, an app from Google Play | [Is it the real PipePipe?](/user-guide/official-app) |
 
 ## You did not find it
 
