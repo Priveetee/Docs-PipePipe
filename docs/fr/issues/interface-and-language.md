@@ -31,12 +31,6 @@ pas les menus.
 Sur YouTube, certains Shorts arrivent sans le nom de leur chaîne. Ouvrez la vidéo pour le
 voir, ou [masquez les Shorts](./content-controls#masquer-les-shorts).
 
-## L'interface expérimentale
-
-**Paramètres > Avancé > Utiliser la nouvelle interface utilisateur expérimentale** est
-encore en travaux. Si l'app se ferme, ou s'il manque un bouton, désactivez-la ; PipePipe
-redémarre avec l'interface habituelle.
-
 ## Une mise à jour a changé ou retiré quelque chose
 
 - **L'appui long sur Fond ou Popup** n'ajoute plus à la file : voyez
@@ -55,5 +49,5 @@ redémarre avec l'interface habituelle.
 
 ## Signaler un problème d'affichage
 
-Ajoutez une capture sans information privée, la version d'Android, l'orientation de
-l'écran, et dites si l'interface expérimentale est activée.
+Ajoutez une capture sans information privée, la version d'Android et l'orientation
+de l'écran.

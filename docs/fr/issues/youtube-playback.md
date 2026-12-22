@@ -24,7 +24,7 @@ Repérez d'abord votre message dans ce schéma. Chaque cas a sa section plus bas
 | Un compte à rebours avant la vidéo | [Un compte à rebours apparaît](#un-compte-a-rebours-apparait-avant-la-video) |
 | La lecture s'arrête vers 0:59 | [La lecture s'arrête avec un 403](#la-lecture-s-arrete-vers-1-minute-avec-un-403) |
 | « Could not get any stream » sur toutes les vidéos | [YouTube a changé son chiffrement](#could-not-get-any-stream-sur-toutes-les-videos) |
-| « Erreur WebView. Veuillez réessayer. » | [WebView](./webview) |
+| « Échec de l'initialisation d'Android WebView » ou « Android WebView est requis » | [WebView](./webview) |
 
 ## YouTube limite votre réseau
 

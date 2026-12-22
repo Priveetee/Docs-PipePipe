@@ -24,9 +24,8 @@ le mot que vous avez bloqué n'y est peut-être pas.
 ## Masquer les Shorts
 
 Activez **Paramètres > Filtre de contenu > Filtrer les vidéos courtes**. Cela
-fonctionne sur YouTube. Dans le flux des abonnements, des Shorts peuvent encore passer
-avec le [mode rapide](./library-and-feeds#mode-rapide-ou-mode-normal), qui ne les
-reconnaît pas.
+fonctionne sur YouTube. Le flux des abonnements ne charge les Shorts qu'avec le
+[mode rapide](./library-and-feeds#mode-rapide-ou-mode-normal).
 
 ## Bloquer une chaîne
 

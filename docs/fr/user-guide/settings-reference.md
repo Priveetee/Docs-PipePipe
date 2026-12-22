@@ -55,7 +55,7 @@ La liste des instances PeerTube s'y trouve aussi, une fois le
 **Flux** règle la mise à jour de « Quoi de neuf » ; voyez
 [Playlists, historique et abonnements](/fr/issues/library-and-feeds#quoi-de-neuf-ne-se-met-pas-a-jour).
 
-![Réglages Flux](/screenshots/pipepipe-feed-5.5.0-api36.png)
+![Réglages Flux](/screenshots/pipepipe-feed-5.7.1-api36.png)
 
 ## Données locales et filtres
 
@@ -139,8 +139,7 @@ dessous restent grisées tant qu'il n'est pas activé.*
 | --- | --- |
 | **Point de terminaison d'extraction YouTube** | La façon dont PipePipe demande une vidéo à YouTube : [lequel choisir](/fr/issues/youtube-playback#choisir-le-point-de-terminaison) |
 | **Paramètres ExoPlayer** | Saccades, image noire, durée gardée en mémoire : [Image et son](/fr/issues/android), [Mise en mémoire](./settings-player#mise-en-memoire-tampon-apres-le-demarrage-ou-la-recherche) |
-| **Récupérer à partir du flux dédié lorsque disponible** | Un « Quoi de neuf » plus rapide : [Mode rapide](/fr/issues/library-and-feeds#mode-rapide-ou-mode-normal) |
-| **Utiliser la nouvelle interface utilisateur expérimentale** | Une interface encore en travaux : [Interface expérimentale](/fr/issues/interface-and-language#l-interface-experimentale) |
+| **Activer le flux RSS pour YouTube** | Un « Quoi de neuf » plus rapide : [Mode rapide](/fr/issues/library-and-feeds#mode-rapide-ou-mode-normal) |
 | **Recevoir des diffusions d'autres appareils PipePipe** | Permet à un autre PipePipe d'envoyer une vidéo ici : [Diffusion](./casting) |
 | **Conserver la session web lors de la déconnexion** | Garde la connexion de la page web quand vous vous déconnectez : [Comptes](/fr/issues/accounts-and-services) |
 

@@ -67,10 +67,8 @@ jamais avant d'avoir un export.
 
 ### PipePipe se ferme dès l'ouverture
 
-Si vous aviez activé **Paramètres > Avancé > Utiliser la nouvelle interface
-utilisateur expérimentale**, cette interface est encore en travaux.
-Désactivez-la si vous pouvez encore ouvrir les paramètres. Sinon, mettez PipePipe
-à jour, puis signalez le problème avec le rapport d'erreur.
+Mettez PipePipe à jour sans le désinstaller. S'il se ferme encore, signalez le problème
+avec le rapport d'erreur.
 
 ## Problèmes d'import
 

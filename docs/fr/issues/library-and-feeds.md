@@ -22,23 +22,24 @@ quand le téléphone n'en a plus. Cela arrive surtout sur les téléphones de 2 
 
 ### Mode rapide ou mode normal
 
-Le mode rapide se trouve dans **Paramètres > Avancé > Récupérer à partir du flux dédié
-lorsque disponible**.
+Le mode rapide n'existe que pour YouTube. C'est **Paramètres > Avancé > Activer le flux
+RSS pour YouTube**, désactivé par défaut.
 
 | | Mode normal | Mode rapide |
 | --- | --- | --- |
 | Vitesse | Plus lent | Beaucoup plus rapide |
-| Durée des vidéos | Affichée | Souvent absente |
-| Shorts et directs | Reconnus | Souvent non reconnus ; les filtres peuvent les manquer |
+| Durée des vidéos | Affichée | Absente |
+| Shorts | Non chargés | Chargés |
+| Directs | Non chargés, sauf si vous le demandez | Chargés, mais affichés comme des vidéos ordinaires |
 
-S'il manque des durées, ou si des Shorts apparaissent alors que vous les masquez,
-désactivez le mode rapide et actualisez.
+Pour voir les directs en mode normal, activez **Rechercher les diffusions en direct lors de
+la mise à jour du flux**, sur le même écran. La mise à jour prend alors deux fois plus de
+temps, et YouTube peut vous bloquer plus vite.
 
-![Réglages Flux](/screenshots/pipepipe-feed-5.5.0-api36.png)
+![Réglages Flux](/screenshots/pipepipe-feed-5.7.1-api36.png)
 
-***Seuil de mise à jour du flux** est le temps pendant lequel une chaîne n'est pas
-vérifiée de nouveau. **Récupérer les onglets de chaînes** décide quels onglets sont
-consultés.*
+*Dans **Paramètres > Flux**, **Seuil de mise à jour du flux** est le temps pendant lequel
+une chaîne n'est pas vérifiée de nouveau.*
 
 ## Une chaîne n'affiche aucune vidéo
 

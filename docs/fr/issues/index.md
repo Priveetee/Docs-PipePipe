@@ -25,7 +25,7 @@ les étapes à suivre dans l'app.
 | La vidéo s'arrête vers 0:59 | [La lecture s'arrête avec un 403](./youtube-playback#la-lecture-s-arrete-vers-1-minute-avec-un-403) |
 | « Could not get any stream » partout | [YouTube a changé son chiffrement](./youtube-playback#could-not-get-any-stream-sur-toutes-les-videos) |
 | Une seule vidéo échoue | [Une seule vidéo échoue](./youtube-playback#une-seule-video-ou-quelques-unes-echoue-alors-que-les-autres-fonctionnent) |
-| « Erreur WebView » ou « WebView unavailable » | [WebView](./webview) |
+| « Échec de l'initialisation d'Android WebView », « Android WebView est requis », « Erreur WebView » | [WebView](./webview) |
 | L'image saccade, se fige ou est noire | [Image, son et Android Auto](./android) |
 | La qualité est plus basse que prévu | [Quelle résolution vous obtenez](/fr/user-guide/settings-player#quelle-resolution-vous-obtenez) |
 | Un problème sur une TV ou un boîtier | [PipePipe sur une TV](./tv) |

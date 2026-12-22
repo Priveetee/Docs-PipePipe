@@ -8,7 +8,9 @@ WebView ne démarre pas, les vidéos YouTube non plus.
 <!--@include: @/diagrams/fr/webview-playback.svg-->
 </div>
 
-## « Erreur WebView. Veuillez réessayer. » {#erreur-webview-veuillez-reessayer}
+## « Échec de l'initialisation d'Android WebView »
+
+Les anciennes versions affichaient « Erreur WebView. Veuillez réessayer. »
 
 1. Touchez **Réessayer**. Cela suffit souvent.
 2. Fermez complètement PipePipe, puis rouvrez-le.
@@ -22,6 +24,9 @@ WebView ne démarre pas, les vidéos YouTube non plus.
 
 Si le message revient de temps en temps mais que **Réessayer** fonctionne, il n'y a
 rien à changer sur votre téléphone.
+
+Si le message est **« Android WebView est requis »**, WebView est absent ou désactivé :
+voyez [quel WebView Android utilise](#voir-quel-webview-android-utilise).
 
 Une ancienne version de PipePipe affichait **« WebView unavailable. Please make sure
 your WebView version is higher than 80 »**. Cette limite n'existe plus : mettez
