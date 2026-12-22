@@ -98,6 +98,9 @@ abonnements :
 3. Gardez l'export PipePipe complet comme copie de secours jusqu'à ce que tout
    soit en place.
 
+Vous quittez une app qui copie PipePipe ? Les étapes sont dans
+[Vous avez installé une copie](./official-app#vous-avez-installe-une-copie).
+
 **Effacer les abonnements**, juste en dessous, retire toutes les chaînes
 que vous suivez. Il n'y a pas de retour en arrière ; exportez d'abord.
 

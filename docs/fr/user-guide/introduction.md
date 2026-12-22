@@ -11,6 +11,10 @@ exportez vos données avant d'en essayer une.
 
 PipePipe et NewPipe sont des projets distincts, avec leurs propres versions, issues et choix d'implémentation. Un contournement, une note de version ou une réponse de support NewPipe ne s'applique donc pas forcément à PipePipe. Lors d'un rapport, indiquez toujours la version PipePipe et l'endpoint d'extraction choisi.
 
+PipePipe est gratuit, sans publicité, et n'est pas sur Google Play. Les apps qui y
+reprennent son code sous un autre nom ne viennent pas du projet :
+[Est-ce le vrai PipePipe ?](./official-app) explique comment les distinguer.
+
 ## Ce que propose PipePipe
 
 - abonnements, historique, playlists et sauvegardes locales ;
