@@ -241,3 +241,12 @@ text.dg-t-flow { fill: var(--dg-flow); }
     text-anchor: middle;
     dominant-baseline: central;
 }
+
+/* Six menu entries do not fit next to the search box on a tablet or a small window:
+   keep the phone menu there. Spanish, the longest, needs 1120px. */
+@media (min-width: 768px) and (max-width: 1151px) {
+    .VPNav .VPNavBar .VPNavBarMenu,
+    .VPNav .VPNavBar .VPNavBarExtra { display: none; }
+    .VPNav .VPNavBar .VPNavBarHamburger { display: flex; }
+    .Layout .VPNav .VPNavScreen { display: block; }
+}
