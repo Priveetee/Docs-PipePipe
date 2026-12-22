@@ -62,7 +62,7 @@ for twenty concerts from making twenty extra requests. If the site splits
 results into pages, carry the query and cursor into the next page.
 
 You can leave suggestions, advanced filters, channel results and playlists for
-later. Keep the template's empty `KioskList` until you want a browseable list.
+later. Keep the template's empty `KioskList` until you want a browsable list.
 
 ### What if the site has no search endpoint?
 
