@@ -54,7 +54,7 @@ el [plugin de PeerTube](./plugins#usar-otro-sitio-peertube).
 **Feed** controla cómo se actualiza "Novedades"; consulta
 [Listas, historial y suscripciones](/es/issues/library-and-feeds#novedades-no-se-actualiza).
 
-![Ajustes del feed](/screenshots/pipepipe-feed-5.5.0-api36.png)
+![Ajustes del feed](/screenshots/pipepipe-feed-5.7.1-api36.png)
 
 ## Datos locales y filtrado
 
@@ -135,8 +135,7 @@ debajo siguen en gris hasta que lo hagas.*
 | --- | --- |
 | **Endpoint de extracción de YouTube** | La forma en que PipePipe pide un vídeo a YouTube: [cuál elegir](/es/issues/youtube-playback#elegir-el-endpoint-de-extraccion) |
 | **Configuraciones de ExoPlayer** | Saltos, imagen negra, tiempo guardado en memoria: [Imagen y sonido](/es/issues/android), [Búfer](./settings-player#bufer-tras-iniciar-o-buscar) |
-| **Obtener de feed dedicado cuando esté disponible** | Unas "Novedades" más rápidas: [Modo rápido](/es/issues/library-and-feeds#modo-rapido-o-modo-normal) |
-| **Usar la nueva interfaz de usuario experimental** | Una interfaz todavía en desarrollo: [Interfaz experimental](/es/issues/interface-and-language#la-interfaz-experimental) |
+| **Habilitar feed RSS para YouTube** | Unas "Novedades" más rápidas: [Modo rápido](/es/issues/library-and-feeds#modo-rapido-o-modo-normal) |
 | **Recibir transmisiones de otros dispositivos PipePipe** | Permite que otro PipePipe envíe un vídeo aquí: [Enviar a otro dispositivo](./casting) |
 | **Mantener sesión web al cerrar sesión** | Conserva la sesión de la página web cuando cierras sesión: [Cuentas](/es/issues/accounts-and-services) |
 

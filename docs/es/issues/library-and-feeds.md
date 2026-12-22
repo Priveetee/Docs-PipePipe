@@ -21,22 +21,24 @@ el teléfono se queda sin ella. Ocurre sobre todo en teléfonos de 2 o 3 GB.
 
 ### Modo rápido o modo normal
 
-El modo rápido está en **Configuraciones > Avanzado > Obtener de feed dedicado cuando esté
-disponible**.
+El modo rápido solo existe para YouTube. Es **Configuraciones > Avanzado > Habilitar feed
+RSS para YouTube**, desactivado por defecto.
 
 | | Modo normal | Modo rápido |
 | --- | --- | --- |
 | Velocidad | Más lento | Mucho más rápido |
-| Duración de los vídeos | Se muestra | A menudo falta |
-| Shorts y directos | Reconocidos | A menudo no reconocidos; los filtros pueden pasarlos por alto |
+| Duración de los vídeos | Se muestra | No aparece |
+| Shorts | No se cargan | Se cargan |
+| Directos | No se cargan, salvo si lo pides | Se cargan, pero aparecen como vídeos normales |
 
-Si faltan duraciones, o si aparecen Shorts aunque los ocultes, desactiva el modo rápido
-y actualiza.
+Para ver los directos en el modo normal, activa **Buscar transmisiones en vivo al
+actualizar el feed**, en la misma pantalla. La actualización tarda entonces el doble, y
+YouTube puede bloquearte antes.
 
-![Ajustes de Feed](/screenshots/pipepipe-feed-5.5.0-api36.png)
+![Ajustes de Feed](/screenshots/pipepipe-feed-5.7.1-api36.png)
 
-***Umbral de actualización del feed** es el tiempo durante el que un canal no se vuelve
-a comprobar. **Obtener pestañas del canal** decide qué pestañas se consultan.*
+*En **Configuraciones > Feed**, **Umbral de actualización del feed** es el tiempo durante
+el que un canal no se vuelve a comprobar.*
 
 ## Un canal no muestra ningún vídeo
 

@@ -24,7 +24,7 @@ Busca primero tu mensaje en este esquema. Cada caso tiene su sección más abajo
 | Una cuenta atrás antes del vídeo | [Aparece una cuenta atrás](#aparece-una-cuenta-atras-antes-del-video) |
 | La reproducción se detiene hacia 0:59 | [La reproducción se detiene con un 403](#la-reproduccion-se-detiene-hacia-el-minuto-1-con-un-403) |
 | "Could not get any stream" en todos los vídeos | [YouTube cambió su cifrado](#could-not-get-any-stream-en-todos-los-videos) |
-| "Error de WebView. Por favor, inténtalo de nuevo." | [WebView](./webview) |
+| "Android WebView no se pudo inicializar" o "Se requiere Android WebView" | [WebView](./webview) |
 
 ## YouTube limita tu red
 

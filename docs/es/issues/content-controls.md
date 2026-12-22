@@ -25,8 +25,8 @@ puede que la palabra que bloqueaste no esté en él.
 ## Ocultar los Shorts
 
 Activa **Configuraciones > Filtro de Contenido > Filtrar vídeos cortos**. Funciona en YouTube.
-En el feed de suscripciones, algunos Shorts pueden pasar con el
-[modo rápido](./library-and-feeds#modo-rapido-o-modo-normal), que no los reconoce.
+El feed de suscripciones solo carga Shorts con el
+[modo rápido](./library-and-feeds#modo-rapido-o-modo-normal).
 
 ## Bloquear un canal
 

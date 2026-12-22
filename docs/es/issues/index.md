@@ -25,7 +25,7 @@ los pasos que debes seguir en la aplicación.
 | El vídeo se detiene hacia 0:59 | [La reproducción se detiene con un 403](./youtube-playback#la-reproduccion-se-detiene-hacia-el-minuto-1-con-un-403) |
 | "Could not get any stream" en todas partes | [YouTube cambió su cifrado](./youtube-playback#could-not-get-any-stream-en-todos-los-videos) |
 | Solo falla un vídeo | [Falla un vídeo](./youtube-playback#falla-un-video-o-unos-pocos-mientras-los-demas-funcionan) |
-| "Error de WebView" o "WebView unavailable" | [WebView](./webview) |
+| "Android WebView no se pudo inicializar", "Se requiere Android WebView", "Error de WebView" | [WebView](./webview) |
 | La imagen va a saltos, se congela o está negra | [Imagen, sonido y Android Auto](./android) |
 | La calidad es más baja de lo esperado | [Qué resolución obtienes](/es/user-guide/settings-player#que-resolucion-obtienes) |
 | Un problema en una TV o una caja de TV | [PipePipe en una TV](./tv) |

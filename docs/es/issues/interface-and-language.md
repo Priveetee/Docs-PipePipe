@@ -31,12 +31,6 @@ búsqueda, no los menús.
 En YouTube, algunos Shorts llegan sin el nombre de su canal. Abre el vídeo para verlo, u
 [oculta los Shorts](./content-controls#ocultar-los-shorts).
 
-## La interfaz experimental
-
-**Configuraciones > Avanzado > Usar la nueva interfaz de usuario experimental** todavía está en
-desarrollo. Si la aplicación se cierra, o falta un botón, desactívala; PipePipe se
-reinicia con la interfaz habitual.
-
 ## Una actualización cambió o quitó algo
 
 - **La pulsación larga en Fondo o Ventana emergente** ya no añade a la cola: consulta
@@ -55,5 +49,5 @@ reinicia con la interfaz habitual.
 
 ## Informar de un problema de pantalla
 
-Añade una captura sin información privada, la versión de Android, la orientación de la
-pantalla y si la interfaz experimental está activada.
+Añade una captura sin información privada, la versión de Android y la orientación de
+la pantalla.

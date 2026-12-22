@@ -64,9 +64,7 @@ desinstales nunca sin tener antes una exportación.
 
 ### PipePipe se cierra nada más abrirse
 
-Si habías activado **Configuraciones > Avanzado > Usar la nueva interfaz de usuario
-experimental**, esa interfaz todavía está en desarrollo. Desactívala si aún
-puedes abrir los ajustes. Si no, actualiza PipePipe e informa del problema con el
+Actualiza PipePipe sin desinstalarlo. Si sigue cerrándose, informa del problema con el
 informe de error.
 
 ## Problemas de importación
